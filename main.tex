@@ -1,0 +1,1155 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amssymb,mathtools}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,citecolor=blue!40!black,urlcolor=blue!40!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\bS}{\mathbb{S}_0}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sing}{\operatorname{Sing}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dH}{\dim_{\mathcal H}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\fb}{\mathfrak b}
+\newcommand{\fp}{\mathfrak p}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\fy}{\mathfrak y}
+\newcommand{\ff}{\mathfrak f}
+\newcommand{\fh}{\mathfrak h}
+\newcommand{\so}{\mathsf o}
+\newcommand{\sn}{\mathsf n}
+\newcommand{\sQ}{\mathsf Q}
+\newcommand{\hy}{\hat y}
+\newcommand{\nrm}[1]{\|#1\|_*}
+\newcommand{\dd}{\mathbin{:}}
+\newcommand{\essinf}{\operatorname*{ess\,inf}}
+
+\begin{document}
+
+\title[Large singular set of minima of uniformly convex multiple integrals]{Large singular set of minima of uniformly convex multiple integrals}
+
+\author[De Filippis]{Cristiana De Filippis}
+\address{Cristiana De Filippis\\
+Dipartimento SMFI, Universit\`a di Parma\\
+Parco Area delle Scienze 53/a, I-43124, Parma, Italy}
+\email{cristiana.defilippis@unipr.it}
+
+\author[Kristensen]{Jan Kristensen}
+\address{Jan Kristensen\\
+Mathematical Institute, University of Oxford\\
+Radcliffe Observatory Quarter (550)\\
+Woodstock Road, Oxford, OX2 6GG}
+\email{kristens@maths.ox.ac.uk}
+
+\author[Mingione]{Giuseppe Mingione}
+\address{Giuseppe Mingione\\
+Dipartimento SMFI, Universit\`a di Parma\\
+Parco Area delle Scienze 53/a, I-43124, Parma, Italy}
+\email{giuseppe.mingione@unipr.it}
+
+
+\begin{abstract}
+We construct a smooth uniformly convex integrand of quadratic growth on
+$\R^{25\times3}$ and a minimizer whose gradient blows up at every point of a
+Cantor set of positive Hausdorff dimension. The singular set consists exactly
+of this Cantor set and a countable set of isolated points. Extending the
+example in the remaining variables gives a singular set of dimension strictly
+larger than $n-3$ in every dimension $n\ge3$.
+
+The starting point is the non-Lipschitz cone of \v{S}ver\'ak and Yan. We
+insert two smaller cones near each cone, at points where its gradient is
+still smooth. During each insertion, one group of components retains the
+gradient of an exact cone. From this gradient we recover the position and
+the label of the cone. This lets us change the integrand precisely where the
+insertion takes place and preserve uniform convexity at every matrix.
+\end{abstract}
+
+\maketitle
+
+
+
+\section{Introduction}
+
+\subsection{The result}
+Let $F\in C^\infty(\R^{N\times n})$ satisfy
+\begin{equation}\label{ell}
+\lambda|\xi|^2\le D^2F(X)[\xi,\xi]\le\Lambda|\xi|^2\qquad\text{for all }X,\xi\in\R^{N\times n},
+\end{equation}
+with constants $0<\lambda\le\Lambda$. Consider the integral
+$\int_\Omega F(Dv)\,dx$ for maps $v\colon\Omega\subset\R^n\to\R^N$.
+We write $\Sing(u)$ for the complement in $\Omega$ of the largest open set
+on which $u$ has a $C^1$ representative. We consider only interior points.
+When $n=2$ or $N=1$, minimizers are smooth. In the vectorial case
+$n\ge3$, partial regularity gives $\cH^{n-p}(\Sing(u))=0$ for some
+$p\in(2,n)$, see \cite[Section~1]{MS}.
+
+How large can the singular set actually be? The three-dimensional examples
+of \v{S}ver\'ak and Yan \cite{SY1,SY2} have an isolated singularity at the
+origin. Extending the maps constantly in $n-3$ further variables gives a
+singular set of dimension $n-3$. Mooney and Savin \cite{MS} obtained an
+example already for $N=2$. Mooney \cite[pp.~517--518]{Mo} records the
+question of whether $n-3$ is an upper bound. The construction below gives
+a larger singular set already when $n=3$. Throughout,
+$B_r(x)$ denotes the open ball of radius $r$ about $x$ in $\R^3$, and
+$B_r:=B_r(0)$.
+
+\begin{theorem}\label{T:main}
+There exist a function $F\in C^\infty(\R^{25\times3})$ satisfying \eqref{ell} for some $0<\lambda\le\Lambda$, with $F(0)=0$ and $DF(0)=0$, and a map $U\in W^{2,2}(B_3;\R^{25})\cap C^0(\overline{B_3};\R^{25})$ with the following properties.
+\begin{enumerate}[label=\rm(\roman*)]
+\item For every $\varphi\in W^{1,2}_0(B_3;\R^{25})$,
+\[
+\int_{B_3}F(DU+D\varphi)\,dx\ \ge\ \int_{B_3}F(DU)\,dx+\frac\lambda2\int_{B_3}|D\varphi|^2\,dx .
+\]
+In particular $U$ is the unique minimizer of $v\mapsto\int_{B_3}F(Dv)\,dx$ in $U+W^{1,2}_0(B_3;\R^{25})$.
+\item $\Sing(U)=\cN\cup E$, where $\cN$ is a countable set of isolated singularities on the line $\R e_1$ and $E\subset\R e_1$ is a compact self-similar Cantor set with $0<\dH E<1$. The map $U$ is smooth in $B_3\setminus(\cN\cup E)$.
+\item $\displaystyle\lim_{r\to0}\ \essinf_{B_r(x)}|DU|=+\infty$ for every $x\in E$.
+\end{enumerate}
+\end{theorem}
+
+The normalization at the origin and \eqref{ell} give the precise growth
+bounds $\frac\lambda2|X|^2\le F(X)\le\frac\Lambda2|X|^2$. They follow by
+integrating the second derivative of $t\mapsto F(tX)$ twice on $[0,1]$.
+
+
+\begin{corollary}\label{C:n}
+Let $n\ge4$, $\Omega:=B_3\times(-1,1)^{n-3}$, and for $x=(x',x'')\in\Omega$ and $X=(X',X'')\in\R^{25\times3}\times\R^{25\times(n-3)}$ put
+\[
+\widehat U(x',x''):=U(x'),\qquad\widehat F(X',X''):=F(X')+\tfrac12|X''|^2 .
+\]
+Then $\widehat F$ is smooth and satisfies \eqref{ell} with $\min\{\lambda,1\}$ and $\max\{\Lambda,1\}$, $\widehat U$ is the unique minimizer of $v\mapsto\int_\Omega\widehat F(Dv)\,dx$ in $\widehat U+W^{1,2}_0(\Omega;\R^{25})$, and
+\[
+\Sing(\widehat U)=\Sing(U)\times(-1,1)^{n-3},\qquad\dH\Sing(\widehat U)=n-3+\dH E>n-3 .
+\]
+\end{corollary}
+
+\subsection{Comments}
+The idea of enlarging a singular set by forcing the gradient to blow up
+along it comes from De~Filippis \cite[Section~4.2, formulas (4.9)--(4.10)]{DF}.
+There a scalar minimizer of a nonuniformly elliptic integral of linear growth
+satisfies $|Dv(x,y)|\asymp |y|^{-2/p}$ near an interior segment, for $p>2$.
+Thus every point of the segment is singular. Here we use this idea on a
+branching family of balls. The lower bound for $|DU|$ grows from one
+generation to the next. A point that belongs to a ball at every generation
+is therefore singular. The work is to realize these prescribed gradients
+by a minimizer of one smooth, globally uniformly convex integral.
+
+\smallskip
+\noindent
+(a) The points of $E$ have expansions $\sum_{j\ge0}i_j\theta^je_1$
+with $i_j\in\{-1,1\}$. In particular
+$\dH E=\log2/\log(1/\theta)$. The construction needs the separation of
+scales in \eqref{scales}, which makes $\theta$ small.
+
+\smallskip
+\noindent
+(b) Assertion (iii) has a uniform meaning. Given $x\in E$ and any prescribed
+height $A$, one can find a ball about $x$ on which $|DU|\ge A$ almost
+everywhere. The averages of the \emph{matrix} $DU$ require a separate
+argument since its entries can cancel. Along a sequence of balls centred at
+each $x\in E$ their norms tend to infinity. At each isolated singularity
+these averages vanish on all sufficiently small centred balls
+(Remark~\ref{R:means}). The example concerns minimizers with unbounded
+gradients.
+
+\smallskip
+\noindent
+(c) The local Lipschitz estimate of Chipot and Evans \cite{CE} shows that
+$F$ lies outside the class of integrands asymptotically quadratic in their
+sense.
+
+\smallskip
+\noindent
+(d) Scheven and Schmidt \cite[Theorem~2.6 and Section~8]{SS} used cut-off
+copies of the \v{S}ver\'ak--Yan map on disjoint balls accumulating on a
+Cantor-type set. Their smooth integrand is uniformly convex for large
+gradients and agrees with a null Lagrangian for small gradients. Cutting off
+each copy in that latter region gives a minimizer which fails to be locally
+Lipschitz on a set of positive measure, in dimension $n\ge3$ and target
+dimension $n(n+1)/2-1$. Under \eqref{ell}, partial regularity forces the
+singular set to have measure zero. Our balls are nested, and the gradients on
+their transition layers can be arbitrarily large. Section~\ref{S:integrand}
+constructs the integrand on these layers.
+
+\subsection{Outline}
+\emph{Step 1. How to recognize a minimizer.}
+A quadratic null Lagrangian $\cQ$ has the following property. For any
+Sobolev map $u$, the integral of $D\cQ(Du)\dd D\varphi$ vanishes whenever
+$\varphi$ has zero boundary values. If we can arrange
+$DF(Du)=D\cQ(Du)$ almost everywhere, the same identity holds for $F$.
+Convexity then gives minimality (Lemma~\ref{L:min}).
+This is the observation of \v{S}ver\'ak and Yan \cite{SY1,SY2} on which
+the construction rests.
+
+\emph{Step 2. One singularity.}
+Our building block is the map
+\[
+ h_\gamma(y)=c_\gamma|y|^{1-\gamma}
+       \left(\frac{y\otimes y}{|y|^2}-\frac13I\right).
+\]
+It takes values in the five-dimensional space of symmetric traceless
+$3\times3$ matrices. Its gradient has length $|y|^{-\gamma}$ and takes
+values on a cone $K_\gamma$ in matrix space. For small $\gamma>0$ there is
+a smooth uniformly convex integrand $S_\gamma$ with bounded Hessian whose
+value and derivative agree with those of $Q$ at every point of $K_\gamma$
+above a fixed norm threshold. Appendix~\ref{S:app} proves the precise
+version used here (Proposition~\ref{P:SY}).
+
+\emph{Step 3. From one singularity to a Cantor set.}
+A node of generation $k$ carries a scaled copy of $h_\alpha$,
+$\alpha=1/10$, centred at $x_\iota$. Before we modify this copy,
+its gradient has size $M_k=M_0H^k$ at distance $d_k=\theta^k$ from
+$x_\iota$. Near each of the two points $x_\iota\pm d_ke_1$ we introduce
+a child cone in a second group of components. Once that cone is in place,
+we make the parent constant on a smaller ball about the child. Repeating
+this operation gives two children at every node. The centres accumulate on
+$E$, and the gradient satisfies $|DU|\ge cM_k$ almost everywhere on
+$B_{d_k}(x)$ for every $x\in E$.
+
+\emph{Step 4. One integrand for all the insertions.}
+On either transition layer, the gradient of the component we are changing
+can leave its cone. The other group of components still carries an exact
+cone. From its gradient we can recover the position relative to the centre.
+We can also recover a label $\varphi$, since we insert each copy as the pair
+$(\cos\varphi\,h_\alpha,\sin\varphi\,h_\alpha)$. The two possible
+children have labels in disjoint intervals. Each child label identifies
+its sign and recovers its parent's label by an affine formula
+(Lemma~\ref{L:decode}).
+
+Thus on the layer the gradient in the block being changed is a known
+function of the gradient in the other block. Lemma~\ref{L:glue} uses this
+function to correct the background integrand near its graph in matrix
+space. The corrections preserve uniform convexity because the scale of the
+block being changed is small relative to that of the block we read.
+The ratios are $\eps$ when a cone is inserted and $1/L$ when the parent is
+flattened. The corrections use separate ranges of matrix norms for the
+scales $M_k$ and $LM_k$. The two groups of ten components exchange roles
+at each generation.
+
+\emph{Step 5. What prevents one cone from activating another's correction?}
+Near an old centre the norm of the gradient passes through every
+sufficiently large value. It can therefore reach the scale of a correction
+intended for a later generation. We place a second cone at the old centre
+in a third group of five components. Its exponent is $\beta=2\alpha$.
+As the old gradient grows, the gradient in this third group grows as its
+square (up to a known scale factor). By the time the old block is large
+enough to activate the later correction, the third block is already outside
+its support. This is the reason for the last five target components.
+
+\subsection{Notation}
+A map belongs to $W^{j,2}$ if its components and all their weak
+derivatives through order $j$ are square integrable. A weak derivative is
+defined by integration by parts against smooth compactly supported test
+functions. We write $W^{1,2}_0(\Omega)$ for the closure of those test
+functions in $W^{1,2}(\Omega)$. Thus $U+W^{1,2}_0(\Omega)$ describes
+competitors with the boundary values of $U$. The support of a function is
+the closure of the set where it is nonzero.
+The Hausdorff dimension $\dH E$ is the threshold exponent for covering
+$E$ by sets of small diameter. For $t>\dH E$, one can make the sum of
+the $t$-th powers of the diameters arbitrarily small. We use this
+definition to compute the dimension in Proposition~\ref{P:map}.
+
+
+Norms of vectors, matrices and tensors are Euclidean, $X\dd Y$ is the corresponding inner product, and inequalities such as $\lambda\le D^2F\le\Lambda$ are meant as in \eqref{ell}. We write $\hy:=y/|y|$ for $y\ne0$. Lebesgue measure is used in all integrals over open sets. The notation
+$A\asymp B$ means that each quantity is bounded above by a fixed positive
+multiple of the other. Constants called $C$ may change from line to line.
+
+\section{Null Lagrangians and minimality}
+
+A \emph{quadratic null Lagrangian} on $\R^{N\times n}$ is a linear combination of $2\times2$ minors, i.e.\ of the forms $X\mapsto X_{a\mu}X_{b\nu}-X_{a\nu}X_{b\mu}$.
+
+\begin{lemma}\label{L:null}
+Let $\cQ$ be a quadratic null Lagrangian on $\R^{N\times n}$ and $\Omega\subset\R^n$ a bounded open set. Then $\int_\Omega D\cQ(Dv)\dd D\varphi\,dx=0$ for all $v\in W^{1,2}(\Omega;\R^N)$ and $\varphi\in W^{1,2}_0(\Omega;\R^N)$.
+\end{lemma}
+\begin{proof}
+By linearity it suffices to consider the minor
+$\cQ(X)=X_{a\mu}X_{b\nu}-X_{a\nu}X_{b\mu}$. Fix
+$v\in W^{1,2}(\Omega;\R^N)$ and first take
+$\varphi\in C^\infty_c(\Omega;\R^N)$. Expanding the derivative of the
+minor gives two pairs of terms,
+\begin{align*}
+D\cQ(Dv)\dd D\varphi
+={}&\partial_\nu v_b\,\partial_\mu\varphi_a
+    -\partial_\mu v_b\,\partial_\nu\varphi_a\\
+ &+\partial_\mu v_a\,\partial_\nu\varphi_b
+    -\partial_\nu v_a\,\partial_\mu\varphi_b .
+\end{align*}
+In the first line, move the derivatives of $v_b$ onto $\varphi_a$ by
+the definition of weak derivative. Its integral is
+\[
+\int_\Omega v_b\big(\partial_\mu\partial_\nu\varphi_a
+                   -\partial_\nu\partial_\mu\varphi_a\big)\,dx=0 .
+\]
+The second line has zero integral for the same reason, with $a$ and $b$
+interchanged. The only second derivatives here fall on the smooth test
+function, so the identity holds on any open set containing singularities of
+$v$. Finally, $D\cQ$ is linear, so $D\cQ(Dv)\in L^2$. By
+Cauchy--Schwarz the integral is continuous in $D\varphi$ in $L^2$.
+Density of $C^\infty_c$ in $W^{1,2}_0$ gives the assertion.
+\end{proof}
+
+\begin{lemma}[minimality]\label{L:min}
+Let $F\in C^2(\R^{N\times n})$ satisfy \eqref{ell}, let $\cQ$ be a quadratic null Lagrangian, $\Omega\subset\R^n$ bounded and open, and let $u\in W^{1,2}(\Omega;\R^N)$ satisfy $DF(Du)=D\cQ(Du)$ a.e.\ in $\Omega$. Then
+\[
+\int_\Omega F(Du+D\varphi)\,dx\ \ge\ \int_\Omega F(Du)\,dx+\frac\lambda2\int_\Omega|D\varphi|^2\,dx\qquad\text{for all }\varphi\in W^{1,2}_0(\Omega;\R^N).
+\]
+\end{lemma}
+\begin{proof}
+Fix matrices $X,Y$ and integrate the second derivative of
+$t\mapsto F(X+tY)$ between $0$ and $1$. This gives
+\[
+F(X+Y)-F(X)-DF(X)\dd Y
+=\int_0^1(1-t)D^2F(X+tY)[Y,Y]\,dt\ge\tfrac\lambda2|Y|^2 .
+\]
+Set $X=Du$ and $Y=D\varphi$. The upper bound in \eqref{ell} gives
+$|DF(X)|\le C(1+|X|)$ and $|F(X)|\le C(1+|X|^2)$, so all terms are
+integrable. The only term without a sign has integral
+\[
+\int_\Omega DF(Du)\dd D\varphi\,dx
+=\int_\Omega D\cQ(Du)\dd D\varphi\,dx=0
+\]
+by the hypothesis and Lemma~\ref{L:null}. Integrating the pointwise
+inequality proves the estimate.
+\end{proof}
+
+\section{The cones of \v{S}ver\'ak and Yan}\label{S:cones}
+
+\subsection{The space \texorpdfstring{$V$}{V}}
+Let $\bS$ be the space of symmetric traceless $3\times3$ matrices, with the inner product $A\dd B$; it has dimension $5$ and is identified with $\R^5$ by an orthonormal basis. Let $V$ be the space of linear maps $\R^3\to\bS$, that is, of arrays $X=(X_{ij,k})_{1\le i,j,k\le3}$ with $X_{ij,k}=X_{ji,k}$ and $\sum_iX_{ii,k}=0$. Thus $V\cong\R^{5\times3}$, and $Dv(x)\in V$ with $(Dv)_{ij,k}=\partial_kv_{ij}$ for maps $v$ from open subsets of $\R^3$ to $\bS$. On $V$ we define
+\begin{equation}\label{Q}
+Q(X):=\sum_i\Big[\Big(\sum_jX_{ij,j}\Big)^2-\sum_{j,k}X_{ij,k}X_{ik,j}\Big],\qquad\ell(X):=\Big(\sum_iX_{ji,i}\Big)_{j=1,2,3}\in\R^3 .
+\end{equation}
+
+\begin{lemma}\label{L:Qnull}
+$Q$ is a quadratic null Lagrangian on $V\cong\R^{5\times3}$.
+\end{lemma}
+\begin{proof}
+For fixed $i$ let $Y^{(i)}:=(X_{ij,k})_{j,k}\in\R^{3\times3}$. The $i$-th summand in \eqref{Q} is $(\operatorname{tr}Y^{(i)})^2-\operatorname{tr}\big((Y^{(i)})^2\big)$, which is twice the sum of the principal $2\times2$ minors of $Y^{(i)}$. Each row of $Y^{(i)}$ is a fixed linear combination of the rows of $X$, written in the chosen basis of $\bS$, and a $2\times2$ minor of such a matrix is a linear combination of $2\times2$ minors of $X$.
+\end{proof}
+
+\subsection{The cones}
+For $0<\gamma<1$ put $s:=1+\gamma$, $t:=\frac{1-\gamma}3$, and for $\omega\in\mathbb S^2$
+\begin{equation}\label{Pi}
+\Pi_\gamma(\omega)_{ij,k}:=\delta_{ik}\omega_j+\delta_{jk}\omega_i-t\,\delta_{ij}\omega_k-s\,\omega_i\omega_j\omega_k .
+\end{equation}
+The first two indices are symmetric. Taking their trace gives
+$(2-3t-s)\omega_k=0$, so $\Pi_\gamma(\omega)\in V$.
+We choose the constant $c_\gamma$ so that the gradient of the following map has norm one on the unit sphere. Set
+\[
+ c_\gamma:=\left(4+\tfrac23(1-\gamma)^2\right)^{-1/2},\qquad h_\gamma(0):=0,
+\]
+and, for $y\ne0$, put
+\[
+h_\gamma(y):=c_\gamma|y|^{1-\gamma}\Big(\hy\otimes\hy-\frac13I\Big),\qquad P_\gamma:=Dh_\gamma,\qquad K_\gamma:=\{rP_\gamma(\omega):\ r\ge0,\ \omega\in\mathbb S^2\}\subset V .
+\]
+
+\begin{lemma}\label{L:cone}
+Let $0<\gamma<1$ and $y\in\R^3\setminus\{0\}$.
+\begin{enumerate}[label=\rm(\roman*)]
+\item $P_\gamma(y)=c_\gamma|y|^{-\gamma}\Pi_\gamma(\hy)$ and $|P_\gamma(y)|=|y|^{-\gamma}$; in particular $P_\gamma(y)\in K_\gamma$.
+\item $\ell(P_\gamma(y))=k_\gamma|y|^{-\gamma}\hy$ with $k_\gamma:=c_\gamma(4-s-t)=\frac{8-2\gamma}3c_\gamma>0$.
+\item $h_\gamma\in C^0(\R^3)\cap C^\infty(\R^3\setminus\{0\})$ and $|D^jh_\gamma(y)|\le C_j|y|^{1-\gamma-j}$. If $\gamma<\frac12$, then $h_\gamma\in W^{2,2}_{\rm loc}(\R^3)$, and its weak derivatives are the pointwise ones.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $r=|y|$ and $\omega=y/r$. Differentiating
+$h_\gamma/c_\gamma=r^{-1-\gamma}y\otimes y-\tfrac13r^{1-\gamma}I$
+gives $Dh_\gamma=c_\gamma r^{-\gamma}\Pi_\gamma(\omega)$.
+To compute its norm, take an orthonormal basis $\omega,e_2,e_3$ of $\R^3$. At $r=1$ the radial derivative of $h_\gamma/c_\gamma$ is
+$(1-\gamma)(\omega\otimes\omega-I/3)$, of squared norm
+$\tfrac23(1-\gamma)^2$. The derivative in either tangent direction $e=e_2,e_3$ is $e\otimes\omega+\omega\otimes e$, of squared norm $2$. The squared norm of the derivative is the sum over these three directions. Our choice of $c_\gamma$ makes this sum equal to one for $h_\gamma$. Homogeneity now gives (i) at every radius.
+
+For (ii), substitute $ji,i$ for the indices in \eqref{Pi} and sum over $i$. The four terms give, respectively, $\omega_j,3\omega_j,-t\omega_j,-s\omega_j$. Their sum is $(4-t-s)\omega_j$.
+
+For (iii), $D^jh_\gamma$ is smooth on the sphere and homogeneous of degree $1-\gamma-j$. As $1-\gamma>0$, our choice $h_\gamma(0)=0$ makes $h_\gamma$ continuous. When $\gamma<\tfrac12$, the square integral of $D^2h_\gamma$ near zero is bounded by a constant times $\int_0^1 r^{-2\gamma}\,dr<\infty$, and $Dh_\gamma$ is square integrable there as well. To identify these classical derivatives with weak derivatives, integrate by parts outside $B_r$. Against a fixed smooth test function, the inner boundary term is $O(r^{3-\gamma})$ when differentiating $h_\gamma$ and $O(r^{2-\gamma})$ when differentiating $Dh_\gamma$. Both terms tend to zero.
+\end{proof}
+
+The next proposition is a version of the construction of \cite[Section~3]{SY2} for maps from $\R^3$ to $\R^5$. Since it is needed in exactly this form, a self-contained proof is given in Appendix~\ref{S:app}.
+
+\begin{proposition}\label{P:SY}
+Let $0<\gamma<\sqrt6-2$. There exist $S_\gamma\in C^\infty(V)$ and constants $0<\lambda_\gamma\le\Lambda_\gamma$, $\tau_\gamma\ge1$ such that
+\begin{enumerate}[label=\rm(\roman*)]
+\item $\lambda_\gamma\le D^2S_\gamma\le\Lambda_\gamma$ on $V$;
+\item $S_\gamma(X)=\frac12|X|^2$ for $|X|\le1$;
+\item $S_\gamma(X)=Q(X)$ and $DS_\gamma(X)=DQ(X)$ for all $X\in K_\gamma$ with $|X|\ge\tau_\gamma$.
+\end{enumerate}
+\end{proposition}
+
+We call $X\in V$ \emph{$\gamma$-pure} if $X=0$ or $X\in K_\gamma$ and $|X|\ge\tau_\gamma$, and denote by $\cP_\gamma$ the set of $\gamma$-pure elements. By (ii) and (iii),
+\begin{equation}\label{pure}
+S_\gamma=Q\quad\text{and}\quad DS_\gamma=DQ\qquad\text{on }\cP_\gamma .
+\end{equation}
+
+\subsection{Pairs, labels and decoding}
+For $\varphi\in\R$ let
+\[
+h_{\gamma,\varphi}:=(\cos\varphi\,h_\gamma,\ \sin\varphi\,h_\gamma)\colon\R^3\to\bS\times\bS,\qquad P_{\gamma,\varphi}:=Dh_{\gamma,\varphi}=(\cos\varphi\,P_\gamma,\ \sin\varphi\,P_\gamma)\in V\times V ,
+\]
+so that $|P_{\gamma,\varphi}(y)|=|y|^{-\gamma}$. The number $\varphi$ is a \emph{label}; labels will be taken in $I:=[\frac14,\frac12]$, and
+\[
+\mu_0:=\min_{\varphi\in I}\min\{\cos\varphi,\sin\varphi\}=\sin\tfrac14>0 .
+\]
+Labels are transformed by the two affine maps
+\begin{equation}\label{J}
+J_-(\varphi):=\tfrac14+\tfrac14\big(\varphi-\tfrac14\big),\qquad J_+(\varphi):=\tfrac7{16}+\tfrac14\big(\varphi-\tfrac14\big),
+\end{equation}
+for which $J_-(I)=[\frac14,\frac5{16}]$ and $J_+(I)=[\frac7{16},\frac12]$ are disjoint subintervals of $I$. Elements of $V\times V$ are written $Z=(Z',Z'')$. On a paired cone the second matrix equals $\tan\varphi$ times the first, so their ratio determines the label. Once the label is known, Lemma~\ref{L:cone}(ii) recovers the direction and radius of the point. We shall need smooth versions of these two operations, defined also at matrices close to the cone.
+
+\begin{lemma}[decoding]\label{L:decode}
+Let $\alpha\in(0,1)$, $\cO:=\{Z\in V\times V:\ \ell(Z')\ne0\}$ and, for $Z\in\cO$,
+\[
+\ff(Z):=\arctan\frac{Z'\dd Z''}{|Z'|^2},\qquad v(Z):=\frac{\ell(Z')}{k_\alpha\cos\ff(Z)},\qquad\fy(Z):=|v(Z)|^{-1-\frac1\alpha}\,v(Z).
+\]
+Then $\ff\colon\cO\to(-\frac\pi2,\frac\pi2)$ and $\fy\colon\cO\to\R^3\setminus\{0\}$ are smooth, and for all $y\ne0$, $|\varphi|<\frac\pi2$, $r>0$,
+\[
+rP_{\alpha,\varphi}(y)\in\cO,\qquad\ff\big(rP_{\alpha,\varphi}(y)\big)=\varphi,\qquad\fy\big(rP_{\alpha,\varphi}(y)\big)=r^{-1/\alpha}y .
+\]
+In particular $(y,\varphi)\mapsto P_{\alpha,\varphi}(y)$ is injective on $(\R^3\setminus\{0\})\times(-\frac\pi2,\frac\pi2)$.
+\end{lemma}
+\begin{proof}
+On $\cO$ we have $Z'\ne0$ and $\cos\ff(Z)>0$. Thus the denominators are nonzero, $v(Z)\ne0$, and all three formulas are smooth. Now let $Z=rP_{\alpha,\varphi}(y)$. Then $Z''=\tan\varphi\,Z'$ and, by Lemma~\ref{L:cone}(ii), $\ell(Z')=r\cos\varphi\,k_\alpha|y|^{-\alpha}\hy\ne0$. Hence $\ff(Z)=\varphi$ and $v(Z)=r|y|^{-\alpha}\hy$, so that
+$\fy(Z)=(r|y|^{-\alpha})^{-1/\alpha}\,\hy=r^{-1/\alpha}y$.
+\end{proof}
+
+\section{A gluing lemma}\label{S:glue}
+
+Suppose that two blocks of a gradient satisfy $W=a\,p(Z)$ on a transition layer. We shall keep the background in the $Z$ variables and change the function $S(W)$ near this graph. There is a simple way to prescribe the value and slope of a quadratic form $\sQ$ at one point, even when $\sQ$ has negative curvature. At that point take the affine tangent to $\sQ$ and add a positive paraboloid which vanishes there to first order. The proof below carries this out at each point $p(Z)$ and joins the resulting paraboloids to $S$.
+
+\begin{lemma}[gluing]\label{L:glue}
+Let $\cZ,\cW$ be finite-dimensional Euclidean spaces, $0<\lambda\le\Lambda$ and $C_0\ge1$. Suppose that $S\in C^\infty(\cW)$ satisfies $S(0)=0$, $DS(0)=0$ and $\lambda\le D^2S\le\Lambda$, and let $\sQ$ be a quadratic form on $\cW$. There are constants $R_*>C_0$ and $C_1\ge1$, depending only on $\lambda,\Lambda,C_0$ and the operator norm of $D^2\sQ$, with the following property. Let $a,b>0$, let $\eta\in C^\infty(\cZ;[0,1])$, and let $p\colon O\to\cW$ be smooth on an open neighbourhood $O$ of $\supp\eta$. Assume that
+\begin{equation}\label{L1}
+|p|+b|Dp|+b^2|D^2p|\le C_0\quad\text{on }\supp\eta,
+\qquad b|D\eta|+b^2|D^2\eta|\le C_0\quad\text{on }\cZ.
+\end{equation}
+Then there is $\cR\in C^\infty(\cZ\times\cW)$ with the following properties.
+\begin{enumerate}[label=\rm(\roman*)]
+\item $\supp\cR\subset\{(Z,W):\ Z\in\supp\eta,\ |W|\le R_*a\}$.
+\item Writing $\mu:=\frac12\min\{1,\lambda\}$, we have
+\[
+\mu\le D^2_W(S+\cR)\le C_1,\qquad |D_ZD_W\cR|\le C_1\,a/b,
+\qquad |D^2_Z\cR|\le C_1(a/b)^2.
+\]
+\item At every point with $Z\in O$ and $W=a\,p(Z)$, the value and the two partial derivatives are
+\begin{align*}
+(S+\cR)(Z,W)&=(1-\eta(Z))S(W)+\eta(Z)\sQ(W),\\
+D_W(S+\cR)(Z,W)&=(1-\eta(Z))DS(W)+\eta(Z)D\sQ(W),\\
+D_Z\cR(Z,W)&=\big(\sQ(W)-S(W)\big)D\eta(Z).
+\end{align*}
+\item If $\eta(Z)=0$, then $\cR(Z,W)=0$ and $D\cR(Z,W)=0$ for every $W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the scaled coordinate $w=W/a$ and write $S_a(w)=a^{-2}S(aw)$. Since $S$ and $DS$ vanish at the origin, integration along the segment from $0$ to $w$ yields
+\[
+|S_a(w)|\le\tfrac\Lambda2|w|^2,\qquad |DS_a(w)|\le\Lambda|w|,\qquad D^2S_a(w)=D^2S(aw).
+\]
+These estimates are independent of $a$. For $p,w\in\cW$ put
+\[
+\fh(p,w)=\sQ(p)+D\sQ(p)\dd(w-p)+\tfrac12|w-p|^2,
+\qquad \Psi(p,w)=\fh(p,w)-S_a(w).
+\]
+Taylor's formula for the quadratic form gives the exact identity
+\begin{equation}\label{dh}
+\fh(p,w)-\sQ(w)=\tfrac12|w-p|^2-\sQ(w-p).
+\end{equation}
+Thus $\fh(p,w)-\sQ(w)$ and its first derivatives in both $p$ and $w$ vanish at $w=p$. As a function of $w$, $\fh$ has Hessian $I$ everywhere.
+
+We want to replace $S_a$ by $\fh$ near $w=p$, and return to $S_a$ far away. The cutoff must change slowly enough that its derivatives do not destroy convexity. Let $R=2C_0+2$ and fix a smooth $\varsigma\colon\R\to[0,1]$ equal to $1$ on $(-\infty,0]$ and to $0$ on $[1,\infty)$. For $T\ge1$ let
+\[
+\chi_*(w)=\varsigma\big(T^{-1}\log(|w|/R)\big)\quad(w\ne0),
+\qquad \chi_*(0)=1,\qquad R_*=Re^T .
+\]
+This is smooth, equals $1$ on $|w|\le R$ and vanishes on $|w|\ge R_*$. On the annulus where it changes, differentiation of the logarithm gives
+\begin{equation}\label{slow}
+|D\chi_*|\le\frac{C}{T|w|},\qquad |D^2\chi_*|\le\frac{C}{T|w|^2}.
+\end{equation}
+Indeed $|D\log|w||=1/|w|$ and the operator norm of $D^2\log|w|$ is $1/|w|^2$. Both terms from the second derivative of the composition satisfy \eqref{slow} since $T\ge1$.
+
+For $Z\in O$ define
+\[
+\cR(Z,W)=a^2\eta(Z)\chi_*(w)\Psi(p(Z),w),\qquad w=W/a .
+\]
+Extend this function by zero outside $O$. Every point outside $O$ has a neighbourhood disjoint from the closed set $\supp\eta$, so the extension is smooth. This proves (i). At a zero of the non-negative function $\eta$, its differential vanishes as well. This proves (iv). To prove (iii) we may therefore assume $Z\in\supp\eta$. At $w=p(Z)$ we have $|w|\le C_0<R$, so $\chi_*=1$ in a neighbourhood of $w$. By \eqref{dh}, the value and first derivatives of the correction there agree with those of
+\[
+a^2\eta(Z)\big(\sQ(w)-S_a(w)\big)=\eta(Z)\big(\sQ(W)-S(W)\big).
+\]
+Differentiating the expression on the right gives the three identities in (iii).
+
+It remains to choose $T$. For $Z\in\supp\eta$, twice differentiating in $W$ cancels the prefactor $a^2$ and gives
+\begin{align*}
+D_W^2(S+\cR)
+&=(1-\eta\chi_*)D^2S(W)+\eta\chi_* I+\eta\,\mathcal E,\\
+\mathcal E
+&=D\chi_*\otimes D_w\Psi+D_w\Psi\otimes D\chi_*+\Psi D^2\chi_* .
+\end{align*}
+The first two terms form a convex combination with lower bound $\min\{\lambda,1\}$. The error is supported where $R\le|w|\le R_*$. On that annulus $|p|\le C_0\le |w|$. The definitions of $\fh$ and $S_a$ then give $|\Psi|\le C|w|^2$ and $|D_w\Psi|\le C|w|$, independently of $T$. By \eqref{slow}, $|\mathcal E|\le C/T$. Choose $T$ large enough that $C/T\le\mu$. This proves the lower bound and a uniform upper bound for $D_W^2(S+\cR)$. Off $\supp\eta$ these bounds follow directly from those for $S$.
+
+Finally write $\Theta(p,w)=\chi_*(w)\Psi(p,w)$. For $|p|\le C_0$, the function $\Theta$ and all its partial derivatives of order at most two are bounded by a common constant independent of $a$. Indeed they vanish for $|w|>R_*$, and inside that ball the bounds follow from the displayed estimates for $S_a$ and the quadratic formula for $\fh$. In differentiating $a^2\eta(Z)\Theta(p(Z),W/a)$, a $W$ derivative contributes $a^{-1}$. One $Z$ derivative gives a factor $D\eta$ or $Dp$, both of order $b^{-1}$. Two $Z$ derivatives give either $D^2\eta$ or $D^2p$, or a product of two first derivatives, all of order $b^{-2}$ by \eqref{L1}. Hence the mixed and pure $Z$ derivatives have sizes at most $C a/b$ and $C(a/b)^2$. Enlarging $C_1$ to cover these constants proves (ii).
+\end{proof}
+
+\begin{corollary}\label{C:convex}
+In the setting of Lemma~\ref{L:glue} let $G_0\in C^\infty(\cZ)$ satisfy $0<\lambda_0\le D^2G_0\le\Lambda_0$. There is $\kappa_0\in(0,1]$, depending only on $\lambda_0,\lambda$ and $C_1$, such that if $a/b\le\kappa_0$, then $G(Z,W)=G_0(Z)+S(W)+\cR(Z,W)$ satisfies
+\[
+\tfrac12\min\{\lambda_0,\tfrac12,\tfrac\lambda2\}\le D^2G\le\Lambda_0+2C_1 .
+\]
+\end{corollary}
+\begin{proof}
+Write $t=a/b$ and $\mu=\tfrac12\min\{1,\lambda\}$. By Lemma~\ref{L:glue}(ii), $D^2G$ evaluated on $(\xi,\zeta)$ is bounded below by
+\[
+(\lambda_0-C_1t^2)|\xi|^2-2C_1t|\xi||\zeta|+\mu|\zeta|^2 .
+\]
+Young's inequality gives $2C_1t|\xi||\zeta|\le(2C_1^2/\mu)t^2|\xi|^2+(\mu/2)|\zeta|^2$. Choose $\kappa_0\le1$ so that $(C_1+2C_1^2/\mu)\kappa_0^2\le\lambda_0/2$. The lower bound follows. For the upper bound, $t\le1$ and $2|\xi||\zeta|\le|\xi|^2+|\zeta|^2$ give
+\[
+D^2G[(\xi,\zeta),(\xi,\zeta)]
+\le(\Lambda_0+2C_1)|\xi|^2+2C_1|\zeta|^2 .
+\]
+\end{proof}
+
+\section{The map}\label{S:map}
+
+\subsection{Parameters and the tree}\label{SS:par}
+At each centre we place two smaller centres, one on either side. Three lengths will occur. In the coordinates of the parent, the new cone starts at distance of order $\rho$ from the child, the parent becomes constant at distance of order $\sigma$, and the construction repeats at scale $\theta$. We choose the lengths so that the new cone has a prescribed gradient size at each of the last two scales.
+
+Throughout,
+\[
+\alpha:=\tfrac1{10},\qquad\beta:=\tfrac15,\qquad\rho:=\tfrac1{10},\qquad e:=e_1 ,
+\]
+and $\chi\in C^\infty_c(\R^3;[0,1])$ is a fixed radial function with $\chi=1$ on $\overline{B_{1/2}}$ and $\chi=0$ outside $B_{3/4}$. Both exponents lie in $(0,\sqrt6-2)\cap(0,\frac12)$, and $\beta=2\alpha$. The numbers
+\[
+0<\eps\le\tfrac12,\qquad L\ge2,\qquad H\ge2L,\qquad M_0>0
+\]
+are parameters; they are fixed in Section~\ref{S:integrand}. We set
+\begin{equation}\label{scales}
+\sigma:=\rho\Big(\frac\eps L\Big)^{1/\alpha},\qquad\theta:=\rho\Big(\frac\eps H\Big)^{1/\alpha},\qquad M_k:=M_0H^k,\qquad d_k:=\theta^k\quad(k\ge0),
+\end{equation}
+so that
+\begin{equation}\label{LH}
+\eps\Big(\frac\sigma\rho\Big)^{-\alpha}=L,\qquad\eps\Big(\frac\theta\rho\Big)^{-\alpha}=H,\qquad\sigma<\frac\rho4,\qquad9\theta<\sigma,\qquad2H^2\theta<1 .
+\end{equation}
+Indeed, $\theta/\sigma=(L/H)^{10}\le2^{-10}$, $\sigma/\rho\le4^{-10}$ and $2H^2\theta=2\rho\eps^{10}H^{-8}<1$. The first two relations in \eqref{LH} specify the gradient sizes. The last inequality will pay for the $2^k$ centres at level $k$ when we sum their second derivatives.
+
+Let $\cT_k:=\{-1,1\}^k$ and $\cT:=\bigcup_{k\ge0}\cT_k$. For $\iota=(i_0,\dots,i_{k-1})\in\cT_k$ we write $|\iota|:=k$, $\iota i:=(i_0,\dots,i_{k-1},i)$, and
+\[
+x_\iota:=\sum_{j<k}i_j\theta^je,\qquad B_\iota:=B_{3d_k}(x_\iota),\qquad y_\iota(x):=\frac{x-x_\iota}{d_k},\qquad\varphi_\emptyset:=\tfrac14,\quad\varphi_{\iota i}:=J_i(\varphi_\iota)\in I .
+\]
+Thus $x_{\iota i}=x_\iota+id_ke$ and $B_{\iota i}=\{|y_\iota-ie|<3\theta\}$. The closed balls $\overline{B_{\iota+}}$, $\overline{B_{\iota-}}$ are disjoint and contained in $B_\iota$; hence the balls $\overline{B_\iota}$, $\iota\in\cT_k$, are pairwise disjoint. Let
+\[
+\cN:=\{x_\iota:\iota\in\cT\},\qquad E:=\bigcap_{k\ge0}\ \bigcup_{\iota\in\cT_k}\overline{B_\iota}=\Big\{\sum_{j\ge0}i_j\theta^je:\ i_j\in\{-1,1\}\Big\},
+\]
+and
+\[
+D_\iota:=B_\iota\setminus(B_{\iota+}\cup B_{\iota-}),\qquad\Omega_\iota:=\{x\in B_\iota:\ |y_\iota(x)-ie|>2\theta\ \text{for }i=\pm1\}\supset D_\iota .
+\]
+A point of $E$ determines a unique nested sequence of closed balls. The centres are the partial sums in its expansion and their distance from the limit is at most $d_k/(1-\theta)<2d_k$. Conversely, every infinite choice of signs gives such a point. The two possible first signs give
+$E=(-e+\theta E)\cup(e+\theta E)$, a disjoint union. Fixing finitely
+many signs gives a piece of $E$ called a cylinder. Its diameter tends to
+zero with the number of signs fixed, while the next sign always gives two
+distinct points. Thus $E$ is a compact, perfect, totally disconnected set.
+In particular, each point of the cylinder $E\cap\overline{B_\iota}$ lies in one of the two child balls, and the whole cylinder is contained in $B_{2d_k}(x_\iota)$. The centre $x_\iota$ itself belongs to neither child ball, so $\cN\cap E=\varnothing$. A point of $B_3\setminus E$ belongs to a last open ball in the tree. This proves that the sets $D_\iota$ are pairwise disjoint and cover $B_3\setminus E$, including the boundaries of the child balls. The slightly larger open sets $\Omega_\iota$ allow us to differentiate there as well.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[gray] (-6.3,0)--(6.3,0);
+\draw[fill=gray!18] (0,0) circle (0.62);
+\fill (0,0) circle (.045);
+\foreach \x in {-3.9,3.9}{
+  \draw[fill=gray!18] (\x,0) circle (0.62);
+  \draw[densely dashed] (\x,0) circle (0.36);
+  \draw (\x,0) circle (0.14);
+  \fill (\x,0) circle (.045);
+}
+\node[below] at (0,-.68) {$x_\iota$};
+\node[below] at (-3.9,-.68) {$x_{\iota-}=x_\iota-d_ke$};
+\node[below] at (3.9,-.68) {$x_{\iota+}=x_\iota+d_ke$};
+\node[above] at (0,.68) {$\fc_\iota$};
+\node[above] at (-3.9,.68) {$\fb_{\iota-}$};
+\node[above] at (3.9,.68) {$\fb_{\iota+}$};
+\end{tikzpicture}
+\caption{A section through the three centres on $\R e$ (lengths are schematic). The shaded discs of radius $\frac34\rho d_k$ contain the supports of $\fc_\iota$ and $\fb_{\iota\pm}$. Inside each dashed circle of radius $\frac34\sigma d_k$ the parent cone is flattened. It is constant on the concentric disc of radius $\frac12\sigma d_k$. The smallest circles bound $B_{\iota\pm}$, of radius $3\theta d_k$.}\label{F:node}
+\end{figure}
+
+\subsection{Definition of \texorpdfstring{$U$}{U}}
+For $\iota\in\cT_k$ let $\chi_\iota:=1$ if $k=0$ and $\chi_\iota(x):=\chi\big(\theta y_\iota(x)/\rho\big)$ if $k\ge1$, and define
+\begin{align*}
+\fb_\iota(x)&:=M_kd_k\,\chi_\iota(x)\,h_{\alpha,\varphi_\iota}(y_\iota(x)),\\
+\fp_\iota(x)&:=\fb_\iota(x)-\sum_{i=\pm1}\chi\Big(\frac{y_\iota(x)-ie}{\sigma}\Big)\big(\fb_\iota(x)-\fb_\iota(x_{\iota i})\big),\\
+\fc_\iota(x)&:=\eps M_k\rho d_k\,(\chi h_\beta)\big(y_\iota(x)/\rho\big).
+\end{align*}
+The maps $\fb_\iota,\fp_\iota$ take values in $\bS\times\bS\cong\R^{10}$ and $\fc_\iota$ in $\bS\cong\R^5$. We define $U=(U_1,U_2,U_3)\colon B_3\to\R^{10}\times\R^{10}\times\R^5$ by
+\begin{equation}\label{U}
+U_1:=\sum_{k\ \mathrm{even}}\ \sum_{\iota\in\cT_k}\fp_\iota,\qquad U_2:=\sum_{k\ \mathrm{odd}}\ \sum_{\iota\in\cT_k}\fp_\iota,\qquad U_3:=\sum_{\iota\in\cT}\fc_\iota .
+\end{equation}
+The sums are taken in order of increasing generation. Proposition~\ref{P:map}(i) proves uniform convergence on $\overline{B_3}$, thereby specifying the values at the limit points of the tree as well.
+
+Subtracting $\fb_\iota(x)-\fb_\iota(x_{\iota i})$ in the definition of $\fp_\iota$ has a simple purpose. Once the cutoff is one, the parent takes the constant value it had at the child centre. On the transition annulus we are thus cutting off the variation of the parent over a small ball. This gives the derivative bounds below.
+
+By \eqref{LH} and the homogeneity of $h_\alpha$, for $k\ge1$
+\begin{equation}\label{b-alt}
+\fb_\iota(x)=\eps M_{k-1}\,\rho d_{k-1}\,(\chi h_{\alpha,\varphi_\iota})(w),\qquad w:=\frac{x-x_\iota}{\rho d_{k-1}} ,
+\end{equation}
+so $\fb_\iota$ is supported in $\overline{B_{3\rho d_{k-1}/4}(x_\iota)}$, which is contained in the ball of the parent of $\iota$, and $\fb_\iota=M_kd_kh_{\alpha,\varphi_\iota}(y_\iota)$ on $B_\iota$. Next, $\fp_\iota=\fb_\iota$ outside the two balls $\overline{B_{3\sigma d_k/4}(x_{\iota i})}$, $\fp_\iota\equiv\fb_\iota(x_{\iota i})$ on $B_{\sigma d_k/2}(x_{\iota i})\supset\overline{B_{\iota i}}$, and $\supp\fp_\iota\subset\supp\fb_\iota$. Finally $\supp\fc_\iota\subset\overline{B_{3\rho d_k/4}(x_\iota)}\subset B_\iota$. In particular, for each $k$ the maps $\fp_\iota$, $\iota\in\cT_k$, have pairwise disjoint supports, and so do the maps $\fc_\iota$; and every $x\in B_3\setminus E$ has a neighbourhood on which only finitely many terms of \eqref{U} are not constant. Thus a nonroot cone $\fb_\iota$ is switched on at a distance of order $\rho d_{k-1}$ from its centre. The flattening in $\fp_\iota$ switches its gradient off near the two children, while $\fc_\iota$ puts a faster-growing gradient at the old centre (Figure~\ref{F:node}).
+
+For a node of generation $k$ we write
+\[
+(\so,\sn):=(1,2)\ \text{ if $k$ is even},\qquad(\so,\sn):=(2,1)\ \text{ if $k$ is odd},
+\]
+so that $U_\so$ contains the cone of the node (the ``old'' one) and $U_\sn$ those of its children.
+
+\begin{lemma}[local form of $U$]\label{L:local}
+Let $\iota\in\cT_k$, $m:=M_k$, $d:=d_k$, $\varphi:=\varphi_\iota$, $y:=y_\iota(x)$. There are constants $c_\so,c_\sn\in\R^{10}$ such that on $\Omega_\iota$
+\begin{align*}
+U_\so&=c_\so+md\Big[h_{\alpha,\varphi}(y)-\sum_{i=\pm1}\chi\Big(\frac{y-ie}{\sigma}\Big)\big(h_{\alpha,\varphi}(y)-h_{\alpha,\varphi}(ie)\big)\Big],\\
+U_\sn&=c_\sn+\eps m\rho d\sum_{i=\pm1}\big(\chi h_{\alpha,J_i(\varphi)}\big)\Big(\frac{y-ie}{\rho}\Big),\qquad U_3=\eps m\rho d\,(\chi h_\beta)\Big(\frac y\rho\Big).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Let $\kappa\in\cT$. We determine $\fp_\kappa$ and $\fc_\kappa$ on $\Omega_\iota$, using the remarks after \eqref{b-alt}.
+
+(1) If neither of $\kappa,\iota$ is an initial segment of the other, let $\mu$ be their longest common initial segment, and let $\mu i$, $\mu(-i)$ be initial segments of $\iota$, $\kappa$. If $\kappa=\mu(-i)$, its supports lie within distance $\frac34\rho d_{|\mu|}$ of $x_{\mu(-i)}$. If $\kappa$ lies farther down that branch, its supports lie inside $B_{\mu(-i)}$, of radius $3\theta d_{|\mu|}$. The two sibling centres are $2d_{|\mu|}$ apart, so in both cases the supports miss $B_{\mu i}\supset B_\iota$.
+
+(2) If $\kappa$ is a proper initial segment of $\iota$, let $\kappa i$ be an initial segment of $\iota$. On $B_{\kappa i}\supset B_\iota$ we have $\fp_\kappa\equiv\fb_\kappa(x_{\kappa i})$ and $\fc_\kappa=0$, the latter because $|y_\kappa|\ge1-3\theta>\frac34\rho$ there.
+
+(3) If $\kappa=\iota$, then $\chi_\iota=1$ on $B_\iota$, so $\fb_\iota=md\,h_{\alpha,\varphi}(y)$ there; this gives the bracket in the formula for $U_\so$, and $\fc_\iota$ is the right side of the formula for $U_3$.
+
+(4) If $\kappa=\iota i$, the cut-off functions $\chi((y_\kappa\mp e)/\sigma)$ are supported in $\{|y_\kappa|\le1+\frac34\sigma\}\subset\{|y-ie|<2\theta\}$, and so is $\fc_\kappa$. Hence on $\Omega_\iota$, $\fc_\kappa=0$ and $\fp_\kappa=\fb_\kappa=\eps m\rho d\,(\chi h_{\alpha,J_i(\varphi)})((y-ie)/\rho)$ by \eqref{b-alt}.
+
+(5) If $\iota i$ is a proper initial segment of $\kappa$, then $|x_\kappa-x_{\iota i}|<d_{k+1}/(1-\theta)$, and $\fb_\kappa$, $\fc_\kappa$ are supported in the closed ball of radius $\frac34\rho d_{k+1}$ about $x_\kappa$; so their supports lie in $B_{2d_{k+1}}(x_{\iota i})=\{|y-ie|<2\theta\}$, which does not meet $\Omega_\iota$.
+
+Collecting the terms of each parity leaves the displayed formulas. Only the finitely many ancestors in (2) contribute to $c_\so$ and $c_\sn$.
+\end{proof}
+
+Let
+\[
+p_\gamma:=D(\chi h_\gamma)=\chi P_\gamma+h_\gamma\otimes D\chi,\qquad p_{\gamma,\psi}:=D(\chi h_{\gamma,\psi})\qquad\text{on }\R^3\setminus\{0\},
+\]
+and, for $i=\pm1$, $\varphi\in\R$ and $|z|\le1$,
+\begin{equation}\label{q}
+\fq_{i,\varphi}(z):=(1-\chi(z))\,P_{\alpha,\varphi}(ie+\sigma z)-\frac{h_{\alpha,\varphi}(ie+\sigma z)-h_{\alpha,\varphi}(ie)}{\sigma}\otimes D\chi(z).
+\end{equation}
+Then $p_{\gamma,\psi}=P_{\gamma,\psi}$ on $\overline{B_{1/2}}\setminus\{0\}$ and $p_{\gamma,\psi}=0$ outside $B_{3/4}$, and likewise for $p_\gamma$; $\fq_{i,\varphi}=0$ on $\overline{B_{1/2}}$ and $\fq_{i,\varphi}(z)=P_{\alpha,\varphi}(ie+\sigma z)$ for $\frac34\le|z|\le1$. The quotient in \eqref{q} equals $\int_0^1P_{\alpha,\varphi}(ie+s\sigma z)z\,ds$; hence $\fq_{i,\varphi}(z)$ and its derivatives in $(z,\varphi)$ are bounded on $\{|z|\le1\}\times I$, uniformly in $\sigma\in(0,\frac\rho4]$.
+
+\begin{lemma}[the gradient of $U$]\label{L:grad}
+In the setting of Lemma~\ref{L:local} let $x\in\Omega_\iota\setminus\{x_\iota\}$, and put $t_i:=|y-ie|$, $w_i:=(y-ie)/\rho$, $z_i:=(y-ie)/\sigma$, $\psi_i:=J_i(\varphi)$. Then exactly one of the following holds, and $(DU_\so,DU_\sn,DU_3)(x)$ is as stated.
+\begin{enumerate}[label=\rm(\Roman*),leftmargin=3.2em]
+\item $|y|\ge\rho$ and $t_\pm\ge\rho$: $\quad\big(mP_{\alpha,\varphi}(y),\ 0,\ 0\big)$.
+\item $|y|<\rho$: $\quad\big(mP_{\alpha,\varphi}(y),\ 0,\ \eps m\,p_\beta(y/\rho)\big)$.
+\item[\rm(III$_i$)] $\sigma\le t_i<\rho$: $\quad\big(mP_{\alpha,\varphi}(y),\ \eps m\,p_{\alpha,\psi_i}(w_i),\ 0\big)$.
+\item[\rm(IV$_i$)] $2\theta<t_i<\sigma$: $\quad\big(m\,\fq_{i,\varphi}(z_i),\ Lm\,P_{\alpha,\psi_i}(z_i),\ 0\big)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The three balls of radius $\rho$ about $0,e,-e$ are disjoint, and on $\Omega_\iota$ we have $t_i>2\theta$. Hence the alternatives cover the whole set and do not overlap. Differentiate the formulas of Lemma~\ref{L:local}, noting that $D_x=d^{-1}D_y$. In (I) only the parent cone varies. In (II) it is accompanied by the central cone, and in (III$_i$) by the cone of child $i$. In (IV$_i$) differentiating the flattened parent gives exactly \eqref{q}. In (IV$_i$), $|w_i|=\frac\sigma\rho|z_i|<\frac14$, so $\eps m\,p_{\alpha,\psi_i}(w_i)=\eps m\,P_{\alpha,\psi_i}(w_i)=\eps m(\sigma/\rho)^{-\alpha}P_{\alpha,\psi_i}(z_i)=Lm\,P_{\alpha,\psi_i}(z_i)$ by \eqref{LH}.
+\end{proof}
+
+\begin{proposition}\label{P:map}
+Let $\eps,L,H,M_0$ be as in Subsection~\ref{SS:par}, and let $U$ be defined by \eqref{U}.
+\begin{enumerate}[label=\rm(\roman*)]
+\item The series \eqref{U} converge in $W^{2,2}(B_3)$ and uniformly on $\overline{B_3}$. Hence $U\in W^{2,2}(B_3;\R^{25})\cap C^0(\overline{B_3})$, $U$ is smooth in $B_3\setminus(E\cup\cN)$, and there $DU$ is given by Lemma~\ref{L:grad}.
+\item $|DU|\ge3^{-\alpha}M_k$ on $B_\iota\setminus(E\cup\cN)$ for every $\iota\in\cT_k$.
+\item $\Sing(U)=E\cup\cN$, and $\lim_{r\to0}\essinf_{B_r(x)}|DU|=+\infty$ for every $x\in E$.
+\item $\dH E=s:=\log2/\log(1/\theta)\in(0,1)$, and $\dH\big(E\times(-1,1)^h\big)=s+h$ for every integer $h\ge1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $k\ge1$, $\iota\in\cT_k$ and $j\in\{0,1,2\}$. By \eqref{b-alt} and Lemma~\ref{L:cone}(iii),
+\[
+\|D^j\fb_\iota\|_{L^2(\R^3)}=\eps M_{k-1}(\rho d_{k-1})^{\frac52-j}\,\|D^j(\chi h_{\alpha,\varphi_\iota})\|_{L^2(\R^3)}\le CM_{k-1}d_{k-1}^{1/2},
+\]
+and in the same way $\|D^j\fc_\iota\|_{L^2}\le CM_kd_k^{1/2}$. On the support of $\chi((y_\iota-ie)/\sigma)$ we have $\frac12\le|y_\iota|\le\frac32$, hence $|\fb_\iota-\fb_\iota(x_{\iota i})|\le CM_kd_k\sigma$, $|D\fb_\iota|\le CM_k$ and $|D^2\fb_\iota|\le CM_k/d_k$; so the $j$-th derivatives of $\fp_\iota-\fb_\iota$ are bounded by $CM_kd_k\sigma(\sigma d_k)^{-j}$ on a set of measure at most $C(\sigma d_k)^3$, and $\|D^j(\fp_\iota-\fb_\iota)\|_{L^2}\le CM_kd_k^{1/2}$. Since the $2^k$ maps $\fp_\iota$, $\iota\in\cT_k$, have disjoint supports, and so do the $\fc_\iota$,
+\[
+\Big\|\sum_{\iota\in\cT_k}\fp_\iota\Big\|_{W^{2,2}}+\Big\|\sum_{\iota\in\cT_k}\fc_\iota\Big\|_{W^{2,2}}\le C\,2^{k/2}M_{k-1}d_{k-1}^{1/2}\big(1+H\theta^{1/2}\big)\le C'\big(2H^2\theta\big)^{k/2},
+\]
+which is summable by \eqref{LH}. Similarly $\sup|\fp_\iota|+\sup|\fc_\iota|\le CM_{k-1}d_{k-1}\le C'(H\theta)^k$. For $k=0$, the root cone and its smooth flattenings, as well as the central cone, belong to $W^{2,2}(B_3)\cap C^0(\overline{B_3})$ by Lemma~\ref{L:cone}(iii). This proves the Sobolev convergence. Since the supports within a generation are disjoint, its uniform norm is bounded by the largest uniform norm of its terms. The series of these bounds is geometric because $H\theta<1$. Every point outside $E$ lies in some $D_\iota\subset\Omega_\iota$. The only nonsmooth term in the local formulas can occur at $x_\iota$ since $|x-x_{\iota i}|>2\theta d_k$ for $x\in\Omega_\iota$. This proves the smoothness and the gradient formula. Both $E$ and $\cN$ lie on a line, so their union has zero three-dimensional measure.
+
+(ii) By Lemma~\ref{L:grad}, on $\Omega_\kappa\setminus\{x_\kappa\}$ with $|\kappa|=l$: in the cases (I)--(III), $|DU_\so|=M_l|y|^{-\alpha}\ge3^{-\alpha}M_l$; in the case (IV), $|DU_\sn|=LM_l|z_i|^{-\alpha}\ge M_l$. Now $B_\iota\setminus E$ is the union of the sets $D_\kappa$ over the $\kappa$ which have $\iota$ as an initial segment, and $M_l\ge M_k$ for these.
+
+(iii) By (i), $\Sing(U)\subset E\cup\cN$. In the punctured ball $0<|y_\iota|<\rho$ we are in case (II) and $|DU|\ge M_k|y_\iota|^{-\alpha}$ is unbounded, so $x_\iota\in\Sing(U)$. All other points of this ball are smooth by the local formula, so this singularity is isolated. If $x\in E$, choose its level-$k$ ball $B_\iota$. The tail estimate $|x-x_\iota|<2d_k$ gives $B_{d_k}(x)\subset B_\iota$. Part (ii) therefore yields $\essinf_{B_r(x)}|DU|\ge3^{-\alpha}M_k$ simultaneously for all $0<r\le d_k$. Since $M_k\to\infty$, this proves the asserted limit. In particular $U$ has no $C^1$ representative near $x$, as such a representative would have bounded gradient in a smaller closed ball.
+
+(iv) The sets $E\cap\overline{B_\iota}$, $\iota\in\cT_k$, cover $E$ and have diameter at most $4d_k$; since $2^k(4d_k)^t\to0$ for $t>s$, $\dH E\le s$. Let $\mu$ be the image of the product measure on $\{-1,1\}^{\mathbb N}$ with weights $\frac12,\frac12$ under $(i_j)\mapsto\sum_ji_j\theta^je$, so $\mu(E\cap\overline{B_\iota})=2^{-k}=d_k^{\,s}$. Two points of $E$ whose expansions first differ at the index $j$ have distance at least $2\theta^j-2\sum_{l>j}\theta^l\ge\theta^j$. Hence a ball of radius $r\in[\frac12\theta^k,\frac12\theta^{k-1})$ meets at most one of the sets $E\cap\overline{B_\iota}$, $\iota\in\cT_k$, and $\mu(B_r(x))\le d_k^{\,s}\le(2r)^s$. It follows that every countable cover of $E$ by balls $B_{r_l}(x_l)$ with $r_l<\frac12$ has $\sum_l(2r_l)^s\ge\mu(E)=1$. The same conclusion up to a fixed factor holds for arbitrary covers:
+a nonempty set of diameter $d>0$ lies in an open ball of radius $2d$ about any
+one of its points, and singletons have $\mu$-measure zero.
+Thus $\cH^s(E)>0$. For the product, cover the cube $(-1,1)^h$ by at most $C_h d_k^{-h}$ cubes of side $d_k$. Their products with the $2^k$ cylinders have diameters at most $C_hd_k$. For every $t>s+h$ the sum of the $t$-th powers of these diameters is therefore at most $C_{h,t}d_k^{t-h-s}\to0$. For the reverse inequality, take the product of $\mu$ with Lebesgue measure restricted to $[-1/2,1/2]^h$. A ball of radius $r<1/2$ has product measure at most $(2r)^s(2r)^h$, by projection onto the two factors. This probability measure is carried by $E\times(-1,1)^h$, so summing the bound over any cover gives the lower bound $s+h$.
+\end{proof}
+
+\begin{remark}[means of the gradient]\label{R:means}
+Let $(DU)_{B_r(x)}$ be the mean of $DU$ over $B_r(x)$, and let $\Sigma_2:=\{x\in B_3:\ \limsup_{r\to0}|(DU)_{B_r(x)}|=\infty\}$. Then
+\[
+\Sigma_2=E .
+\]
+At every Cantor point there is a sequence of radii along which these
+matrix averages have norms tending to infinity. At each isolated centre
+the averages are exactly zero for all sufficiently small radii.
+
+The lower bound on $|DU|$ alone would allow cancellation in the mean. Here the boundary values of one block control the mean explicitly.
+
+First, $U$ is of class $C^1$ near every point of $B_3\setminus(E\cup\cN)$. Let $\iota\in\cT_k$. By Lemma~\ref{L:local}, on the set $\{|y_\iota|<1-\frac34\rho\}$ each of $U_1,U_2,U_3$ is the sum of a constant and of an even function of $y_\iota$. The gradient of each even function is odd away from the centre, so integrating it on any concentric ball gives
+\[
+(DU)_{B_r(x_\iota)}=0\qquad\text{for }0<r<(1-\tfrac34\rho)\,d_k .
+\]
+This proves $x_\iota\notin\Sigma_2$. Let now $x\in E$ and $k\ge0$, let $\iota\in\cT_k$ and $i\in\{-1,1\}$ be such that $x\in\overline{B_{\iota i}}$, and put $\varphi:=\varphi_\iota$, $B:=B_{d_k/2}(x)$. In the variable $y=y_\iota$ the ball $B$ is $B_{1/2}(c)$ with $|c-ie|<2\theta$, because $|x-x_{\iota i}|<2d_{k+1}$. Hence $\overline B\subset B_\iota$, $\partial B\subset\Omega_\iota$, and $|y_\iota\mp e|>\frac34\sigma$ on $\partial B$, so that $U_\so=c_\so+M_kd_k\,h_{\alpha,\varphi}(y_\iota)$ on $\partial B$ by Lemma~\ref{L:local}. The two expressions agree throughout a neighbourhood of $\partial B$, as the inequalities there are strict. Their difference in $B$, after the constant is subtracted, is a compactly supported Sobolev function. Each of its first derivatives has integral zero, by approximation with smooth compactly supported functions. Scaling the remaining cone integral gives
+\[
+(DU_\so)_B=\frac{M_k}{|B_{1/2}|}\int_{B_{1/2}(c)}P_{\alpha,\varphi}(y)\,dy .
+\]
+For $y\in B_{1/2}(c)$ we have $\frac14<i\,y\cdot e\le|y|<2$, and therefore, by Lemma~\ref{L:cone}(ii), the first component $\cos\varphi\,P_\alpha$ of $P_{\alpha,\varphi}$ satisfies
+\[
+i\,\ell\big(\cos\varphi\,P_\alpha(y)\big)\cdot e=\cos\varphi\;k_\alpha|y|^{-1-\alpha}\,i\,y\cdot e\ \ge\ 2^{-3-\alpha}k_\alpha\cos\tfrac12 .
+\]
+Since $|\ell(X)|\le\sqrt3\,|X|$ for $X\in V$, we conclude that $|(DU)_{B_{d_k/2}(x)}|\ge3^{-1/2}\,2^{-3-\alpha}k_\alpha\cos\frac12\,M_k$, which tends to infinity as $k\to\infty$. So $x\in\Sigma_2$.
+\end{remark}
+
+\section{The integrand}\label{S:integrand}
+
+\subsection{The background}
+Write a gradient matrix as $X=(X_1,X_2,X_3)$, where $X_1,X_2\in V\times V$ and $X_3\in V$, and put $\nrm X:=\max\{|X_1|,|X_2|,|X_3|\}$. This last norm will be convenient for locating the supports of the corrections. Hessian bounds always refer to the Euclidean norm. For $Y=(Y',Y'')\in V\times V$, put $S_2(Y):=S_\alpha(Y')+S_\alpha(Y'')$ and $Q_2(Y):=Q(Y')+Q(Y'')$. Our starting integrand and our null Lagrangian are
+\[
+F_0(X):=S_2(X_1)+S_2(X_2)+S_\beta(X_3),\qquad
+\cQ(X):=Q_2(X_1)+Q_2(X_2)+Q(X_3).
+\]
+Indeed, Lemma~\ref{L:Qnull} applies to each summand of $\cQ$. The Hessian of $F_0$ is block diagonal and satisfies $\lambda_0\le D^2F_0\le\Lambda_0$, where $\lambda_0:=\min\{\lambda_\alpha,\lambda_\beta\}$ and $\Lambda_0:=\max\{\Lambda_\alpha,\Lambda_\beta\}$. We call $X$ \emph{pure} if the four individual components of $X_1,X_2$ belong to $\cP_\alpha$ and $X_3\in\cP_\beta$. Equation~\eqref{pure} gives
+\begin{equation}\label{F0pure}
+F_0(X)=\cQ(X),\qquad DF_0(X)=D\cQ(X)\qquad\text{for every pure }X.
+\end{equation}
+For $r>0$, $y\ne0$ and $\psi\in I$, the components of $rP_{\alpha,\psi}(y)$ are positive multiples of elements of $K_\alpha$. Both have norm at least $\mu_0 r|y|^{-\alpha}$. Thus
+\begin{equation}\label{purecone}
+\begin{aligned}
+&\mu_0 r|y|^{-\alpha}\ge\tau_\alpha
+  &&\Longrightarrow\quad rP_{\alpha,\psi}(y)\in\cP_\alpha\times\cP_\alpha,\\
+&r|y|^{-\beta}\ge\tau_\beta
+  &&\Longrightarrow\quad rP_\beta(y)\in\cP_\beta .
+\end{aligned}
+\end{equation}
+
+\subsection{Charts}
+On each layer from Lemma~\ref{L:grad} we can read a position from one block of the gradient. To use the gluing lemma, we must also specify where in the whole matrix space we shall read this block. Fix $g\in C^\infty_c((\frac13,1);[0,1])$ with $g=1$ on $[\frac12,\frac34]$ and extend it by zero to $\R$. Fix $\varpi\in C^\infty([0,\infty);[0,1])$ with $\varpi=1$ on $[0,1]$ and $\varpi=0$ on $[2,\infty)$. Consider the compact sets in the open set $\cO$ of Lemma~\ref{L:decode},
+\begin{align*}
+\cK_0&:=\{P_{\alpha,\varphi}(y):\ \varphi\in I,\ \tfrac\rho3\le|y|\le\rho\},\\
+\cK_i&:=\{P_{\alpha,\varphi}(y):\ \varphi\in I,\ \tfrac\rho3\le|y-ie|\le\rho\},\\
+\cK'_i&:=\{P_{\alpha,\psi}(z):\ \psi\in J_i(I),\ \tfrac13\le|z|\le1\}
+\qquad (i=\pm1).
+\end{align*}
+The first three sets, $\cK_0,\cK_+,\cK_-$, are disjoint because decoding gives a position in three disjoint annuli. The last two are disjoint because decoding gives a label in two disjoint intervals. Choose smooth functions $\vartheta_0,\vartheta_+,\vartheta_-,\vartheta'_+,\vartheta'_-\in C^\infty_c(\cO;[0,1])$, each equal to one in a neighbourhood of the corresponding compact set. By compactness we can take the first three supports pairwise disjoint and the last two supports disjoint.
+
+For $Z\in\cO$ write $Y:=\fy(Z)$ and $\phi:=\ff(Z)$. The following formulas specify a cutoff $\eta$ and the profile $\pi$ prescribed where it is needed:
+\begin{align*}
+\eta_0(Z)&:=\vartheta_0(Z)\,g(|Y|/\rho),
+ &\pi_0(Z)&:=p_\beta(Y/\rho),\\
+\eta_i(Z)&:=\vartheta_i(Z)\,g(|Y-ie|/\rho),
+ &\pi_i(Z)&:=p_{\alpha,J_i(\phi)}((Y-ie)/\rho),\\
+\eta'_i(Z)&:=\vartheta'_i(Z)\,g(|Y|),
+ &\pi'_i(Z)&:=\fq_{i,J_i^{-1}(\phi)}(Y).
+\end{align*}
+In each row define $\pi$ on the open subset of $\cO$ where the argument of $g$ lies strictly between $1/3$ and $1$. This contains $\supp\eta$ because $\supp g$ is compactly contained in $(1/3,1)$. Each displayed profile is smooth on its indicated domain. Each $\eta$ extends smoothly by zero to $V\times V$. At a point where $Y=ie$, the middle cutoff is already zero in a neighbourhood.
+
+\begin{lemma}[charts on exact cones]\label{L:charts}
+\begin{enumerate}[label=\rm(\roman*)]
+\item For $Z=P_{\alpha,\varphi}(y)$ with $\varphi\in I$ and $y\ne0$,
+\[
+\eta_0(Z)=g(|y|/\rho),\qquad \eta_i(Z)=g(|y-ie|/\rho).
+\]
+At most one of the three values is nonzero. Whenever the corresponding argument of $g$ belongs to $[1/3,1]$, the corresponding $\vartheta$ equals one near $Z$. On the open annulus the profiles are $p_\beta(y/\rho)$ and $p_{\alpha,J_i(\varphi)}((y-ie)/\rho)$ respectively.
+\item For $Z=P_{\alpha,\psi}(z)$ with $\psi\in J_i(I)$ and $z\ne0$,
+\[
+\eta'_i(Z)=g(|z|),\qquad \eta'_{-i}(Z)=0 .
+\]
+If $1/3\le |z|\le1$, then $\vartheta'_i$ equals one near $Z$. On the open annulus $\pi'_i(Z)=\fq_{i,J_i^{-1}(\psi)}(z)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{L:decode}, decoding the matrix in (i) returns $y,\varphi$. If the radius in one row lies in $[1/3,1]$, then $Z$ belongs to the corresponding $\cK$, so $\vartheta=1$ near $Z$. Outside that annulus $g=0$. This proves all three identities, and the three annuli are disjoint. In (ii) decoding returns $z,\psi$. When $1/3\le |z|\le1$, we have $Z\in\cK'_i$ and hence $\vartheta'_i=1$ near $Z$. The disjointness of the primed supports then gives $\vartheta'_{-i}(Z)=0$. Outside this annulus both primed cutoffs vanish by the common factor $g(|z|)$.
+\end{proof}
+
+\subsection{Constants}
+We first choose constants independent of $\eps,L,H,M_0$.
+\begin{itemize}[leftmargin=2em]
+\item Choose $0<c_*\le1$ and $C_*\ge2$ so that $c_*\le|Z|\le C_*$ on the five supports $\supp\vartheta$. This is possible because their union is a compact subset of $\cO$ and $0\notin\cO$.
+\item Choose $K_0\ge3^\alpha$ bounding $|p_\beta(v)|$ and $|p_{\alpha,\psi}(v)|$ for $1/3\le|v|\le1$, $\psi\in I$. Enlarge it to bound $|\fq_{i,\varphi}(z)|$ for $|z|\le1$, $\varphi\in I$ and $0<\sigma\le\rho/4$. Such a bound follows from the integral formula after \eqref{q}.
+\item For any of the five pairs $(\eta,\pi)$ above, form
+\[
+  A(Y,T):=\eta(Y)\varpi(|T|),\qquad B(Y,T):=\pi(Y)
+\]
+with $T\in V$ or $V\times V$. Choose one $C_0\ge1$ bounding
+$|DA|+|D^2A|$ everywhere and $|B|+|DB|+|D^2B|$ on $\supp A$ for every such pair. The radial function $T\mapsto\varpi(|T|)$ is constant near $0$. On the compact chart supports the decoder and its first two derivatives are bounded, and the radii used to evaluate the profiles stay in $\supp g$. The integral formula after \eqref{q} bounds the derivatives of $\fq$ up to order two uniformly for $0<\sigma\le\rho/4$. This also holds for the decoded angles $J_i^{-1}(\ff(Y))$ outside $I$, since the angle enters only through sine and cosine.
+\item Use the common Hessian bounds $\lambda_0,\Lambda_0$ and this $C_0$ in Lemma~\ref{L:glue}, for $(S,\sQ)=(S_\beta,Q)$ and $(S_2,Q_2)$. Take $R_*,C_1$ to be the respective larger constants and $\kappa_0$ the smaller admissible ratio from Corollary~\ref{C:convex}.
+\end{itemize}
+Now choose $\eps,L,H,M_0$, in that order, so that
+\begin{align}
+&0<\eps\le\min\Big\{\tfrac12,\ \kappa_0,\ \tfrac1{R_*},\ \tfrac1{K_0}\Big\},\label{c-eps}\\
+&L\ge\max\Big\{2,\ \tfrac1{\kappa_0},\ R_*,\ K_0,\ \tfrac{2C_*}{c_*}\Big\},\label{c-L}\\
+&H\ge\tfrac{2C_*L}{c_*},\qquad \eps\rho^\beta c_*^2H>2,\label{c-H}\\
+&M_0\ge\tfrac{\max\{\tau_\alpha,\tau_\beta\}}{\mu_0\eps}.\label{c-M}
+\end{align}
+The first two choices make the ratios $a/b$ small in the gluing lemma. The gap between $L$ and $H$ separates consecutive generations. The strict inequality in \eqref{c-H} will allow the faster cone to disable later corrections near the centre of an older cone. Finally, \eqref{c-M} puts all the exact cones used for comparison above the thresholds in \eqref{purecone}.
+
+\subsection{The corrections and the integrand}
+Fix $k\ge0$, write $m=M_k$, and let $\so,\sn$ denote the old and new block indices of Section~\ref{S:map}. All five corrections of this generation are instances of Lemma~\ref{L:glue}. Table~\ref{Tab} lists the data for each one. Here $W$ is the block to be corrected, which we call the \emph{target}. The source variable is $Z=(Z_1,Z_2)$. The \emph{controlling block} $Z_1$ determines the profile. The \emph{unused block} $Z_2$ enters only through its cutoff. Given the indicated chart $(\eta_\circ,\pi_\circ)$ and scale $b$, the two functions to insert in the lemma are
+\[
+\eta(Z)=\eta_\circ(Z_1/b)\,\varpi(|Z_2|/b),\qquad
+p(Z)=\pi_\circ(Z_1/b).
+\]
+We use $(S,\sQ)=(S_\beta,Q)$ if $W=X_3$ and $(S,\sQ)=(S_2,Q_2)$ otherwise. For example, in the first row the gradient prescribed for $X_3$ is evaluated at the graph $X_3=\eps m\,\pi_0(X_\so/m)$. The first-row correction vanishes when $|X_\sn|\ge2m$. Each differentiation with respect to $Z$ introduces one factor of $b^{-1}$, so the bounds used to choose $C_0$ give exactly \eqref{L1}.
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lcccccc}
+correction & $Z_1$ & $Z_2$ & $W$ & $a$ & $b$ & chart $(\eta_\circ,\pi_\circ)$\\
+\hline
+$\cR_{k,0}$ & $X_\so$ & $X_\sn$ & $X_3$ & $\eps m$ & $m$ & $(\eta_0,\pi_0)$\\
+$\cR_{k,i}$ & $X_\so$ & $X_3$ & $X_\sn$ & $\eps m$ & $m$ & $(\eta_i,\pi_i)$\\
+$\cR'_{k,i}$ & $X_\sn$ & $X_3$ & $X_\so$ & $m$ & $Lm$ & $(\eta'_i,\pi'_i)$
+\end{tabular}
+\caption{Inputs to the gluing lemma at generation $k$, with $m=M_k$ and $i=\pm1$.}\label{Tab}
+\end{table}
+
+Define, on all of $\R^{25\times3}$,
+\begin{equation}\label{F}
+F:=F_0+\sum_{k\ge0}\big(\cR_{k,0}+\cR_{k,+}+\cR_{k,-}+\cR'_{k,+}+\cR'_{k,-}\big).
+\end{equation}
+
+\begin{proposition}\label{P:F}
+Assume \eqref{c-eps}--\eqref{c-H}.
+\begin{enumerate}[label=\rm(\roman*)]
+\item On the support of a correction of scale $b$ one has
+\[
+c_*b\le |Z_1|\le C_*b,\qquad |Z_2|\le 2b,\qquad |W|\le R_*a\le b .
+\]
+In particular $c_*b\le\nrm X\le C_*b$.
+\item The supports of the corrections are pairwise disjoint, and every bounded set meets only finitely many of them.
+\item $F\in C^\infty(\R^{25\times3})$, $F(0)=0$, $DF(0)=0$, and $\lambda\le D^2F\le\Lambda$ with $\lambda:=\frac14\min\{1,\lambda_0\}$ and $\Lambda:=\Lambda_0+2C_1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+On the support of a correction we have $Z_1/b\in\supp\vartheta$ for the cutoff in its chart, and $|Z_2|\le2b$ by the support of $\varpi$. Lemma~\ref{L:glue}(i) gives $|W|\le R_*a$. The last upper bound follows from $R_*\eps\le1$ in the first two rows of Table~\ref{Tab} and $R_*\le L$ in the third row. Since $C_*\ge2$, this proves (i).
+
+The scales occur in the order $M_k<LM_k<M_{k+1}=HM_k$. The respective intervals $[c_*b,C_*b]$ have gaps because $C_*<c_*L$ and $C_*L<c_*H$. Hence different scales have disjoint supports. At one fixed scale the controlling block is the same for every correction, and the corresponding functions $\vartheta$ have disjoint supports. This proves pairwise disjointness. Since $c_*M_k\to\infty$, a bounded set can meet only finitely many supports, proving (ii).
+
+By local finiteness and disjointness of the closed supports, every matrix has a neighbourhood on which $F$ equals $F_0$ or $F_0+\cR$ for one smooth correction. Near the zero matrix $F=F_0$, so Proposition~\ref{P:SY}(ii) gives $F(0)=0$ and $DF(0)=0$. On a neighbourhood with a correction, permute the blocks to write $F=G_0(Z)+S(W)+\cR(Z,W)$. Here $G_0$ is the sum of the two background terms independent of $W$, and its Hessian has the same bounds $\lambda_0,\Lambda_0$. The ratio $a/b$ is either $\eps$ or $1/L$, both at most $\kappa_0$. Corollary~\ref{C:convex} gives the stated bounds on this neighbourhood. They hold on the rest of the space by the bounds for $F_0$.
+\end{proof}
+
+\section{The Euler--Lagrange identity}\label{S:EL}
+
+The integrand has now been defined on the whole matrix space. We verify what it does at a matrix that actually occurs as $DU(x)$. Two points need checking. A correction intended for one generation might read a matrix from another generation. Also, where a cutoff takes values strictly between zero and one, differentiating it produces an extra term. We deal with each point below.
+
+\begin{proposition}\label{P:EL}
+Assume \eqref{c-eps}--\eqref{c-M}. For every $x\in B_3\setminus(E\cup\cN)$ we have
+\[
+ F(DU(x))=\cQ(DU(x)),\qquad DF(DU(x))=D\cQ(DU(x)).
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $x\in B_3\setminus(E\cup\cN)$. There is a unique node $\iota$ with $x\in D_\iota\subset\Omega_\iota$. Write $k=|\iota|$, $m=M_k$, $P=DU(x)$, and use $y,t_i,w_i,z_i,\varphi,\psi_i$ as in Lemma~\ref{L:grad}. The names $P_\so$ and $P_\sn$ refer throughout this proof to the old and the new block at this fixed node. A correction contributes neither value nor derivative at $P$ if $P$ is outside its support. The same holds whenever its source cutoff $\eta$ is zero, since a smooth nonnegative function has derivative zero at each of its zeros.
+
+\smallskip
+\noindent\emph{Which sizes can occur?}
+In cases \textup{(I)}--\textup{(III)} of Lemma~\ref{L:grad}, $|P_\so|=m|y|^{-\alpha}\ge 3^{-\alpha}m$. In \textup{(IV$_i$)}, $|P_\sn|=Lm|z_i|^{-\alpha}>Lm$. Thus $\nrm P\ge3^{-\alpha}m$ everywhere. The upper bounds we need are
+\begin{equation}\label{sizes}
+\begin{aligned}
+ &\nrm P\le Lm &&\text{in \textup{(I)}, \textup{(III)}, and in \textup{(II)} when }|y|\ge\rho/3,\\
+ &Lm<\nrm P<Hm &&\text{in \textup{(IV)}.}
+\end{aligned}
+\end{equation}
+For the first line $|y|\ge\rho/3$, so $|P_\so|\le(3/\rho)^\alpha m<2m$. In \textup{(II)} the third block is then bounded by $\eps K_0m\le m$. In \textup{(III$_i$)}, the new block has the same bound when $|w_i|\ge1/3$. When $|w_i|<1/3$ it has norm $\eps m|w_i|^{-\alpha}\le Lm$ because $t_i\ge\sigma$ and $\eps(\sigma/\rho)^{-\alpha}=L$. For the second line $|P_\so|\le K_0m\le Lm$, while $2\theta<t_i<\sigma$ gives
+\[
+ Lm<|P_\sn|=\eps m(t_i/\rho)^{-\alpha}<\eps m(\theta/\rho)^{-\alpha}=Hm .
+\]
+
+We will also use the following list of blocks on which the background integrand already agrees to first order with its quadratic form:
+\begin{equation}\label{purelist}
+\begin{aligned}
+ &mP_{\alpha,\varphi}(y) &&(0<|y|<3),&
+ &\eps mP_{\alpha,\psi_i}(w) &&(0<|w|\le1/2),\\
+ &LmP_{\alpha,\psi_i}(z) &&(0<|z|\le1),&
+ &\eps mP_\beta(v) &&(0<|v|\le1/2).
+\end{aligned}
+\end{equation}
+Each block is pure by \eqref{purecone}. For instance, each of the two components of the first block has norm at least $\mu_0 3^{-\alpha}m\ge\mu_0\eps M_0\ge\tau_\alpha$. For the other paired blocks the corresponding lower bound is $\mu_0\eps M_0$ and for the last block it is $\eps M_0\ge\tau_\beta$. The zero block is pure as well.
+
+\smallskip
+\noindent\emph{Can a different generation act at $P$?}
+For an earlier generation the largest possible scale is $LM_{k-1}$ (when $k\ge1$). Every such support lies in the region $\nrm X\le C_*Lm/H\le m/2<3^{-\alpha}m$, by \eqref{c-H} and $c_*\le1$. Thus it misses $P$.
+
+For a later generation the scale $b$ is at least $Hm$. The first line of \eqref{sizes} excludes all such corrections whenever it applies, since $Lm<c_*Hm$. There are two cases left.
+\begin{enumerate}[label=\rm(\alph*),leftmargin=2.5em]
+\item In \textup{(IV$_i$)} the second line excludes every scale $b\ge LHm$, because $\nrm P<Hm<c_*LHm$. A correction of the remaining scale $Hm$ reads $P_\sn$, the old block of the next generation. At that scale it reads
+\[
+ \frac{P_\sn}{Hm}=\frac LH P_{\alpha,\psi_i}(z_i)
+ =P_{\alpha,\psi_i}(y'),\qquad
+ y'=\frac{\sigma}{\theta}z_i=\frac{y-ie}{\theta}.
+\]
+Here $|y'|>2$. Hence $|y'|>\rho$ and $|y'\mp e|>\rho$. By Lemma~\ref{L:charts}(i), all three source cutoffs of this scale are zero.
+\item In \textup{(II)} with $|y|<\rho/3$, the matrix is
+\[
+ (P_\so,P_\sn,P_3)=\big(mP_{\alpha,\varphi}(y),0,\eps mP_\beta(y/\rho)\big).
+\]
+A later correction reading $P_\sn$ misses $P$, since this block is zero. One reading $P_\so$ could meet $P$ only if $|P_\so|\ge c_*b$. But in this region $\beta=2\alpha$ gives the exact identity
+\[
+ |P_3|=\eps\rho^\beta\frac{|P_\so|^2}{m}
+ \ \ge\ \eps\rho^\beta c_*^2\frac{b}{m}\,b
+ \ \ge\ \eps\rho^\beta c_*^2H\,b>2b .
+\]
+Table~\ref{Tab} shows that $X_3$ is either the target or the unused block of the correction. In either role its norm is at most $2b$ on the support, by Proposition~\ref{P:F}(i). This excludes the correction even when the old block by itself would pass the source cutoff.
+\end{enumerate}
+
+\noindent\emph{Which correction of generation $k$ can act?}
+The three corrections of scale $m$ miss $P$ in \textup{(IV)}, since $\nrm P>Lm>C_*m$. Elsewhere their controlling block is $P_\so/m=P_{\alpha,\varphi}(y)$, so by Lemma~\ref{L:charts}(i) their three cutoffs in that block read
+\[
+ g(|y|/\rho),\qquad g(t_+/\rho),\qquad g(t_-/\rho).
+\]
+Their open annuli are disjoint. At scale $Lm$ the two corrections read $P_\sn$. This block is zero in \textup{(I)} and \textup{(II)}, and has size at most $\eps K_0m\le m<c_*Lm$ in \textup{(III$_i$)} when $t_i\ge\rho/3$. In the remaining part of \textup{(III$_i$)} and throughout \textup{(IV$_i$)} it is an exact cone, $P_\sn/(Lm)=P_{\alpha,\psi_i}(z_i)$. By Lemma~\ref{L:charts}(ii) the cutoff with sign $-i$ is zero and the one with sign $i$ reads $g(|z_i|)$. Since $|z_i|=t_i/\sigma$, the latter can be nonzero only in \textup{(IV$_i$)}.
+
+This leaves just the following three open layers. The last column gives the target block $W$ on each layer, directly from Lemma~\ref{L:grad}.
+\[
+\begin{array}{c|c|c|c}
+\text{layer}&\text{possible correction}&\text{argument }r\text{ of }g&W\\ \hline
+ \rho/3<|y|<\rho &\cR_{k,0}&|y|/\rho&\eps m\,p_\beta(y/\rho)\\
+ \rho/3<t_i<\rho &\cR_{k,i}&t_i/\rho&\eps m\,p_{\alpha,\psi_i}(w_i)\\
+ \sigma/3<t_i<\sigma &\cR'_{k,i}&t_i/\sigma&m\,\fq_{i,\varphi}(z_i)
+\end{array}
+\]
+For a fixed sign, $\sigma<\rho/3$ separates the two layers about that
+child. Layers about different centres are disjoint because the balls of
+radius $\rho=1/10$ about $0,e,-e$ are disjoint. Outside them all corrections have zero value and derivative at $P$, and every block is zero or appears in \eqref{purelist}. For the last assertion, use $D(\chi h)=Dh$ on $0<|v|\le1/2$ and $D(\chi h)=0$ on $|v|\ge3/4$ for each inserted cone $h$. For the flattened cone use $\fq=0$ on $|z|\le1/2$ and $\fq_{i,\varphi}(z)=P_{\alpha,\varphi}(ie+\sigma z)$ on $3/4\le|z|\le1$. These identities also cover the boundary spheres of the three open layers. Thus \eqref{pure} proves both assertions of the proposition outside the layers.
+
+\smallskip
+\noindent\emph{What happens on a layer?}
+Take the correction specified in the table, and write its variables as $Z=(Z_1,Z_2)$ and $W$, as in Table~\ref{Tab}. In all three rows, $Z_1$ is a pure block from \eqref{purelist} and $Z_2=0$. Lemma~\ref{L:charts} decodes the exact cone $Z_1/b$ and yields
+\[
+ W=a\,p(Z),\qquad \eta(Z)=g(r).
+\]
+Indeed, in the first two rows it returns $y$ and $\varphi$, hence $y/\rho$ or $(y-ie)/\rho$ and $\psi_i=J_i(\varphi)$. In the third row it returns $z_i$ and $\psi_i$; applying $J_i^{-1}$ recovers $\varphi$, as required by $\fq_{i,\varphi}$. The unused cutoff is $\varpi(0)=1$ in every row.
+
+Write $G_0(Z)$ for the background on the two blocks of $Z$, and $S(W)$ and $\sQ(W)$ for the background and the null Lagrangian on the target. On the graph $W=ap(Z)$ the defining formula for the correction and Lemma~\ref{L:glue}(iii) give
+\begin{equation}\label{final}
+\begin{aligned}
+ F(P)&=G_0(Z)+(1-\eta)S(W)+\eta\sQ(W),\\
+ D_WF(P)&=(1-\eta)DS(W)+\eta D\sQ(W),\\
+ D_ZF(P)&=DG_0(Z)+\big(\sQ(W)-S(W)\big)D\eta(Z),
+ \qquad \eta=\eta(Z).
+\end{aligned}
+\end{equation}
+The formula includes points outside the support of $\eta$, where both $\eta$ and $D\eta$ vanish.
+
+If $g(r)=1$, then $D\eta(Z)=0$, since $0\le\eta\le1$ and $\eta(Z)=1$. If $g(r)<1$, then $r$ lies outside $[1/2,3/4]$. In the first two rows the target is an exact cone if $r<1/2$ and
+zero if $r>3/4$. In the last row it is zero if $r<1/2$ and equals
+$mP_{\alpha,\varphi}(ie+\sigma z_i)$ if $r>3/4$. Every one of the exact
+blocks just listed is pure by \eqref{purelist}. Thus $S(W)=\sQ(W)$ and $DS(W)=D\sQ(W)$. This equality of the \emph{values} is precisely what cancels the term multiplying $D\eta$ in \eqref{final}. In both cases the target gives $\sQ(W),D\sQ(W)$ and the two pure source blocks give the corresponding values and derivatives of $\cQ$. The two identities follow.
+\end{proof}
+
+\begin{remark}[a condition on $U$ alone]\label{R:chord}
+The following observation helps explain two features of the construction. Uniform convexity gives
+$(DF(X)-DF(Y))\dd(X-Y)\ge\lambda|X-Y|^2$. For a quadratic form, $(D\cQ(X)-D\cQ(Y))\dd(X-Y)=2\cQ(X-Y)$. Proposition~\ref{P:EL} therefore implies the following condition on pairs of gradients:
+\begin{equation}\label{chordU}
+ \cQ\big(DU(x)-DU(x')\big)\ \ge\ \frac\lambda2\,\big|DU(x)-DU(x')\big|^2
+ \qquad (x,x'\in B_3\setminus(E\cup\cN)).
+\end{equation}
+Conversely, suppose $\Omega\subset\R^n$ is bounded and open, $u\in W^{1,2}(\Omega;\R^N)$, and the analogue of \eqref{chordU} holds for $Du$ and a quadratic null Lagrangian $\cQ$ on a full-measure subset $A$ of $\Omega$. Put $f(X)=\cQ(X)-\frac\lambda4|X|^2$ and $G(X)=D\cQ(X)-\frac\lambda2X$. For $X,Y\in Du(A)$,
+\[
+ f(X)-f(Y)-G(Y)\dd(X-Y)=\cQ(X-Y)-\tfrac\lambda4|X-Y|^2
+ \ \ge\ \tfrac\lambda4|X-Y|^2
+ \ \ge\ \tfrac1{2M}|G(X)-G(Y)|^2 ,
+\]
+where we can take $M=1+2\|D^2\cQ-(\lambda/2)I\|^2/\lambda$. This is the hypothesis of the convex $C^{1,1}$ extension theorem of \cite{AM}. It gives a convex $\widetilde F$ with globally Lipschitz gradient and with $(\widetilde F,D\widetilde F)=(f,G)$ on $Du(A)$. Then $F(X)=\widetilde F(X)+\frac\lambda4|X|^2$ has uniformly monotone, globally Lipschitz gradient and satisfies $DF(Du)=D\cQ(Du)$ almost everywhere. Integrating the supporting-plane inequality, exactly as in Lemma~\ref{L:min}, proves that $u$ minimizes $\int_\Omega F(Dv)\,dx$ in $u+W^{1,2}_0(\Omega;\R^N)$. A direct proof of \eqref{chordU} would thus suffice for a $C^{1,1}$ integrand. Here we obtain \eqref{chordU} from the smooth integrand already constructed.
+
+Two explicit pairs of points show what goes wrong if one omits either the third block or the labels. In the following computations write $\chi(z)=\chi_0(|z|)$.
+
+\smallskip
+\noindent\emph{(a) Omitting the third block.}
+Temporarily put $U_3=0$. The node $\kappa=(-1,-1)$ has the root label $1/4$, since $J_-(1/4)=1/4$. Fix $i\in\{-1,1\}$ and $y'=ie+\rho w$ with $1/2<|w|<3/4$. Compare $x'=x_\kappa+d_2y'$ with $x=H^{-2/\alpha}y'$ near the root. Indeed, $|x|\le H^{-2/\alpha}(1+\rho)<\rho/3$ since $H\ge4$, while $x'$ lies on the insertion layer at $\kappa$. Both nodes have even generation. By Lemma~\ref{L:grad} and homogeneity,
+\[
+ DU_1(x)=M_0P_{\alpha,1/4}(x)=M_2P_{\alpha,1/4}(y')=DU_1(x'),\qquad
+ DU_2(x)=0,\quad DU_2(x')=\eps M_2 p_{\alpha,\psi}(w),
+\]
+where $\psi=J_i(1/4)$. To choose $|w|$, maximize $r^{4-\alpha}\chi_0(r)$ on $[1/2,3/4]$. Its derivative is positive at $1/2$ and its value at $3/4$ is zero. At an interior maximizer it is positive and $r\chi'_0(r)=-(4-\alpha)\chi_0(r)$. At that radius, putting $\omega=w/r$ in \eqref{Pi} gives
+\[
+ p_\alpha(w)_{ij,k}=c_\alpha r^{-\alpha}\chi_0(r)
+ \big(\delta_{ik}\omega_j+\delta_{jk}\omega_i+\delta_{ij}\omega_k-5\omega_i\omega_j\omega_k\big).
+\]
+This tensor is nonzero (take $\omega=e_1$ and the component $22,1$), symmetric in all three indices, and trace-free. Thus its contraction $\ell$ vanishes and the second term in \eqref{Q} is minus its squared norm. The same holds for both scalar multiples in the paired block. Consequently $\cQ(DU(x)-DU(x'))=-|DU(x)-DU(x')|^2<0$. Even monotonicity of $DF$ is incompatible with $DF(DU)=D\cQ(DU)$ almost everywhere for this modified map. Indeed, monotonicity would give a nonnegative value of $\cQ$ for differences of gradients at points of a full-measure set. Both test points lie in smooth regions, so the same inequality would hold at them by approximation. In the actual construction the root supplies an additional block, whose norm at $x$ is $\eps M_0\rho^\beta H^4|y'|^{-\beta}$, while the inserted block at $x'$ has size of order at most $\eps M_0H^2$.
+
+\smallskip
+\noindent\emph{(b) Omitting the labels.}
+Temporarily give every node the same label $\varphi\in I$. Fix a node $\iota$ of generation $k$ and compare $x_\pm=x_\iota+d_k(\pm e+\sigma z)$ with $z=re$, $1/2<r<3/4$. Both points are in \textup{(IV$_\pm$)}. Their new blocks agree and their third blocks vanish. For the old block, the oddness of $P_{\alpha,\varphi}$ and the evenness of $h_{\alpha,\varphi}$ give
+\[
+ M_k^{-1}\big(DU_\so(x_+)-DU_\so(x_-)\big)
+ =(1-\chi_0(r))A(z)-B(z)\otimes D\chi(z),
+\]
+where $A(z)=P_{\alpha,\varphi}(e+\sigma z)+P_{\alpha,\varphi}(e-\sigma z)$ is bounded and
+\[
+ B(re)=\frac{(1+\sigma r)^{1-\alpha}-(1-\sigma r)^{1-\alpha}}{\sigma}\,h_{\alpha,\varphi}(e).
+\]
+The mean value theorem gives $|B(re)|\ge c>0$ throughout the indicated interval, since $r\ge1/2$, $\sigma\le\rho/4$ and $h_{\alpha,\varphi}(e)\ne0$.
+
+Set $v(r)=1-\chi_0(r)$. For every integer $j\ge1$ the positive maximum of $e^{-jr}v(r)$ on $[1/2,3/4]$ occurs at an interior point $r_j$. Indeed, its value at the left endpoint is zero and its derivative at the right endpoint is negative. Thus $v'(r_j)=jv(r_j)>0$. Divide the displayed gradient difference by $M_k|\chi'_0(r_j)|$. Its first term has norm at most $\sup|A|/j$. Its second term is a rank-one matrix of norm $|B(r_je)|\ge c$, on which $Q_2$ vanishes because all $2\times2$ minors vanish. The matrices in this second term stay bounded. Expanding the quadratic form on the sum now gives
+\[
+ \frac{\cQ(DU(x_+)-DU(x_-))}{|DU(x_+)-DU(x_-)|^2}\longrightarrow 0
+ \qquad\text{along }r=r_j .
+\]
+This violates \eqref{chordU} for every $\lambda>0$. With the prescribed labels the new blocks at the same two points differ by $LM_k(P_{\alpha,\psi_+}(z)-P_{\alpha,\psi_-}(z))$. Their difference has norm $2LM_k|z|^{-\alpha}\sin(3/32)$, since $\psi_+-\psi_-=3/16$. Thus the two points no longer have the same controlling gradient.
+\end{remark}
+
+\section{Proofs of Theorem~\ref{T:main} and Corollary~\ref{C:n}}\label{S:proofs}
+
+\begin{proof}[Proof of Theorem~\ref{T:main}]
+Choose the parameters in the order \eqref{c-eps}--\eqref{c-M} and use
+\eqref{U} and \eqref{F} to define $U$ and $F$. Proposition~\ref{P:F}
+gives the uniform lower and upper Hessian bounds. Proposition~\ref{P:map}
+gives the asserted regularity, identifies the singular set and proves the
+blow-up in (iii). Both $E$ and $\cN$ lie on a line, so their union has
+three-dimensional Lebesgue measure zero. Proposition~\ref{P:EL} therefore
+gives $DF(DU)=D\cQ(DU)$ almost everywhere in $B_3$.
+Lemma~\ref{L:min} gives (i). Equality of the two energies forces
+$D\varphi=0$ almost everywhere. Since $\varphi\in W^{1,2}_0(B_3)$,
+Poincar\'e's inequality gives $\varphi=0$, which proves uniqueness.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{C:n}]
+Put $h=n-3$. Since $\widehat U$ is independent of $x''$, its weak gradient
+is $(DU,0)$ and it belongs to $W^{1,2}(\Omega;\R^{25})$ by Fubini's
+theorem. The Hessian of $\widehat F$ has diagonal blocks $D^2F$ and the
+identity, giving the claimed constants. The form
+$\widehat\cQ(X',X''):=\cQ(X')$ is still a sum of minors, now using the
+first three columns of a $25\times n$ matrix. Consequently
+\[
+D\widehat F(D\widehat U)=(DF(DU),0)=(D\cQ(DU),0)
+=D\widehat\cQ(D\widehat U)\qquad\text{almost everywhere in }\Omega .
+\]
+Lemma~\ref{L:min} and the zero-boundary Poincar\'e inequality give
+minimality and uniqueness.
+
+For $x'\notin\Sing(U)$ the product map is smooth near $(x',x'')$.
+For $x'\in\Sing(U)$ its gradient is essentially unbounded in every
+neighbourhood of $(x',x'')$. Indeed, each such neighbourhood contains a
+product of two open balls about $x'$ and $x''$. On the first ball $|DU|$
+exceeds any prescribed bound on a set of positive measure, by the cone
+formula at an isolated centre and by Theorem~\ref{T:main}(iii) on $E$.
+Taking its product with the second ball preserves positivity of measure.
+A $C^1$ gradient would be bounded on a smaller closed ball.
+This proves the asserted equality of singular sets.
+Proposition~\ref{P:map}(iv) gives dimension $s+h$ for the product of $E$
+with the open cube, where $s=\dH E>0$. The product of $\cN$ with the cube
+is a countable union of $h$-dimensional cubes and has dimension $h$.
+The dimension of their union is therefore $s+h$.
+\end{proof}
+
+\begin{remark}[second derivatives]
+Let $s=\dH E$. We have $U\in W^{2,2}(B_3)$, and its second derivatives also satisfy
+\[
+\int_{B_3}\Big(\frac{|D^2U|}{1+|DU|}\Big)^q\,dx=+\infty\qquad\text{for every }q\ge3-s .
+\]
+Indeed, for $\iota\in\cT_k$ the annulus $A_\iota:=\{2<|y_\iota|<\frac52\}$ is contained in $D_\iota$, and there $DU=(M_kP_{\alpha,\varphi_\iota}(y_\iota),0,0)$ in the notation of Lemma~\ref{L:grad}. As $P_{\alpha,\varphi}$ is homogeneous of degree $-\alpha$, $|D^2U|\ge\alpha|DU|/|x-x_\iota|$ on $A_\iota$, and $|DU|\ge(\frac52)^{-\alpha}M_0\ge1$ by \eqref{c-M}. So the integral over $A_\iota$ is at least $c\,d_k^{\,3-q}$ with $c=c(q)>0$, and the sum over all nodes is $c\sum_k(2\theta^{3-q})^k=+\infty$ if $2\theta^{3-q}\ge1$, i.e.\ if $q\ge3-s$.
+\end{remark}
+
+\appendix
+
+\section{Proof of Proposition~\ref{P:SY}}\label{S:app}
+
+Throughout, $0<\gamma<\sqrt6-2$ is fixed, $s=1+\gamma$, $t=\frac{1-\gamma}3$, $K:=K_\gamma=\{a\,\Pi_\gamma(\omega):a\ge0,\ \omega\in\mathbb S^2\}$, and $Q,\ell,\Pi_\gamma$ are as in \eqref{Q}, \eqref{Pi}.
+
+We first compare the values of $Q$ at differences of two points of the cone. This is the estimate that lets a uniformly convex function have the prescribed derivative $DQ$ there. Indeed, since $Q$ is quadratic,
+\[
+ Q(X)-Q(Y)-DQ(Y)\dd(X-Y)=Q(X-Y).
+\]
+Thus a positive lower bound on the right says exactly how far the graph at $X$ lies above the tangent plane at $Y$.
+
+\begin{lemma}\label{L:chord}
+There is $b_0>0$ such that $Q(X-Y)\ge b_0|X-Y|^2$ for all $X,Y\in K$. Moreover $K$ is closed, $K\setminus\{0\}$ is a smooth embedded three-dimensional submanifold of $V$, and $Q(\tau)\ge b_0|\tau|^2$ for all $\tau$ tangent to $K\setminus\{0\}$.
+\end{lemma}
+\begin{proof}
+Let $X=a\,\Pi_\gamma(\omega)$, $Y=b\,\Pi_\gamma(\nu)$, and put $v:=a\omega-b\nu\in\R^3$, $m:=a\,\omega\otimes\omega\otimes\omega-b\,\nu\otimes\nu\otimes\nu$. Then $m$ is symmetric, $\sum_jm_{ijj}=v_i$, and
+\[
+X-Y=\Gamma-s\,m,\qquad\Gamma_{ij,k}:=\delta_{ik}v_j+\delta_{jk}v_i-t\,\delta_{ij}v_k .
+\]
+Let $\Gamma^\top_{ij,k}:=\Gamma_{ik,j}$. To compute $\Gamma\dd\Gamma^\top$, denote the three arrays $\delta_{ik}v_j,\delta_{jk}v_i,\delta_{ij}v_k$ by $A,B,C$. Each has squared norm $3|v|^2$ and the inner product of any two different ones is $|v|^2$. Interchanging $j$ and $k$ exchanges $A$ and $C$ and fixes $B$. Consequently
+\[
+ \Gamma\dd\Gamma^\top=(A+B-tC)\dd(C+B-tA)
+   =\big[(2-t)^2+2(1-2t)\big]|v|^2=(6-8t+t^2)|v|^2.
+\]
+By the symmetry and trace identity for $m$, each of $A,B,C$ has inner product $|v|^2$ with $m$. Thus $\Gamma\dd m=\Gamma^\top\dd m=(2-t)|v|^2$. Also, $\sum_j(X-Y)_{ij,j}=(4-t-s)v_i$. Therefore
+\[
+Q(X-Y)=\big[(4-t-s)^2-(6-8t+t^2)+2s(2-t)\big]|v|^2-s^2|m|^2=(10-4s+s^2)|v|^2-s^2|m|^2 .
+\]
+With $q:=\omega\cdot\nu$ we have $|v|^2=a^2+b^2-2abq$ and $|m|^2=a^2+b^2-2abq^3$, so
+\[
+3|v|^2-|m|^2=2(a-b)^2+2ab\,(1-q)^2(2+q)\ge0 .
+\]
+Hence $Q(X-Y)\ge(10-4s-2s^2)|v|^2=(4-8\gamma-2\gamma^2)|v|^2$, and the coefficient is positive because $\gamma<\sqrt6-2$. Since $|X-Y|\le|\Gamma|+s|m|\le\sqrt3(2+t+s)|v|$, the first assertion holds with $b_0:=(4-8\gamma-2\gamma^2)/(3(2+t+s)^2)$. For closedness, observe that $|a\Pi_\gamma(\omega)|=a/c_\gamma$. A convergent sequence in $K$ therefore has bounded radial parameters. On taking a subsequence, the parameters and directions converge, so the limit belongs to $K$. Away from zero, the parametrization $v\mapsto |v|\Pi_\gamma(v/|v|)$ has the smooth left inverse $X\mapsto\ell(X)/(4-t-s)$. It is therefore an embedding. Finally, apply the chord inequality to two points on a smooth curve in $K\setminus\{0\}$. Divide by the squared difference of the curve parameters and take the limit to get the claimed tangent inequality.
+\end{proof}
+
+\emph{Step 1. A convex function with the right values on the cone.}
+At each $Y\in K$ place a paraboloid with the value and slope of $Q$ at $Y$ and a small positive curvature. The chord inequality ensures that this paraboloid stays below $Q$ on $K$. We take the supremum of all of them. More precisely, set $c:=b_0/2$ and, for $Z\in V$, put
+\[
+G(Z):=\sup_{Y\in K}\Phi(Z,Y),\qquad\Phi(Z,Y):=Q(Z)-Q(Z-Y)+c|Z-Y|^2 .
+\]
+Since $\Phi(Z,Y)-c|Z|^2=(DQ(Y)-2cY)\dd Z+c|Y|^2-Q(Y)$ is affine in $Z$, the function $G-c|\cdot|^2$ is convex. By Lemma~\ref{L:chord} with $Y=0$, $Q(Y)\ge b_0|Y|^2$ for $Y\in K$. Hence $\Phi(Z,Y)\le c|Z|^2+C|Y||Z|-(b_0-c)|Y|^2$; thus the supremum is attained, at points with $|Y|\le C|Z|$, and $c|Z|^2=\Phi(Z,0)\le G(Z)\le C|Z|^2$. As $K$ is a cone, $G$ is positively homogeneous of degree two. If $X\in K$, then by Lemma~\ref{L:chord}
+\[
+\Phi(X,Y)\le Q(X)-(b_0-c)|X-Y|^2\qquad\text{for all }Y\in K,
+\]
+so $G(X)=Q(X)$, and $Y=X$ is the only maximum point.
+
+We claim that $G$ is smooth in a neighbourhood of $K\setminus\{0\}$ and that $DG=DQ$ on $K\setminus\{0\}$. Let $X\in K\setminus\{0\}$. If $Z_l\to X$ and $Y_l$ are maximum points of $\Phi(Z_l,\cdot)$, then $(Y_l)$ is bounded and each of its limit points maximizes $\Phi(X,\cdot)$; so $Y_l\to X$. Next, $D_Y\Phi(Z,Y)=(D^2Q-2cI)(Z-Y)$ vanishes at $Y=Z$, and $D^2_Y\Phi=-D^2Q+2cI$. The vanishing of the first derivative means that the second derivatives of a parametrization contribute nothing to the Hessian at $Y=X$. Hence, in a local parametrization of $K$ near $X$, the point $Y=X$ is a critical point of $\Phi(X,\cdot)|_K$ whose Hessian is $\tau\mapsto-2Q(\tau)+2c|\tau|^2\le-b_0|\tau|^2$ on the tangent space, by Lemma~\ref{L:chord}. By the implicit function theorem, for $Z$ near $X$ the function $\Phi(Z,\cdot)|_K$ has a unique critical point $Y(Z)$ near $X$, depending smoothly on $Z$; by the first part of the argument it is the maximum point. So $G(Z)=\Phi(Z,Y(Z))$ is smooth near $X$. At $Z=X$ the term containing $DY(X)$ in the chain rule vanishes, since $D_Y\Phi(X,X)=0$. This gives $DG(X)=D_Z\Phi(X,X)=DQ(X)$. By homogeneity there is an open cone $\cU\supset K\setminus\{0\}$ on which $G$ is smooth, and $D^2G\ge2c$ there.
+
+\emph{Step 2. Smoothing away from the origin.}
+We already know that $G$ is smooth near the nonzero part of $K$. To smooth the rest, we average $G$ after small linear changes of variables. Two features of this choice matter. Each change of variables preserves convexity, and each commutes with dilations. Let $D:=\dim V=15$ and identify $V$ with $\R^D$ and the linear maps of $V$ with $\R^{D\times D}$. Fix a non-negative $\varrho\in C^\infty_c(\R^{D\times D})$ with integral one, depending only on $|A|$ and supported in $\{|A|\le1\}$. For $0<\delta<\frac14$ let
+\[
+G_\delta(Z):=\int G\big((I+\delta A)Z\big)\,\varrho(A)\,dA .
+\]
+$G_\delta$ is positively homogeneous of degree two. Since $|(I+\delta A)Z|\ge(1-\delta)|Z|$ on the support of $\varrho$, for each such $A$ the quadratic form $Z\mapsto|(I+\delta A)Z|^2-(1-\delta)^2|Z|^2$ is non-negative, hence convex, and therefore $G_\delta-c(1-\delta)^2|\cdot|^2$ is convex. For $u=e_1$, the vector $Au$ is the first column of $A$. Integrating $\varrho$ in the remaining columns gives a smooth density $k$ on $V$, supported in $\overline B_1$. For any unit vector $u$ choose an orthogonal $R$ with $Re_1=u$. The change $A\mapsto AR$ preserves both volume and $|A|$, so $Au$ has the same density $k$. Consequently
+\[
+G_\delta(Z)=\int_VG\big(Z+\delta|Z|\xi\big)k(\xi)\,d\xi=\int_VG(Y)\,\big(\delta|Z|\big)^{-D}k\Big(\frac{Y-Z}{\delta|Z|}\Big)\,dY\qquad(Z\ne0).
+\]
+The second integral has a smooth kernel in $Z\ne0$. For $Z$ in a fixed compact subset of $V\setminus\{0\}$ its $Y$-support stays bounded, so differentiation under the integral gives $G_\delta\in C^\infty(V\setminus\{0\})$. On a compact subset of $\cU$ one can differentiate the original formula involving $G((I+\delta A)Z)$, since its arguments stay in $\cU$ for small $\delta$. The first two derivatives then converge uniformly to those of $G$, as do the values.
+
+\emph{Step 3. Keeping the original function near the cone.}
+The set $K\cap\{|Z|=1\}$ is compact. On the unit sphere one can therefore choose two nested open neighbourhoods of this set with closures inside the smooth region. Extending them radially, choose open cones $\cU_0,\cU_1$ with $K\setminus\{0\}\subset\cU_0$, $\overline{\cU_0}\setminus\{0\}\subset\cU_1$ and $\overline{\cU_1}\setminus\{0\}\subset\cU$, and a function $\zeta\in C^\infty(V\setminus\{0\};[0,1])$, homogeneous of degree zero, with $\zeta=1$ on $\cU_0$ and $\zeta=0$ outside $\cU_1$. Let
+\[
+\widetilde G:=\zeta\,G+(1-\zeta)\,G_\delta\qquad\text{on }V\setminus\{0\}.
+\]
+$\widetilde G$ is smooth, homogeneous of degree two, and equals $G$ on $\cU_0$. Outside $\overline{\cU_1}$ this function is simply $G_\delta$. On $\overline{\cU_1}\cap\{|Z|=1\}$ its Hessian is $\zeta D^2G+(1-\zeta)D^2G_\delta+\mathcal E_\delta$. Every term in $\mathcal E_\delta$ contains either $G-G_\delta$ or $DG-DG_\delta$, multiplied by a first or second derivative of $\zeta$. Thus $\mathcal E_\delta\to0$ uniformly there. Since $D^2G\ge2c$ on $\cU$ and $D^2G_\delta\ge2c(1-\delta)^2\ge c$, we may fix $\delta$ such that $D^2\widetilde G\ge\frac c2$ on the unit sphere, hence on $V\setminus\{0\}$ by homogeneity; and $D^2\widetilde G\le C$ for the same reason.
+
+\emph{Step 4. Replacing the function by a quadratic near zero.}
+A smooth function on the punctured space which is homogeneous of degree two need not be twice differentiable at zero. We therefore use the ordinary quadratic close to zero and spread the transition over a large range of radii. Let $\varsigma\in C^\infty(\R;[0,1])$ be as in the proof of Lemma~\ref{L:glue}, that is, $\varsigma=1$ on $(-\infty,0]$ and $\varsigma=0$ on $[1,\infty)$, and for $T\ge1$ let
+\[
+S_\gamma(Z):=\widetilde G(Z)+\varsigma\big(T^{-1}\log|Z|\big)\big(\tfrac12|Z|^2-\widetilde G(Z)\big),\qquad S_\gamma(0):=0 .
+\]
+Then $S_\gamma=\frac12|\cdot|^2$ on $\overline{B_1}$, $S_\gamma=\widetilde G$ outside $B_{e^T}$, and $S_\gamma\in C^\infty(V)$. The first and second derivatives of $Z\mapsto\varsigma(T^{-1}\log|Z|)$ are bounded by $C/(T|Z|)$ and $C/(T|Z|^2)$, while $|\widetilde G-\frac12|Z|^2|\le C|Z|^2$ and $|D\widetilde G-Z|\le C|Z|$. Hence $D^2S_\gamma$ differs by at most $C/T$ from a convex combination of $I$ and $D^2\widetilde G$, and for $T$ large $\frac12\min\{1,\frac c2\}\le D^2S_\gamma\le C$. With $\tau_\gamma:=e^T$, properties (i) and (ii) hold, and (iii) holds because $S_\gamma=\widetilde G=G$ on $\cU_0\setminus B_{\tau_\gamma}$, where $G=Q$ and $DG=DQ$ on $K$. \qed
+
+\begin{thebibliography}{9}
+\bibitem{AM} D.~Azagra, C.~Mudarra, \emph{An extension theorem for convex functions of class $C^{1,1}$ on Hilbert spaces}. J. Math. Anal. Appl. \textbf{446} (2017), 1167--1182.
+\bibitem{CE} M.~Chipot, L.~C.~Evans, \emph{Linearisation at infinity and Lipschitz estimates for certain problems in the calculus of variations}. Proc. Roy. Soc. Edinburgh Sect. A \textbf{102} (1986), 291--303.
+\bibitem{DF} C.~De Filippis, \emph{Necessity of Ladyzhenskaya \& Ural'tseva's sufficient conditions in nonuniform ellipticity}. Preprint (2026), \href{https://arxiv.org/abs/2608.30898}{arXiv:2608.30898}.
+\bibitem{Mo} C.~Mooney, \emph{Book review: Regularity theory for elliptic PDE, by X.~Fern\'andez-Real and X.~Ros-Oton}. Bull. Amer. Math. Soc. \textbf{61} (2024), 515--524.
+\bibitem{MS} C.~Mooney, O.~Savin, \emph{Some singular minimizers in low dimensions in the calculus of variations}. Arch. Ration. Mech. Anal. \textbf{221} (2016), 1--22.
+\bibitem{SS} C.~Scheven, T.~Schmidt, \emph{Asymptotically regular problems II: Partial Lipschitz continuity and a singular set of positive measure}. Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{8} (2009), 469--507.
+\bibitem{SY1} V.~\v{S}ver\'ak, X.~Yan, \emph{A singular minimizer of a smooth strongly convex functional in three dimensions}. Calc. Var. Partial Differential Equations \textbf{10} (2000), 213--221.
+\bibitem{SY2} V.~\v{S}ver\'ak, X.~Yan, \emph{Non-Lipschitz minimizers of smooth uniformly convex functionals}. Proc. Natl. Acad. Sci. USA \textbf{99} (2002), 15269--15276.
+\end{thebibliography}
+
+\end{document}
+
