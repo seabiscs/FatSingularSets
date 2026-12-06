@@ -1,0 +1,479 @@
+\documentclass[10pt,a4paper]{amsart}
+%\oddsidemargin 20pt
+%\evensidemargin 20pt
+%\marginparwidth 29pt
+%\textwidth 1000pt
+%
+%\textheight 760pt
+%\topmargin -35pt
+%\usepackage[scrtime]{prelim2e}
+\usepackage{verbatim}
+%\usepackage[dvips]{color}
+%\usepackage[active]{srcltx}
+
+
+
+
+%\usepackage[subpreambles=true]{standalone}
+%\usepackage{pgfplots}
+
+
+\usepackage[toc]{appendix}
+\usepackage[T1]{fontenc}
+%\newcommand{\tail}{\textnormal{\texttt{Tail}}}
+\usepackage[notref,notcite]{showkeys}
+%\usepackage[nottoc]{tocbibind}
+\usepackage{graphicx}
+\usepackage{enumerate}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{color}
+\def\loc{\operatorname{loc}}
+\usepackage{cite}
+\usepackage{ latexsym }
+\definecolor{citation}{rgb}{0.11,0.67,0.84}
+\definecolor{formula}{rgb}{0.1,0.2,0.6}
+\definecolor{url}{rgb}{0.11,0.67,0.84}
+\usepackage{pgf,tikz}
+\usepackage{mathrsfs}
+\usepackage{fancyhdr}
+\usepackage{dutchcal}
+\newcommand{\mnr}[1]{\mathop{\nr{#1}\hskip -2,45em -\, \!\!\!}\nolimits}
+
+\newcommand{\medint}{-\kern -,375cm\int}
+
+\newcommand{\medintinrigo}{-\kern -,315cm\int}
+%\newcommand{\nra}{-\kern -,225cm\nr}
+\makeatletter
+\newcommand{\linethrough}{\mathpalette\@thickbar}
+\newcommand{\@thickbar}[2]{{#1\mkern0mu\vbox{
+    \sbox\z@{$#1#2\mkern-0.5mu$}%
+    \dimen@=\dimexpr\ht\tw@-\ht\z@+2\p@\relax % The +2 represents the vertical shift of the line.
+    \hrule\@height0.5\p@ % The 0.5 represent the thickness on the line.
+    \vskip\dimen@
+    \box\z@}}
+}
+\makeatother
+
+\newcommand{\mathstrike}[1]{\ensuremath{\linethrough{#1}}}
+
+\newcommand{\nra}[1]{\mathstrike{\lVert} #1 \rVert}
+\newcommand{\snra}[1]{\mathstrike{[} #1 ]}
+\newcommand{\vv}{\mathcal{v}}
+\newcommand{\kk}{\kappa}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remo}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+
+\usepackage{dsfont}
+
+\newcommand{\reqnomode}{\tagsleft@false}
+
+% ----------------------------------------------------------------
+\vfuzz3pt % non annoiare per fuoriuscite verticali di 3 pt
+\hfuzz2pt % Don't report over-full h-boxes if over-edge is small
+% ----------------------------------------------------------------
+
+%layout
+%\textwidth = 14.7 cm
+%\textheight = 22.4 cm 
+%\oddsidemargin = 1cm
+%\evensidemargin = 1cm 
+%\topmargin = 1mm
+%\headheight = 0.2 cm
+%\headsep = 0.7 cm
+
+\textwidth = 15.5 cm
+\textheight = 23.6 cm 
+\oddsidemargin = 0.2cm
+\evensidemargin = 0.4cm 
+\topmargin = 1mm
+\headheight = 0.2 cm
+\headsep = 0.7 cm
+
+
+
+\usepackage{hyperref}
+%\usepackage[colorlinks,pdfpagelabels,pdfstartview = FitH,bookmarksopen = true,bookmarksnumbered = true,urlcolor=url,linkcolor = formula,plainpages = false,hypertexnames = false,citecolor = citation] {hyperref}
+
+\def\snail{\textnormal{\texttt{snail}}}
+\def\rhs{\textnormal{\texttt{rhs}}_{\theta}}
+\def\rhsp{\textnormal{\texttt{rhs}}_{\theta}^{+}}
+\def\setti{\textnormal{set}}
+\def \cacc{\textnormal{\texttt{cccp}}}
+\def \seto{\textnormal{\texttt{set}}}
+\def \ecc{\textnormal{\texttt{exs}}}
+\def \av{\textnormal{\texttt{av}}}
+\newcommand\ccc{\texttt{c}}
+\newcommand{\rad}{\textnormal{\texttt{rad}}}
+\def\dys{\displaystyle}
+\def\vs{\vspace{1mm}}
+\def\dxy{\,{\rm d}x{\rm d}y}
+\def\dx{\,{\rm d}x}
+\def\dz{\,{\rm d}z}
+\def\dtt{\,{\rm d}t}
+\def\dll{\,{\rm d}l}
+\def\ds{\,{\rm d}s}
+\def\dt{\,{\rm d}t}
+\def\dy{\,{\rm d}y}
+\def\dzz{\,{\rm d}z'}
+\def \d{\,{\rm d}}
+\def \diver{\,{\rm div}}
+\def\dist{\,{\rm dist}}
+\def\eup{\,{\rm ess\, sup}}
+\def\eif{\,{\rm ess\, inf}}
+\def\supp{\,{\rm supp}}
+\def\diam{\,{\rm diam}}
+\def\kkk{\,{\texttt{k} }}
+\def \intt{\,{\rm int}}
+%\newcommand\ccc{\mathfrak{c}}
+%\def\osc{\,{\rm osc}}
+
+\allowdisplaybreaks
+\makeatletter
+\DeclareRobustCommand*{\bfseries}{%
+  \not@math@alphabet\bfseries\mathbf
+  \fontseries\bfdefault\selectfont
+  \boldmath
+}
+
+\DeclareMathOperator*{\osc}{osc}
+
+\makeatother
+
+\newlength{\defbaselineskip}
+\setlength{\defbaselineskip}{\baselineskip}
+\newcommand{\setlinespacing}[1]
+           {\setlength{\baselineskip}{#1 \defbaselineskip}}
+\newcommand{\mint}{\mathop{\int\hskip -1,05em -\, \!\!\!}\nolimits}
+
+
+
+
+\def \diver{\,{\rm div}}
+%\newcommand{\mint}{\mathop{\int\hskip -1,05em -\, \!\!\!}\nolimits}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rn}{\mathbb{R}^{n}}
+\newcommand{\RN}{\mathbb{R}^{N}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\dif}{\mathrm{d}}
+\newcommand{\tF}{\tilde{F}}
+\newcommand{\tu}{\tilde{u}}
+\newcommand{\tv}{\tilde{v}}
+\newcommand{\tw}{\tilde{w}}
+\newcommand{\tha}{\tilde{h}}
+\newcommand{\BB}{\mathbb{B}}
+\newcommand{\BBV}{\mathbb{B}_{\mathbb{V}}}
+\newcommand{\Lscr}{\mathscr{L}}
+\newcommand{\Mscr}{\mathscr{M}}
+\newcommand{\Sscr}{\mathscr{S}}
+\newcommand{\mV}{\mathcal{V}}
+\newcommand{\mC}{\mathcal{C}}
+\newcommand{\mD}{\mathcal{D}}
+\newcommand{\mS}{\mathcal{S}}
+\newcommand{\q}{\mathcal{Q}}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\arn}{\mathbb{R}^n}
+\newcommand{\card}{\#}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Lcal}{\mathcal{L}}
+\newcommand{\ti}[1]{\tilde{#1}}
+\newcommand{\mf}[1]{\textnormal{\texttt{#1}}}
+
+
+
+\newcommand{\ONE}{\mathbf{1}}
+\newcommand{\restrict}{\begin{picture}(10,8)\put(2,0){\line(0,1){7}}\put(1.8,0){\line(1,0){7}}\end{picture}}
+
+%\newcommand{\diam}{\mathrm{diam}}
+%\newcommand{\dist}{\mathrm{dist}}
+\newcommand{\Lebo}{\mathcal{L}^{1}}
+\newcommand{\lebn}{\mathcal{L}^{n}}
+\newcommand{\Ha}{\mathcal{H}^{n-1}}
+%\newcommand{tow}{\rightharpoonup}
+\newcommand{\lip}{\operatorname{lip}}
+\newcommand{\CC}{\operatorname{C}}
+\newcommand{\WW}{\operatorname{W}}
+\newcommand{\LL}{\mathrm{L}}
+\newcommand{\hold}{\operatorname{C}}
+\newcommand{\lebe}{\operatorname{L}}
+\newcommand{\LIP}{\operatorname{LIP}}
+%\newcommand{\lebe}{\operatorname{L}}
+\newcommand{\sobo}{\operatorname{W}}
+\newcommand{\bv}{\operatorname{BV}}
+\newcommand{\di}{\operatorname{div}}
+\newcommand{\weak}{\rightharpoonup}
+\newcommand{\wstar}{\stackrel{*}{\rightharpoonup}}
+\newcommand{\toY}{\overset{\mathrm{Y}}{\to}}
+\newcommand{\Tan}{\operatorname{Tan}}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\bala}{\mathcal{B}}
+\newcommand{\rrr}{\textnormal{\texttt{r}}}
+\newcommand{\ball}{\operatorname{B}}
+%\newcommand{\bv}{\operatorname{BV}}
+%\newcommand{\dif}{\operatorname{d}\!}
+%\newcommand{\sobo}{\operatorname{W}}
+\newcommand{\D}{\mathscr{D}}
+\newcommand{\locc}{\operatorname{loc}}
+\newcommand{\F}{\mathscr{F}}
+\newcommand{\BV}{\mathrm{BV}}
+\newcommand{\m}{\operatorname{m}}
+\newcommand{\dista}{\operatorname{dist}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\V}{\mathbb{V}}
+\newcommand{\W}{\mathbb{W}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\lin}{\mathscr{L}( \V , \W )}
+\newcommand{\trace}{\operatorname{Tr}}
+\newcommand{\Meas}{\mathcal{M}^{+}_{1}}
+\newcommand{\SV}{\mathbb{S}_{\V}}
+\newcommand{\X}{\mathbb{R}^n}
+\newcommand{\Y}{\mathbb{R}^N}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\U}{\mathbb{U}}
+\newcommand{\cd}[1]{\textcolor[rgb]{0.90,0.00,0.00}{#1}}
+\newcommand{\rr}{\varrho}
+\newcommand{\snr}[1]{\lvert #1\rvert}
+\newcommand{\nr}[1]{\lVert #1 \rVert}
+\newcommand{\rif}[1]{(\ref{#1})}
+\newcommand{\tx}[1]{\textnormal{\texttt{#1}}}
+\newcommand{\stackleq}[1]{\stackrel{\rif{#1}}{ \leq}}
+\newcommand{\htt}{\tilde{H}}
+%\newcommand{{s}}{s_{p}}
+%\newcommand{{t}}{s_{q}}
+\def\loc{\operatorname{loc}}
+%modificable commands i.e. if you do not like the notation
+%\newcommand{\f}{\varphi}
+\newcommand{\gm}{\gamma_{-}}
+\def\eqn#1$$#2$${\begin{equation}\label#1#2\end{equation}}
+\newcommand{\gp}{\gamma_{+}}
+\newcommand{\jj}{\mathcal{j}}
+\newcommand{\hh}{\mathcal{h}}
+\newcommand{\data}{\textit{\texttt{data}}}
+\newcommand{\p}{\partial}
+\newcommand{\tp}{\textup}
+\newcommand{\e}{\varepsilon}
+\def\supp{\,{\rm supp }}
+\def\D{\mathrm D}
+
+\def \red{\textcolor{red}}
+
+
+
+
+\def\Xint#1{\mathchoice
+   {\XXint\displaystyle\textstyle{#1}}%
+   {\XXint\textstyle\scriptstyle{#1}}%
+   {\XXint\scriptstyle\scriptscriptstyle{#1}}%
+   {\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+   \!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}
+     \vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\ddashint{\Xint=}
+\def\dashint{\Xint-}
+
+%\newcommand{\mres}{\!\mathbin{\vrule height 1.6ex depth 0pt width
+%0.13ex\vrule height 0.13ex depth 0pt width 1.1ex}\!}
+
+
+
+
+
+\delimitershortfall=-0.1pt
+
+
+
+\author[De Filippis]{Cristiana De Filippis}  \address{Cristiana De Filippis\\Dipartimento SMFI, Universit\`a di Parma\\ Parco Area delle Scienze 53/A, 43124 Parma, Italy} \email{\url{cristiana.defilippis@unipr.it}}
+\author[Kristensen]{Jan Kristensen}
+\address{Jan Kristensen\\
+Mathematical Institute, University of Oxford\\
+Radcliffe Observatory Quarter (550)\\
+Woodstock Road, Oxford, OX2 6GG}
+\email{\url{kristens@maths.ox.ac.uk}}
+
+\author[Mingione]{Giuseppe Mingione}
+\address{Giuseppe Mingione\\
+Dipartimento SMFI, Universit\`a di Parma\\
+Parco Area delle Scienze 53/a, I-43124, Parma, Italy}
+\email{\url{giuseppe.mingione@unipr.it}}
+
+\begin{document}
+
+\subjclass[2020]{35B65, 35J70, 35J75, 35J93\vspace{1mm}} %%ALERT CHECK 35J60 23J70 35B65 35D40
+
+\keywords{\vspace{1mm}}
+
+\title[Non-Lipschitz minima with large singular sets]{Non-Lipschitz minima of uniformly convex integrals\\ with large singular sets}
+
+\thanks{{\it Acknowledgements.}\ This work is supported by the European Research Council, through the ERC StG project NEW, nr.~101220121.
+\vspace{1mm}}
+
+\begin{abstract}
+
+ \end{abstract}
+\maketitle
+
+\setcounter{tocdepth}{1}
+{\small \tableofcontents}
+
+\section{Introduction}
+\section{Prelimaries}
+\subsection{Notation} Unless otherwise stated, $\Omega\subset \mathbb{R}^{n}$ is an open, bounded set.
+\subsection{Structural assumptions}
+$F\in C^{2}(\mathbb{R}^{N\times n})$
+\eqn{ell}
+$$
+\lambda\snr{\xi}^2\le \langle D^{2}F(z)\xi,\xi\rangle \le\Lambda\snr{\xi}^2,
+$$
+for all $z,\xi\in \mathbb{R}^{N\times n}$ and some $0<\lambda\le \Lambda<\infty$
+\subsection{Null Lagrangians and minimality}
+\noindent In this section we collect a few well-known results on null Lagrangians, see \cite[Sections 3-4]{bco81} for details. We start by recalling the definition of quadratic null Lagrangian.
+\begin{definition}
+A homogeneous quadratic null Lagrangian on $\R^{N\times n}$ is a map
+$L\colon\R^{N\times n}\to\R$ of the form
+$$
+\mathbb{R}^{N\times n}\ni z\mapsto L(z)=\sum_{1\le i<j\le N}\ \sum_{1\le\alpha<\beta\le n}
+\gamma_{ij\alpha\beta}\bigl(z_{i\alpha}z_{j\beta}-z_{i\beta}z_{j\alpha}\bigr),
+$$
+where $\gamma_{ij\alpha\beta}\in\R$ for all $i,j\in \{1,\cdots,N\}$, $\alpha,\beta\in\{1,\cdots,n\}$.
+\end{definition}
+\noindent The Euler-Lagrange system of null Lagrangians vanishes for all admissible functions.
+\begin{lemma}\label{nullem}
+Let $L\colon \mathbb{R}^{N\times n}\to \mathbb{R}$ be a quadratic null Lagrangian. Then $$\int_{\Omega} \langle DL(Dv),D \varphi\rangle\dx=0\qquad \mbox{for all} \ \ \varphi\in W^{1,2}_{0}(\Omega;\R^{N}).$$ 
+\end{lemma}
+\noindent We use quadratic null Lagrangians $L$ to verify minimality. If $F\colon \mathbb{R}^{N\times n}\to \mathbb{R}$ is an integrand such that $DF$ and
+$DL$ agree along $Du$, then the first variation at $u$ vanishes, and uniform convexity gives the estimate below, cf. \cite[(1.5)]{sy02}.
+\begin{lemma}\label{minlem}
+Let $F\in C^2(\R^{N\times n})$ satisfy \eqref{ell}, $L$ be a quadratic null Lagrangian, and let $u\in W^{1,2}(\Omega;\R^N)$ satisfy $DF(Du)=DL(Du)$ a.e.\ in $\Omega$. Then
+$$
+\int_{\Omega} F(Du+D\varphi)\dx\ \ge\ \int_{\Omega} F(Du)\dx+\frac{\lambda}{2}\int_{\Omega}\snr{D\varphi}^{2}\dx,
+$$
+for all $\varphi\in W^{1,2}_0(\Omega;\R^{N})$.
+\end{lemma}
+\section{\v{S}ver\'ak \& Yan's cones}\label{cones.sec} 
+\noindent Let $\mathbb{S}_{0}$ be the space of symmetric traceless $3\times3$ matrices, with the inner product $\langle A,B\rangle$; it has dimension $5$ and is identified with $\R^{5}$ by an orthonormal basis. Let $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$ denote the space of linear maps from $\mathbb{R}^{3}$ to $\mathbb{S}_{0}$, indicate by $\{e_{k}\}_{k=1}^{3}$ an orthonormal basis of $\mathbb{R}^{3}$ and observe that an element of $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$ is identified as
+$$
+\mathbb{R}^{3}\ni z(\equiv (z_{k})_{k=1}^{3})\mapsto X(z):=\sum_{k=1}^{3}z_{k}X(e_{k})
+$$
+where $X(e_{k})\equiv (X_{ij;k})_{1\le i,j,k\le3}$ and,
+$$
+\qquad X_{ij;k}=X_{ji;k},\qquad \quad \sum_{i=1}^{3}X_{ii;k}=0\qquad \mbox{for all} \ \ i,j,k\in \{1,2,3\},
+$$
+thus $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})\cong\R^{5\times3}$. On $X\in \mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$ we introduce the quadratic form $\mathcal{Q}\equiv \mathcal{Q}(X)$ defined by summing principal $2\times 2$ minors of $X$, that is
+\begin{equation}\label{Q}
+\mathcal{Q}(X):=2\sum_{i=1}^{3}\sum_{1\le j<k\le 3}\begin{vmatrix} X_{ij;j} & X_{ij;k} \\ X_{ik;j} & X_{ik;k} \end{vmatrix}.
+%\mathcal{Q}(X):=\sum_{i=1}^{3}\Big[\Big(\sum_{j=1}^{3}X_{ij;j}\Big)^2-\sum_{j,k=1}^{3}X_{ij;k}X_{ik;j}\Big],\qquad\ell(X):=\Big(\sum_{i=1}^{3}X_{ji;i}\Big)_{j=1,2,3}\in\mathbb{R}^{3}.
+\end{equation}
+
+\begin{lemma}\label{L:Qnull}
+$Q$ is a quadratic null Lagrangian on $V\cong\R^{5\times3}$.
+\end{lemma}
+\begin{proof}
+For fixed $i$ let $Y^{(i)}:=(X_{ij,k})_{j,k}\in\R^{3\times3}$. The $i$-th summand in \eqref{Q} is $(\operatorname{tr}Y^{(i)})^2-\operatorname{tr}\big((Y^{(i)})^2\big)$, which is twice the sum of the principal $2\times2$ minors of $Y^{(i)}$. Each row of $Y^{(i)}$ is a fixed linear combination of the rows of $X$, written in the chosen basis of $\bS$, and a $2\times2$ minor of such a matrix is a linear combination of $2\times2$ minors of $X$.
+\end{proof}
+
+\subsection{The cones}
+For $0<\gamma<1$ put $s:=1+\gamma$, $t:=\frac{1-\gamma}3$, and for $\omega\in\mathbb S^2$
+\begin{equation}\label{Pi}
+\Pi_\gamma(\omega)_{ij,k}:=\delta_{ik}\omega_j+\delta_{jk}\omega_i-t\,\delta_{ij}\omega_k-s\,\omega_i\omega_j\omega_k .
+\end{equation}
+The first two indices are symmetric. Taking their trace gives
+$(2-3t-s)\omega_k=0$, so $\Pi_\gamma(\omega)\in V$.
+We choose the constant $c_\gamma$ so that the gradient of the following map has norm one on the unit sphere. Set
+\[
+ c_\gamma:=\left(4+\tfrac23(1-\gamma)^2\right)^{-1/2},\qquad h_\gamma(0):=0,
+\]
+and, for $y\ne0$, put
+\[
+h_\gamma(y):=c_\gamma|y|^{1-\gamma}\Big(\hy\otimes\hy-\frac13I\Big),\qquad P_\gamma:=Dh_\gamma,\qquad K_\gamma:=\{rP_\gamma(\omega):\ r\ge0,\ \omega\in\mathbb S^2\}\subset V .
+\]
+
+\begin{lemma}\label{L:cone}
+Let $0<\gamma<1$ and $y\in\R^3\setminus\{0\}$.
+\begin{enumerate}[label=\rm(\roman*)]
+\item $P_\gamma(y)=c_\gamma|y|^{-\gamma}\Pi_\gamma(\hy)$ and $|P_\gamma(y)|=|y|^{-\gamma}$; in particular $P_\gamma(y)\in K_\gamma$.
+\item $\ell(P_\gamma(y))=k_\gamma|y|^{-\gamma}\hy$ with $k_\gamma:=c_\gamma(4-s-t)=\frac{8-2\gamma}3c_\gamma>0$.
+\item $h_\gamma\in C^0(\R^3)\cap C^\infty(\R^3\setminus\{0\})$ and $|D^jh_\gamma(y)|\le C_j|y|^{1-\gamma-j}$. If $\gamma<\frac12$, then $h_\gamma\in W^{2,2}_{\rm loc}(\R^3)$, and its weak derivatives are the pointwise ones.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $r=|y|$ and $\omega=y/r$. Differentiating
+$h_\gamma/c_\gamma=r^{-1-\gamma}y\otimes y-\tfrac13r^{1-\gamma}I$
+gives $Dh_\gamma=c_\gamma r^{-\gamma}\Pi_\gamma(\omega)$.
+To compute its norm, take an orthonormal basis $\omega,e_2,e_3$ of $\R^3$. At $r=1$ the radial derivative of $h_\gamma/c_\gamma$ is
+$(1-\gamma)(\omega\otimes\omega-I/3)$, of squared norm
+$\tfrac23(1-\gamma)^2$. The derivative in either tangent direction $e=e_2,e_3$ is $e\otimes\omega+\omega\otimes e$, of squared norm $2$. The squared norm of the derivative is the sum over these three directions. Our choice of $c_\gamma$ makes this sum equal to one for $h_\gamma$. Homogeneity now gives (i) at every radius.
+
+For (ii), substitute $ji,i$ for the indices in \eqref{Pi} and sum over $i$. The four terms give, respectively, $\omega_j,3\omega_j,-t\omega_j,-s\omega_j$. Their sum is $(4-t-s)\omega_j$.
+
+For (iii), $D^jh_\gamma$ is smooth on the sphere and homogeneous of degree $1-\gamma-j$. As $1-\gamma>0$, our choice $h_\gamma(0)=0$ makes $h_\gamma$ continuous. When $\gamma<\tfrac12$, the square integral of $D^2h_\gamma$ near zero is bounded by a constant times $\int_0^1 r^{-2\gamma}\,dr<\infty$, and $Dh_\gamma$ is square integrable there as well. To identify these classical derivatives with weak derivatives, integrate by parts outside $B_r$. Against a fixed smooth test function, the inner boundary term is $O(r^{3-\gamma})$ when differentiating $h_\gamma$ and $O(r^{2-\gamma})$ when differentiating $Dh_\gamma$. Both terms tend to zero.
+\end{proof}
+
+The next proposition is a version of the construction of \cite[Section~3]{SY2} for maps from $\R^3$ to $\R^5$. Since it is needed in exactly this form, a self-contained proof is given in Appendix~\ref{S:app}.
+
+\begin{proposition}\label{P:SY}
+Let $0<\gamma<\sqrt6-2$. There exist $S_\gamma\in C^\infty(V)$ and constants $0<\lambda_\gamma\le\Lambda_\gamma$, $\tau_\gamma\ge1$ such that
+\begin{enumerate}[label=\rm(\roman*)]
+\item $\lambda_\gamma\le D^2S_\gamma\le\Lambda_\gamma$ on $V$;
+\item $S_\gamma(X)=\frac12|X|^2$ for $|X|\le1$;
+\item $S_\gamma(X)=Q(X)$ and $DS_\gamma(X)=DQ(X)$ for all $X\in K_\gamma$ with $|X|\ge\tau_\gamma$.
+\end{enumerate}
+\end{proposition}
+
+We call $X\in V$ \emph{$\gamma$-pure} if $X=0$ or $X\in K_\gamma$ and $|X|\ge\tau_\gamma$, and denote by $\cP_\gamma$ the set of $\gamma$-pure elements. By (ii) and (iii),
+\begin{equation}\label{pure}
+S_\gamma=Q\quad\text{and}\quad DS_\gamma=DQ\qquad\text{on }\cP_\gamma .
+\end{equation}
+
+\subsection{Pairs, labels and decoding}
+For $\varphi\in\R$ let
+\[
+h_{\gamma,\varphi}:=(\cos\varphi\,h_\gamma,\ \sin\varphi\,h_\gamma)\colon\R^3\to\bS\times\bS,\qquad P_{\gamma,\varphi}:=Dh_{\gamma,\varphi}=(\cos\varphi\,P_\gamma,\ \sin\varphi\,P_\gamma)\in V\times V ,
+\]
+so that $|P_{\gamma,\varphi}(y)|=|y|^{-\gamma}$. The number $\varphi$ is a \emph{label}; labels will be taken in $I:=[\frac14,\frac12]$, and
+\[
+\mu_0:=\min_{\varphi\in I}\min\{\cos\varphi,\sin\varphi\}=\sin\tfrac14>0 .
+\]
+Labels are transformed by the two affine maps
+\begin{equation}\label{J}
+J_-(\varphi):=\tfrac14+\tfrac14\big(\varphi-\tfrac14\big),\qquad J_+(\varphi):=\tfrac7{16}+\tfrac14\big(\varphi-\tfrac14\big),
+\end{equation}
+for which $J_-(I)=[\frac14,\frac5{16}]$ and $J_+(I)=[\frac7{16},\frac12]$ are disjoint subintervals of $I$. Elements of $V\times V$ are written $Z=(Z',Z'')$. On a paired cone the second matrix equals $\tan\varphi$ times the first, so their ratio determines the label. Once the label is known, Lemma~\ref{L:cone}(ii) recovers the direction and radius of the point. We shall need smooth versions of these two operations, defined also at matrices close to the cone.
+
+\begin{lemma}[decoding]\label{L:decode}
+Let $\alpha\in(0,1)$, $\cO:=\{Z\in V\times V:\ \ell(Z')\ne0\}$ and, for $Z\in\cO$,
+\[
+\ff(Z):=\arctan\frac{Z'\dd Z''}{|Z'|^2},\qquad v(Z):=\frac{\ell(Z')}{k_\alpha\cos\ff(Z)},\qquad\fy(Z):=|v(Z)|^{-1-\frac1\alpha}\,v(Z).
+\]
+Then $\ff\colon\cO\to(-\frac\pi2,\frac\pi2)$ and $\fy\colon\cO\to\R^3\setminus\{0\}$ are smooth, and for all $y\ne0$, $|\varphi|<\frac\pi2$, $r>0$,
+\[
+rP_{\alpha,\varphi}(y)\in\cO,\qquad\ff\big(rP_{\alpha,\varphi}(y)\big)=\varphi,\qquad\fy\big(rP_{\alpha,\varphi}(y)\big)=r^{-1/\alpha}y .
+\]
+In particular $(y,\varphi)\mapsto P_{\alpha,\varphi}(y)$ is injective on $(\R^3\setminus\{0\})\times(-\frac\pi2,\frac\pi2)$.
+\end{lemma}
+\begin{proof}
+On $\cO$ we have $Z'\ne0$ and $\cos\ff(Z)>0$. Thus the denominators are nonzero, $v(Z)\ne0$, and all three formulas are smooth. Now let $Z=rP_{\alpha,\varphi}(y)$. Then $Z''=\tan\varphi\,Z'$ and, by Lemma~\ref{L:cone}(ii), $\ell(Z')=r\cos\varphi\,k_\alpha|y|^{-\alpha}\hy\ne0$. Hence $\ff(Z)=\varphi$ and $v(Z)=r|y|^{-\alpha}\hy$, so that
+$\fy(Z)=(r|y|^{-\alpha})^{-1/\alpha}\,\hy=r^{-1/\alpha}y$.
+\end{proof}
+
+\begin{thebibliography}{}
+\bibitem[AM17]{am17} D.~Azagra, C.~Mudarra, An extension theorem for convex functions of class $C^{1,1}$ on Hilbert spaces. \emph{J. Math. Anal. Appl.} 446, 1167-1182, (2017).
+\bibitem[BCO81]{bco81} J.~M. Ball, J.~C. Currie, P.~J. Olver, Null Lagrangians, weak continuity, and variational problems of arbitrary order, \emph{J. Funct. Anal.} 41, 135–174, (1981).
+\bibitem[CE86]{ce86} M.~Chipot, L.~C.~Evans, Linearisation at infinity and Lipschitz estimates for certain problems in the calculus of variations. \emph{Proc. Roy. Soc. Edinburgh Sect. A} 102,  291-303, (1986).
+\bibitem[DeF26]{def26} C.~De Filippis, Necessity of Ladyzhenskaya \& Ural'tseva's sufficient conditions in nonuniform ellipticity. \emph{Preprint} (2026). \href{https://arxiv.org/abs/2608.30898}{arXiv:2608.30898}.
+\bibitem[Moo24]{moo24} C.~Mooney, Book review: Regularity theory for elliptic PDE, by X.~Fern\'andez-Real and X.~Ros-Oton. \emph{Bull. Amer. Math. Soc.} 515-524, 61, (2024).
+\bibitem[MS16]{ms16} C.~Mooney, O.~Savin, Some singular minimizers in low dimensions in the calculus of variations. \emph{Arch. Ration. Mech. Anal.} 221, 1-22, (2016).
+\bibitem[SS09]{ss09} C.~Scheven, T.~Schmidt, Asymptotically regular problems II: Partial Lipschitz continuity and a singular set of positive measure. \emph{Ann. Sc. Norm. Super. Pisa Cl. Sci.} (5), 8, 469-507, (2009).
+\bibitem[SY00]{sy00} V.~\v{S}ver\'ak, X.~Yan, A singular minimizer of a smooth strongly convex functional in three dimensions. \emph{Calc. Var. Partial Differential Equations} 10, 213-221, (2000).
+\bibitem[SY02]{sy02} V.~\v{S}ver\'ak, X.~Yan, Non-Lipschitz minimizers of smooth uniformly convex functionals. \emph{Proc. Natl. Acad. Sci. USA} 99, 15269-15276, (2002).
+\end{thebibliography}
+\end{document}
