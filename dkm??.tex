@@ -312,7 +312,7 @@ Parco Area delle Scienze 53/a, I-43124, Parma, Italy}
 
 \keywords{\vspace{1mm}}
 
-\title[Non-Lipschitz minima with large singular sets]{Non-Lipschitz minima of uniformly convex integrals\\ with large singular sets}
+\title[Large singular sets of minima of uniformly convex integrals]{Large singular sets of minima of uniformly convex integrals}
 
 \thanks{{\it Acknowledgements.}\ This work is supported by the European Research Council, through the ERC StG project NEW, nr.~101220121.
 \vspace{1mm}}
@@ -360,25 +360,82 @@ $$
 for all $\varphi\in W^{1,2}_0(\Omega;\R^{N})$.
 \end{lemma}
 \section{\v{S}ver\'ak \& Yan's cones}\label{cones.sec} 
-\noindent Let $\mathbb{S}_{0}$ be the space of symmetric traceless $3\times3$ matrices, with the inner product $\langle A,B\rangle$; it has dimension $5$ and is identified with $\R^{5}$ by an orthonormal basis. Let $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$ denote the space of linear maps from $\mathbb{R}^{3}$ to $\mathbb{S}_{0}$, indicate by $\{e_{k}\}_{k=1}^{3}$ an orthonormal basis of $\mathbb{R}^{3}$ and observe that an element of $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$ is identified as
+\noindent Let $\mathbb{S}_{0}$ be the space of symmetric traceless $3\times3$ matrices, equipped with the Frobenius inner product $\langle A,B\rangle:=\sum_{i,j=1}^{3} A_{ij}B_{ij}$; it has dimension\footnote{Symmetric matrices are determined by six independent parameters, the zero trace condition removes one degree of freedom.} $5$ and is identified with $\R^{5}$ by an orthonormal basis. Let $(e_{1},e_{2},e_{3})$ be the standard basis of $\mathbb{R}^{3}$. A linear
+map $X\in\mathcal L(\mathbb R^3;\mathbb S_0)$ is determined by the
+three matrices $X(e_{1}),X(e_{2}),X(e_{3})$, as with $z=\sum_{k=1}^{3}z^{k}e_{k}\in \mathbb{R}^{3}$ it holds
 $$
-\mathbb{R}^{3}\ni z(\equiv (z_{k})_{k=1}^{3})\mapsto X(z):=\sum_{k=1}^{3}z_{k}X(e_{k})
+\mathbb{R}^{3}\ni z\mapsto X(z):=\sum_{k=1}^{3}z_{k}X(e_{k}).
 $$
-where $X(e_{k})\equiv (X_{ij;k})_{1\le i,j,k\le3}$ and,
+For each fixed $k\in\{1,2,3\}$, we write
+\eqn{0.1}
 $$
-\qquad X_{ij;k}=X_{ji;k},\qquad \quad \sum_{i=1}^{3}X_{ii;k}=0\qquad \mbox{for all} \ \ i,j,k\in \{1,2,3\},
+X(e_{k})\equiv (X_{ij;k})_{1\le i,j\le3},\qquad \quad X_{ij;k}=X_{ji;k},\qquad \quad  \sum_{i=1}^{3}X_{ii;k}=0.
 $$
-thus $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})\cong\R^{5\times3}$. On $X\in \mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$ we introduce the quadratic form $\mathcal{Q}\equiv \mathcal{Q}(X)$ defined by summing principal $2\times 2$ minors of $X$, that is
+The indices before the semicolon specify an entry of the matrix
+$X(e_{k})$, and the index after it specifies which of the three matrices
+we are considering. Choose an orthonormal basis $(E^{1},\cdots,E^{5})$ of
+$\mathbb{S}_{0}$ and write
+\eqn{0.2}
+$$
+X(e_{k})=\sum_{m=1}^{5}\chi_{m}^{k} E^{m},
+  \qquad\quad 
+  X_{ij;k}=\sum_{m=1}^{5}\chi_{m}^{k}(E^{m})_{ij},
+$$
+for some $\{\chi_{m}^{k}\}_{1\le m\le 5}^{1\le k\le 3}\subset \mathbb{R}$. The $k$-th column of the matrix $\chi\equiv (\chi_{m}^{k})_{1\le m\le 5}^{1\le k\le 3}$ contains the five coordinates of $X(e_{k})$. This identifies $\mathcal{L}(\mathbb R^{3};\mathbb S_{0})$, the space of linear maps from $\mathbb{R}^{3}$ to $\mathbb{S}_{0}$ with $\mathbb R^{5\times3}$, as in \cite[Section~2]{sy00}. Fix $i\in\{1,2,3\}$ and form the square
+matrix $Y^{(i)}\equiv (Y^{(i)}_{jk})_{1\le j,k\le 3}:=(X_{ij;k})_{1\le j,k\le 3}$, that is, the matrix whose $(j,k)$-th element is the $(i,j)$-th one of the $k$-th matrix $X(e_{k})$. We define
 \begin{equation}\label{Q}
 \mathcal{Q}(X):=2\sum_{i=1}^{3}\sum_{1\le j<k\le 3}\begin{vmatrix} X_{ij;j} & X_{ij;k} \\ X_{ik;j} & X_{ik;k} \end{vmatrix}.
-%\mathcal{Q}(X):=\sum_{i=1}^{3}\Big[\Big(\sum_{j=1}^{3}X_{ij;j}\Big)^2-\sum_{j,k=1}^{3}X_{ij;k}X_{ik;j}\Big],\qquad\ell(X):=\Big(\sum_{i=1}^{3}X_{ji;i}\Big)_{j=1,2,3}\in\mathbb{R}^{3}.
 \end{equation}
-
-\begin{lemma}\label{L:Qnull}
-$Q$ is a quadratic null Lagrangian on $V\cong\R^{5\times3}$.
+\begin{lemma}\label{nullql}
+The form $\mathcal{Q}$ is a quadratic null Lagrangian on
+$\mathcal L(\mathbb R^{3};\mathbb S_{0})$. With the choice of coefficients in \cite[Section~3.1]{sy00}, \v{S}ver\'ak \& Yan's quadratic null Lagrangian $L$ satisfies $L=2\mathcal{Q}$.
 \end{lemma}
 \begin{proof}
-For fixed $i$ let $Y^{(i)}:=(X_{ij,k})_{j,k}\in\R^{3\times3}$. The $i$-th summand in \eqref{Q} is $(\operatorname{tr}Y^{(i)})^2-\operatorname{tr}\big((Y^{(i)})^2\big)$, which is twice the sum of the principal $2\times2$ minors of $Y^{(i)}$. Each row of $Y^{(i)}$ is a fixed linear combination of the rows of $X$, written in the chosen basis of $\bS$, and a $2\times2$ minor of such a matrix is a linear combination of $2\times2$ minors of $X$.
+We first express $\mathcal{Q}$ in terms of the $5\times3$ coordinate
+matrix $\chi$. Fix $i$ and $j<k$. By \eqref{0.2} and the bilinearity
+of the determinant in its two rows,
+$$
+  \begin{vmatrix}
+    X_{ij;j} & X_{ij;k}\\
+    X_{ik;j} & X_{ik;k}
+  \end{vmatrix}
+  =
+  \sum_{m,\ell=1}^{5} (E^{m})_{ij}(E^{\ell})_{ik}
+  \begin{vmatrix}
+    \chi_{m}^{j}    & \chi_{m}^{k}\\
+    \chi_{\ell}^{j} & \chi_{\ell}^{k}
+  \end{vmatrix},
+$$
+therefore, $\mathcal{Q}$ is a linear
+combination with constant coefficients of the $2\times2$ minors
+of $\chi$ and \cite[Proposition~1]{sy00} applies, so that $\mathcal{Q}$ is a null Lagrangian. We next identify coefficients. Expanding \eqref{Q} gives
+\eqn{0.3}
+$$
+  \mathcal Q(X)
+  =\sum_{i=1}^{3}\left(\sum_{j=1}^{3}X_{ij;j}\right)^{2}
+   -\sum_{i,j,k=1}^{3} X_{ij;k}X_{ik;j}.
+$$
+Indeed, the terms with $j=k$ cancel, and each pair $j<k$ occurs
+twice in the sum over all ordered pairs $(j,k)$. Under the action of rotation $R\in SO(3)$ used in \cite[Section~2]{sy00}, terms $X_{ij;k}$'s transform as
+$$
+  (R\cdot X)_{ij;k}
+  =\sum_{a,b,c=1}^{3} R_{ia}R_{jb}R_{kc}X_{ab;c}.
+$$
+In each product in \eqref{0.3}, every summed index
+occurs twice. Summing over that index therefore pairs two rotation
+factors, and orthogonality gives $\sum_i R_{ia}R_{ib}=\delta_{ab}$.
+It follows that $\mathcal Q(R\cdot X)=\mathcal Q(X)$.
+By \cite[Lemma~2.1]{sy00}, the rotation-invariant quadratic
+null Lagrangians on this space form a one-dimensional vector space.
+Hence $\mathcal Q=cL$ for some constant $c$. To determine $c$, take the tensor $A$ whose entry $A_{ij;k}$ is
+one when $(i,j,k)$ is a permutation of $(1,2,3)$ and zero otherwise.
+This tensor is fully symmetric and trace-free, and its six nonzero
+entries give $|A|^2=6$. Since $A_{ij;j}=0$ and
+$A_{ij;k}=A_{ik;j}$, formula \eqref{0.3} gives
+$\mathcal Q(A)=-|A|^2=-6$. In the decomposition of
+\cite[Section~3.1, pp.~216--217]{sy00}, fully symmetric trace-free
+tensors belong to $V_7$, on which the authors choose the coefficient
+$-2$. Thus $L(A)=-2|A|^2=-12$. We obtain $c=1/2$, as claimed.
 \end{proof}
 
 \subsection{The cones}
