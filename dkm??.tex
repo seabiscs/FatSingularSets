@@ -36,6 +36,7 @@
 \usepackage{pgf,tikz}
 \usepackage{mathrsfs}
 \usepackage{fancyhdr}
+\usepackage{nicefrac}
 \usepackage{dutchcal}
 \newcommand{\mnr}[1]{\mathop{\nr{#1}\hskip -2,45em -\, \!\!\!}\nolimits}
 
@@ -419,73 +420,202 @@ Indeed, the terms with $j=k$ cancel, and each pair $j<k$ occurs
 twice in the sum over all ordered pairs $(j,k)$. Under the action of rotation $R\in SO(3)$ used in \cite[Section~2]{sy00}, terms $X_{ij;k}$'s transform as
 $$
   (R\cdot X)_{ij;k}
-  =\sum_{a,b,c=1}^{3} R_{ia}R_{jb}R_{kc}X_{ab;c}.
+  =\sum_{a,b,m=1}^{3} R_{ia}R_{jb}R_{km}X_{ab;m}.
 $$
 In each product in \eqref{0.3}, every summed index
 occurs twice. Summing over that index therefore pairs two rotation
-factors, and orthogonality gives $\sum_i R_{ia}R_{ib}=\delta_{ab}$.
+factors, and orthogonality gives $\sum_{i=1}^{3} R_{ia}R_{ib}=\delta_{ab}$.
 It follows that $\mathcal Q(R\cdot X)=\mathcal Q(X)$.
 By \cite[Lemma~2.1]{sy00}, the rotation-invariant quadratic
 null Lagrangians on this space form a one-dimensional vector space.
-Hence $\mathcal Q=cL$ for some constant $c$. To determine $c$, take the tensor $A$ whose entry $A_{ij;k}$ is
-one when $(i,j,k)$ is a permutation of $(1,2,3)$ and zero otherwise.
+Hence $\mathcal Q=c_{0}L$ for some constant $c_{0}$. To determine $c_{0}$, take the tensor $A$ whose entries are given by
+\eqn{aaa}
+$$
+A_{ij;k}:=\begin{cases}
+    \displaystyle
+    \ 1\quad &\mbox{if }(i,j,k)\mbox{ is a permutation of }(1,2,3)\vspace{1.5mm}\\
+    \displaystyle
+    \ 0\quad &\mbox{otherwise}.
+\end{cases}
+$$
 This tensor is fully symmetric and trace-free, and its six nonzero
-entries give $|A|^2=6$. Since $A_{ij;j}=0$ and
+entries give $|A|^{2}=6$. Since $A_{ij;j}=0$ and
 $A_{ij;k}=A_{ik;j}$, formula \eqref{0.3} gives
-$\mathcal Q(A)=-|A|^2=-6$. In the decomposition of
-\cite[Section~3.1, pp.~216--217]{sy00}, fully symmetric trace-free
-tensors belong to $V_7$, on which the authors choose the coefficient
-$-2$. Thus $L(A)=-2|A|^2=-12$. We obtain $c=1/2$, as claimed.
+$\mathcal Q(A)=-\snr{A}^2=-6$. Let us record the orthogonal decomposition of
+\cite[Section~3.1]{sy00}. For $X\in \mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$ define $\tx{t}_{i}(X):=\sum_{j=1}^{3}X_{ij;j}$, that is the trace of the matrix obtained fixing index $i\in \{1,2,3\}$ and, for $i,j,k\in \{1,2,3\}$, let $\tx{S}_{ij;k}(X):=(X_{ij;k}+X_{ki;j}+X_{jk;i})/3$ be the full symmetrization of $X$. Name 
+$$
+\mathbb{T}':=\left\{X\in \mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})\colon \tx{t}_{i}(X)=0\ \ \mbox{for all }i\in \{1,2,3\}\right\}
+$$
+the subspace of trace free tensor and $\mathbb{T}_{3}$ its orthogonal complement in $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$. The orthogonal projection $X_3$ of $X$ onto $\mathbb T_3$ has entries
+$$
+  (X_{3})_{ij;k}
+  =\frac{3}{10}\bigl(\delta_{ik}\tx{t}_{j}(X)
+                     +\delta_{jk}\tx{t}_{i}(X)\bigr)
+   -\frac{1}{5}\delta_{ij}\tx{t}_{k}(X).
+$$
+Set $X':=X-X_{3}\in\mathbb{T}'$. In the orthogonal decomposition
+$\mathbb{T}'=\mathbb{T}_{1}\oplus\mathbb{T}_{2}$, the projections of $X'$
+onto $\mathbb{T}_{1}$ and $\mathbb{T}_{2}$ are $X_{1}:=\tx{S}(X')$ and
+$X_2:=X'-X_{1}$, respectively. In coordinates,
+$$
+  (X_{1})_{ij;k}=\tx{S}_{ij;k}(X'),
+  \qquad\quad 
+  (X_{2})_{ij;k}
+  =\frac{1}{3}\bigl(X'_{ij;k}+X'_{ji;k}-X'_{kj;i}-X'_{ki;j}\bigr).
+$$
+Thus $X=X_{1}+X_{2}+X_{3}$, with
+$$
+  \mathbb{T}_{d}
+  =\bigl\{X_{d}\colon X\in\mathcal L(\mathbb{R}^{3};\mathbb{S}_{0})\bigr\},
+  \qquad d\in\{1,2,3\}.
+$$
+In the notation of \cite[Section~3.1]{sy00}, we have
+$\mathbb{T}_{1}=\mathbb{V}_{7}$, $\mathbb{T}_{2}=\mathbb{V}_{5}$ and
+$\mathbb{T}_{3}=\mathbb{V}_{3}$. With the choice of coefficients made there,
+$$
+  L(X)=-2|X_{1}|^{2}+|X_{2}|^{2}+3|X_{3}|^{2}.
+$$
+For the tensor $A$ in \eqref{aaa}, $\tx{t}_{i}(A)=0$ for every $i\in \{1,2,3\}$, so $A_{3}=0$. Since $A$ is fully symmetric, $\tx{S}(A)=A$,
+whence $A_{1}=A$ and $A_{2}=0$. Therefore $L(A)=-2|A|^{2}=-12$.
+Substituting into $\mathcal Q(A)=c_{0}L(A)$ gives $-6=-12c_{0}$,
+and hence $c_{0}=1/2$, as claimed.
 \end{proof}
 
-\subsection{The cones}
-For $0<\gamma<1$ put $s:=1+\gamma$, $t:=\frac{1-\gamma}3$, and for $\omega\in\mathbb S^2$
-\begin{equation}\label{Pi}
-\Pi_\gamma(\omega)_{ij,k}:=\delta_{ik}\omega_j+\delta_{jk}\omega_i-t\,\delta_{ij}\omega_k-s\,\omega_i\omega_j\omega_k .
-\end{equation}
-The first two indices are symmetric. Taking their trace gives
-$(2-3t-s)\omega_k=0$, so $\Pi_\gamma(\omega)\in V$.
-We choose the constant $c_\gamma$ so that the gradient of the following map has norm one on the unit sphere. Set
-\[
- c_\gamma:=\left(4+\tfrac23(1-\gamma)^2\right)^{-1/2},\qquad h_\gamma(0):=0,
-\]
-and, for $y\ne0$, put
-\[
-h_\gamma(y):=c_\gamma|y|^{1-\gamma}\Big(\hy\otimes\hy-\frac13I\Big),\qquad P_\gamma:=Dh_\gamma,\qquad K_\gamma:=\{rP_\gamma(\omega):\ r\ge0,\ \omega\in\mathbb S^2\}\subset V .
-\]
-
-\begin{lemma}\label{L:cone}
-Let $0<\gamma<1$ and $y\in\R^3\setminus\{0\}$.
-\begin{enumerate}[label=\rm(\roman*)]
-\item $P_\gamma(y)=c_\gamma|y|^{-\gamma}\Pi_\gamma(\hy)$ and $|P_\gamma(y)|=|y|^{-\gamma}$; in particular $P_\gamma(y)\in K_\gamma$.
-\item $\ell(P_\gamma(y))=k_\gamma|y|^{-\gamma}\hy$ with $k_\gamma:=c_\gamma(4-s-t)=\frac{8-2\gamma}3c_\gamma>0$.
-\item $h_\gamma\in C^0(\R^3)\cap C^\infty(\R^3\setminus\{0\})$ and $|D^jh_\gamma(y)|\le C_j|y|^{1-\gamma-j}$. If $\gamma<\frac12$, then $h_\gamma\in W^{2,2}_{\rm loc}(\R^3)$, and its weak derivatives are the pointwise ones.
-\end{enumerate}
+\subsection{The cones} We aim at constructing a uniformly convex integrand $\mathcal{S}_{\gamma}\in C^{\infty}(\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0}))$ that agrees to first order with the quadratic null Lagrangian $\mathcal{Q}$ in \eqref{0.3} along
+$\mathbb{K}_{\gamma}$ for $\snr{X}$ sufficiently large. We write $x\in \mathbb{R}^{n}\setminus \{0\}$ as $x=\rr\omega$, where $\rr:=\snr{x}$ and $\omega:=\nicefrac{x}{\snr{x}}$. Let $\gamma\in (0,1)$ be a number, and introduce the homogeneous profile of \cite[Section~3, (3.1) and (3.3)]{sy02}, see also \cite[Section~8.1]{ss09}, with $n=3$ and $\varepsilon=\gamma$, that is
+$$
+u_{\gamma}(\rr\omega):=\tx{c}_{\gamma}\rr^{1-\gamma}\left(\omega\otimes \omega-\frac{\mathds{I}_{3\times 3}}{3}\right),\qquad \quad \tx{c}_{\gamma}:=\left(4+\frac{2(1-\gamma)^{2}}{3}\right)^{-\nicefrac{1}{2}}.
+$$
+\noindent Observe that $u_{\gamma}\equiv (u_{\gamma}^{ij})_{1\le i,j\le 3}$ is $(1-\gamma)$-homogeneous, symmetric in the indices $i,j\in \{1,2,3\}$, and trace-free. Compute
+\eqn{Pi}
+$$
+\partial_{k}u_{\gamma}^{ij}(\rr\omega)=\frac{\tx{c}_{\gamma}}{\rr^{\gamma}}\left(\delta_{ik}\omega_{j}+\delta_{jk}\omega_{i}-\left(\frac{1-\gamma}{3}\right)\delta_{ij}\omega_{k}-(1+\gamma)\omega_{i}\omega_{j}\omega_{k}\right)=:\tx{c}_{\gamma}\rr^{-\gamma}\Pi_{ij;k}(\omega),
+$$
+where constant $\tx{c}_{\gamma}$ assures that $\snr{Du_{\gamma}}=1$ on $\mathbb{S}^{2}$. Finally introduce cone $$\mathbb{K}_{\gamma}:=\left\{t Du_{\gamma}(\omega)\colon t\ge 0,\ \omega\in \mathbb{S}^{2}\right\}.$$ The following identities follow collecting the computations in \cite[Section~3, (3.1) and (3.3)]{sy02} and \cite[Section~8.1]{ss09}.
+\begin{lemma}\label{conelem}
+Let $0<\gamma<1$ and $x\in\R^3\setminus\{0\}$. The following holds.
+\begin{itemize}
+\item[(\emph{i}.)] $Du_{\gamma}(x)\in \mathbb{K}_{\gamma}$;
+\item[(\emph{ii}.)] $u_\gamma\in C(\R^{3},\mathbb{R}^{3\times 3})\cap C^\infty(\R^3\setminus\{0\},\mathbb{R}^{3\times 3})$ and $|D^{i}u_{\gamma}(x)|\le c_{i}(\gamma,i)\snr{x}^{1-\gamma-i}$;
+\item[(\emph{iii}.)] if $0<\gamma<\nicefrac{1}{2}$, then 
+\eqn{dd}
+$$
+u_{\gamma}\in W^{2,2(1+\delta)}_{\loc}(\R^{3},\mathbb{R}^{3\times 3})\qquad \mbox{for all} \ \ 0< \delta<\frac{(1-2\gamma)}{2(\gamma+1)},
+$$
+and its weak derivatives are the pointwise ones;
+\item[(\emph{iv}.)] $\tx{t}(Du_{\gamma}(x))=\ti{\tx{c}}_{\gamma}\snr{x}^{-\gamma}(\nicefrac{x}{\snr{x}})$, where it is $\ti{\tx{c}}_{\gamma}:=\nicefrac{(8-2\gamma)\tx{c}_{\gamma}}{3}$.
+\end{itemize}
 \end{lemma}
 \begin{proof}
-Write $r=|y|$ and $\omega=y/r$. Differentiating
-$h_\gamma/c_\gamma=r^{-1-\gamma}y\otimes y-\tfrac13r^{1-\gamma}I$
-gives $Dh_\gamma=c_\gamma r^{-\gamma}\Pi_\gamma(\omega)$.
-To compute its norm, take an orthonormal basis $\omega,e_2,e_3$ of $\R^3$. At $r=1$ the radial derivative of $h_\gamma/c_\gamma$ is
-$(1-\gamma)(\omega\otimes\omega-I/3)$, of squared norm
-$\tfrac23(1-\gamma)^2$. The derivative in either tangent direction $e=e_2,e_3$ is $e\otimes\omega+\omega\otimes e$, of squared norm $2$. The squared norm of the derivative is the sum over these three directions. Our choice of $c_\gamma$ makes this sum equal to one for $h_\gamma$. Homogeneity now gives (i) at every radius.
-
-For (ii), substitute $ji,i$ for the indices in \eqref{Pi} and sum over $i$. The four terms give, respectively, $\omega_j,3\omega_j,-t\omega_j,-s\omega_j$. Their sum is $(4-t-s)\omega_j$.
-
-For (iii), $D^jh_\gamma$ is smooth on the sphere and homogeneous of degree $1-\gamma-j$. As $1-\gamma>0$, our choice $h_\gamma(0)=0$ makes $h_\gamma$ continuous. When $\gamma<\tfrac12$, the square integral of $D^2h_\gamma$ near zero is bounded by a constant times $\int_0^1 r^{-2\gamma}\,dr<\infty$, and $Dh_\gamma$ is square integrable there as well. To identify these classical derivatives with weak derivatives, integrate by parts outside $B_r$. Against a fixed smooth test function, the inner boundary term is $O(r^{3-\gamma})$ when differentiating $h_\gamma$ and $O(r^{2-\gamma})$ when differentiating $Dh_\gamma$. Both terms tend to zero.
+\noindent The content of (\emph{i}.) is a consequence of the homogeneity of $Du_{\gamma}$. For (\emph{ii}.), observe that $u_{\gamma}\in C(\mathbb{R}^{3};\mathbb{R}^{3\times 3})$ as it can be extended by continuity in zero by letting $u_{\gamma}(0)=0$. Moreover, for $i\ge 1$, $D^{i}u_{\gamma}$ is smooth on $\mathbb{S}^{2}$ and homogeneous of degree $1-\gamma-i$. Next, integrating by parts away from $B_\varepsilon$, the bounds on $u_\gamma$ and $Du_\gamma$ give boundary terms of order $\varepsilon^{3-\gamma}$ and $\varepsilon^{2-\gamma}$, respectively. Both vanish as $\varepsilon\to 0$, so the weak and classical derivatives agree a.e. Since $\snr{D^{2}u_\gamma(x)}\le c\snr{x}^{-1-\gamma}$, we also have $u_{\gamma}\in W^{2,2(1+\delta)}_{\loc}(\mathbb{R}^{3})$ for $\gamma<1/2$ and $\delta$ as in \eqref{dd}. Finally, we compute
+\begin{eqnarray*}
+\sum_{i=1}^{3}\Pi_{ji;i}(\omega)&=&\sum_{i=1}^{3}\left(\delta_{ji}\omega_{i}+\delta_{ii}\omega_{j}-\left(\frac{1-\gamma}{3}\right)\delta_{ji}\omega_{i}-(1+\gamma)\omega_{j}\omega_{i}^{2}\right)\nonumber \\
+&=&\left(\frac{8-2\gamma}{3}\right)\omega_{j},
+\end{eqnarray*}
+which, combined with \eqref{Pi} gives (\emph{iv}.).
 \end{proof}
-
-The next proposition is a version of the construction of \cite[Section~3]{SY2} for maps from $\R^3$ to $\R^5$. Since it is needed in exactly this form, a self-contained proof is given in Appendix~\ref{S:app}.
-
+\noindent Before proceeding further, let us check that the values and derivatives we prescribe on the cone $\mathbb{K}_{\gamma}$ are compatible with uniform convexity. Since $\mathcal{Q}$ is quadratic, it holds
+$$
+\mathcal{Q}(X)-\mathcal{Q}(Y)-\langle D\mathcal{Q}(Y),X-Y\rangle=\mathcal{Q}(X-Y),
+$$
+so the gap between its value at $X$ and its tangent plane at $Y$ is exactly $\mathcal{Q}(X-Y)$. We therefore need a lower
+bound of the form
+$$
+\mathcal{Q}(X-Y)\ge \frac{\snr{X-Y}^{2}}{c_{*}}
+\qquad\mbox{for all} \ \  X,Y\in\mathbb K_{\gamma},
+$$
+with $c_{*}\equiv c_{*}(\gamma)>0$. In \cite[Lemma~3.1, (3.2)]{sy02}, this estimate is proven on the spherical section of the cone $\mathbb{K}_{\gamma}\cap \{\snr{X}=1\}$. We give a direct proof on the whole cone.
+\begin{lemma}\label{chordlem}
+Assume $0<\gamma<\sqrt{6}-2$. There is $c_{*}\equiv c_{*}(\gamma)>0$ such that 
+\eqn{t.5}
+$$\mathcal{Q}(X-Y)\ge \snr{X-Y}^{2}/c_{*} \qquad \mbox{for all} \ \  X,Y\in \mathbb{K}_{\gamma}.$$ Moreover $\mathbb{K}_{\gamma}$ is closed, $\mathbb{K}_{\gamma}\setminus\{0\}$ is a smooth embedded three-dimensional submanifold of $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$, and $\mathcal{Q}(\xi)\ge c_{*}\snr{\xi}^{2}$ for all $\xi$ tangent to $\mathbb{K}_{\gamma}\setminus\{0\}$.
+\end{lemma}
+\begin{proof}
+Let $X,Y\in \mathbb{K}_{\gamma}$. Recalling \eqref{Pi}, there are $t^{x}, t^{y}\ge 0$, $\omega^{x},\omega^{y}\in \mathbb{S}^{2}$ such that $X=t^{x}\Pi(\omega^{x})$ and $Y=t^{y}\Pi(\omega^{y})$. Set 
+\eqn{zm}
+$$
+z:=t^{x}\omega^{x}-t^{y}\omega^{y}\in\mathbb{R}^{3},\qquad \quad M:=t^{x}\omega^{x}\otimes\omega^{x}\otimes\omega^{x}-t^{y}\omega^{y}\otimes\omega^{y}\otimes\omega^{y}.
+$$
+Then $M$ has rank $2$ and it is symmetric,
+\eqn{trtr}
+$$
+\sum_{j=1}^{3}M_{ji;j}=\sum_{j=1}^{3}M_{ij;j}=\sum_{k=1}^{3}M_{jj;i}=\left(t^{x}\omega^{x}_{i}(\omega^{x}_{j})^{2}-t^{y}\omega^{y}_{i}(\omega^{y}_{j})^{2}\right)=z_{i},\qquad i\in \{1,2,3\}.
+$$
+We can further rearrange
+\begin{eqnarray}\label{trtr.1}
+X_{ij;k}-Y_{ij;k}&\stackrel{\eqref{Pi}}{=}&-(1+\gamma)\left(t^{x}\omega_{i}^{x}\omega_{j}^{x}\omega_{k}^{x}-t^{y}\omega_{i}^{y}\omega_{j}^{y}\omega_{k}^{y}\right)\nonumber \\
+&&+\left[\delta_{ik}\left(t^{x}\omega_{j}^{x}-t^{y}\omega_{j}^{y}\right)+\delta_{jk}\left(t^{x}\omega_{i}^{x}-t^{y}\omega_{i}^{y}\right)-\left(\frac{1-\gamma}{3}\right)\delta_{ij}\left(t^{x}\omega_{k}^{x}-t^{y}\omega_{k}^{y}\right)\right]\nonumber \\
+&\stackrel{\eqref{zm}}{=}&-(1+\gamma)M_{ij;k}+\left(\delta_{ik}z_{j}+\delta_{jk}z_{i}-\left(\frac{1-\gamma}{3}\right)\delta_{ij}z_{k}\right)=:-(1+\gamma)M_{ij;k}+T_{ij;k}.
+\end{eqnarray}
+Since 
+$$
+T_{ij;k}^{\top}=T_{ik;j}=\delta_{ij}z_{k}+\delta_{jk}z_{i}-\left(\frac{1-\gamma}{3}\right)\delta_{ik}z_{j},
+$$
+we have
+\begin{eqnarray}\label{t.2}
+\langle T,T^{\top}\rangle &=&\sum_{i,j,k=1}^{3}\left(\delta_{ik}z_{j}+\delta_{jk}z_{i}-\left(\frac{1-\gamma}{3}\right)\delta_{ij}z_{k}\right)\left(\delta_{ij}z_{k}+\delta_{jk}z_{i}-\left(\frac{1-\gamma}{3}\right)\delta_{ik}z_{j}\right)\nonumber \\
+&=&\left(3-2\left(\frac{1-\gamma}{3}\right)+\left(\frac{1-\gamma}{3}\right)^{2}\right)\snr{z}^{2}+\left(1-\frac{2(1-\gamma)}{3}\right)\snr{z}^{2}\sum_{j,k=1}^{3}\delta_{jk}\nonumber \\
+&=&\left(2\left(1-\frac{2(1-\gamma)}{3}\right)+\left(2-\frac{1-\gamma}{3}\right)^{2}\right)\snr{z}^{2}.
+\end{eqnarray}
+Recalling that $M$ is symmetric, we find
+\begin{eqnarray}\label{t.1}
+\langle M,T^{\top}\rangle&=&\sum_{i,j,k=1}^{3}M_{ij;k}T_{ik;j}\stackrel{\eqref{zm}}{=}\sum_{i,j,k=1}^{3}M_{ik;j}T_{ik;j}=\langle M,T\rangle\nonumber \\
+&=&\sum_{i,j,k=1}^{3}M_{ij;k}\left(\delta_{ik}z_{j}+\delta_{jk}z_{i}-\left(\frac{1-\gamma}{3}\right)\delta_{ik}z_{j}\right)\nonumber \\
+&=&\sum_{k=1}^{3}\left(\sum_{i=1}^{3}M_{ij;i}\right)z_{j}+\sum_{i=1}^{3}\left(\sum_{j=1}^{3}M_{ij;j}\right)z_{i}-\left(\frac{1-\gamma}{3}\right)\sum_{k=1}^{3}\left(\sum_{i=1}^{3}M_{ii;k}\right)z_{k}\nonumber \\
+&\stackrel{\eqref{trtr}}{=}&\left(2-\frac{1-\gamma}{3}\right)\snr{z}^{2}.
+\end{eqnarray}
+Also, it is 
+\begin{eqnarray}\label{t.0}
+\sum_{j=1}^{3}(X-Y)_{ij,j}&\stackrel{\eqref{trtr.1}}{=}&-(1-\gamma)\sum_{j=1}^{3}M_{ij;j}+\sum_{j=1}^{3}T_{ij;j}\nonumber \\
+&\stackrel{\eqref{trtr}}{=}&-(1+\gamma)z_{i}+\sum_{j=1}^{3}\left(\delta_{ij}z_{j}+\delta_{jj}z_{i}-\left(\frac{1-\gamma}{3}\right)\delta_{ij}z_{j}\right)\nonumber \\
+&=&\left(3-\gamma-\left(\frac{1-\gamma}{3}\right)\right)z_{i},
+\end{eqnarray}
+We finally compute
+\begin{eqnarray}\label{t.000}
+ \snr{z}^{2}&=&(t^{x})^{2}+(t^{y})^{2}-2t^{x}t^{y}\langle\omega^{x},\omega^{y}\rangle\nonumber \\
+ &=&(t^{x}-t^{y})^{2}+2t^{x}t^{y}\left(1-\langle\omega^{x},\omega^{y}\rangle\right)\ge 2t^{x}t^{y}\left(1-\langle\omega^{x},\omega^{y}\rangle\right)  
+\end{eqnarray}
+and
+\begin{eqnarray}\label{t.00}
+\langle M,M^{\top}\rangle&=&\sum_{i,j,k=1}^{3}\left(t^{x}\omega_{i}^{x}\omega_{j}^{x}\omega_{k}^{x}-t^{y}\omega_{i}^{x}\omega_{j}^{x}\omega_{k}^{x}\right)\left(t^{x}\omega_{i}^{x}\omega_{j}^{x}\omega_{k}^{x}-t^{y}\omega_{i}^{x}\omega_{j}^{x}\omega_{k}^{x}\right)\nonumber \\
+&=&(t^{x})^{2}+(t^{y})^{2}-2t^{x}t^{y}\langle \omega^{x},\omega^{y}\rangle^{3}\nonumber \\
+&\stackrel{\eqref{t.000}}{=}&\snr{z}^{2}+2t^{x}t^{y}\langle\omega^{x},\omega^{y}\rangle\left(1-\langle\omega^{x},\omega^{y}\rangle^{2}\right)\nonumber \\
+&\le&\snr{z}^{2}+2t^{x}t^{y}\left(1-\langle\omega^{x},\omega^{y}\rangle^{2}\right)\stackrel{\eqref{t.000}}{\le}3\snr{z}^{2}.
+\end{eqnarray}
+Therefore, by \eqref{0.3} and \eqref{trtr.1}-\eqref{t.00} we obtain
+\begin{eqnarray*}
+\mathcal{Q}(X-Y)&=&\sum_{i=1}^{3}\left(\sum_{j=1}^{3}(X-Y)_{ij;j}\right)^{2}-\sum_{i,j,k=1}^{3}(X-Y)_{ij;k}(X-Y)_{ik;j}\nonumber \\
+&=&\left(3-\gamma-\left(\frac{1-\gamma}{3}\right)\right)^{2}\sum_{i=1}^{3}z_{i}^{2}\nonumber \\
+&&-\sum_{i,j,k=1}^{3}\left(T_{ij;k}-(1+\gamma)M_{ij;k}\right)\left(T_{ik;j}-(1+\gamma)M_{ik;j}\right)\nonumber\\
+&=&\left(3-\gamma-\left(\frac{1-\gamma}{3}\right)\right)^{2}\snr{z}^{2}+2(1+\gamma)\left(2-\frac{1-\gamma}{3}\right)\snr{z}^{2}\nonumber \\
+&&-\left(2\left(1-\frac{2(1-\gamma)}{3}\right)+\left(2-\frac{1-\gamma}{3}\right)^{2}\right)\snr{z}^{2}-(1+\gamma)^{2}\snr{M}^{2}\nonumber \\
+&=&\left(10-4(1+\gamma)+(1+\gamma)^{2}\right)\snr{z}^{2}-(1+\gamma)^{2}\snr{M}^{2}\nonumber \\
+&\ge&2\left(2-4\gamma-\gamma^{2}\right)\snr{z}^{2}.
+\end{eqnarray*}
+As $\gamma<\sqrt{6}-2$, it follows that $2-4\gamma-\gamma^{2}>0$, so, observing that
+\begin{eqnarray*}
+ \snr{X-Y}&\stackrel{\eqref{trtr.1}}{\le}&(1+\gamma)\snr{M}+\snr{T}\nonumber \\
+ &\stackrel{\eqref{t.2},\eqref{t.00}}{\le}&\left[\sqrt{3}(1+\gamma)+\sqrt{\left(2\left(1-\frac{2(1-\gamma)}{3}\right)+\left(2-\frac{1-\gamma}{3}\right)^{2}\right)}\right]\snr{z}\le 9\snr{z},
+\end{eqnarray*}
+and inequality \eqref{t.5} follows with $c_{*}:=\nicefrac{2(2-4\gamma-\gamma^{2})}{9}$. To show that $\mathbb{K}_{\gamma}$ is closed, observe that if $\{X^{i}\}_{i\in \mathbb{N}}\subset \mathbb{K}_{\gamma}$ is a sequence converging to some $X$, by \eqref{Pi} it is $\tx{c}_{\gamma}\snr{X^{i}}=\tx{c}_{\gamma}t^{x;i}\snr{\Pi(\omega^{x;i})}=t^{x;i}$, thus $t^{x;i}=\tx{c}_{\gamma}^{-1}\snr{X^{i}}\to \tx{c}_{\gamma}^{-1}\snr{X}$, thus $t^{x;i}\to t^{x}=\tx{c}_{\gamma}^{-1}\snr{X}$. Moreover, $\{\omega^{x;i}\}_{i\in \mathbb{N}}\subset \mathbb{S}^{2}$ so, up to a (nonrelabelled) subsequence, $\omega^{x;i}\to \omega^{x}\in \mathbb{S}^{2}$, and the continuity of $\Pi$ allows concluding that $X^{i}=t^{x;i}\Pi(\omega^{x;i})\to t^{x}\Pi(\omega^{x})=X$. This means that $X\in \mathbb{K}_{\gamma}$ as well, thus $\mathbb{K}_{\gamma}$ is closed. Next, let us prove that $\mathbb{K}_{\gamma}\setminus \{0\}$ is a smooth embedded $3$-d submanifold of $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$. Away from zero, the parametrization $\mathbb{R}^{3}\setminus \{0\}\ni z\mapsto \snr{z}\Pi(\nicefrac{z}{\snr{z}})$ is smooth, has image equal to $\mathbb{K}_{\gamma}\setminus \{0\}$ and admits smooth left inverse $X\mapsto\nicefrac{3\tx{t}(X)}{2(4-\gamma)}$, cf. Lemma \ref{conelem} (\emph{iv}.). In fact,
+$$
+\frac{3\tx{t}(\snr{z}\Pi(\nicefrac{z}{\snr{z}}))}{2(4-\gamma)}=\frac{\tx{c}_{\gamma}\tx{t}(\snr{z}\Pi(\nicefrac{z}{\snr{z}}))}{\ti{\tx{c}}_{\gamma}}=\frac{\snr{z}^{1+\gamma}\tx{t}(Du_{\gamma}(z))}{\ti{\tx{c}}_{\gamma}}=z.
+$$
+It is therefore an embedding. Finally, apply the chord inequality to two points on a smooth curve in $K\setminus\{0\}$. Divide by the squared difference of the curve parameters and take the limit to get the claimed tangent inequality.
+\end{proof}
+\noindent The next proposition is a version of the construction of \cite[Section~3]{sy02} for maps from $\mathbb{R}^{3}$ to $\mathbb{R}^{5}$. Since it is needed in exactly this form, we give a self-contained proof.
 \begin{proposition}\label{P:SY}
-Let $0<\gamma<\sqrt6-2$. There exist $S_\gamma\in C^\infty(V)$ and constants $0<\lambda_\gamma\le\Lambda_\gamma$, $\tau_\gamma\ge1$ such that
-\begin{enumerate}[label=\rm(\roman*)]
-\item $\lambda_\gamma\le D^2S_\gamma\le\Lambda_\gamma$ on $V$;
-\item $S_\gamma(X)=\frac12|X|^2$ for $|X|\le1$;
-\item $S_\gamma(X)=Q(X)$ and $DS_\gamma(X)=DQ(X)$ for all $X\in K_\gamma$ with $|X|\ge\tau_\gamma$.
-\end{enumerate}
+Let $0<\gamma<\sqrt{6}-2$. There exist $\mathcal{S}_{\gamma}\in C^{\infty}(\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0}))$ and constants $0<\lambda_{\gamma}\le\Lambda_{\gamma}$, $\sigma_{\gamma}\ge1$ such that
+\begin{itemize}
+\item[(\emph{i}.)] $\lambda_{\gamma}\mathbb{I}_{3\times 3}\le D^{2}\mathcal{S}_{\gamma}\le\Lambda_{\gamma}\mathbb{I}_{3\times 3}$ on $\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0})$;
+\item[(\emph{ii}.)] $\mathcal{S}_{\gamma}(X)=\snr{X}^{2}/2$ for all $X\in C^{\infty}(\mathcal{L}(\mathbb{R}^{3};\mathbb{S}_{0}))$ with $\snr{X}\le1$;
+\item[(\emph{iii}.)] $\mathcal{S}_{\gamma}(X)=\mathcal{Q}(X)$ and $D\mathcal{S}_{\gamma}(X)=D\mathcal{Q}(X)$ for all $X\in \mathbb{K}_{\gamma}$ with $\snr{X}\ge\sigma_{\gamma}$.
+\end{itemize}
 \end{proposition}
-
+\begin{proof}
+    
+\end{proof}
+\newpage
 We call $X\in V$ \emph{$\gamma$-pure} if $X=0$ or $X\in K_\gamma$ and $|X|\ge\tau_\gamma$, and denote by $\cP_\gamma$ the set of $\gamma$-pure elements. By (ii) and (iii),
 \begin{equation}\label{pure}
 S_\gamma=Q\quad\text{and}\quad DS_\gamma=DQ\qquad\text{on }\cP_\gamma .
@@ -534,3 +664,4 @@ $\fy(Z)=(r|y|^{-\alpha})^{-1/\alpha}\,\hy=r^{-1/\alpha}y$.
 \bibitem[SY02]{sy02} V.~\v{S}ver\'ak, X.~Yan, Non-Lipschitz minimizers of smooth uniformly convex functionals. \emph{Proc. Natl. Acad. Sci. USA} 99, 15269-15276, (2002).
 \end{thebibliography}
 \end{document}
+
