@@ -1,0 +1,2 @@
+PASS 32 numbered items, 114 indexed theorems, 9 pinned Lean files.
+PASS Exact source, all numbered ranges, (4.15) and 26 cited keys.

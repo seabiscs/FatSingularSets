@@ -1,0 +1,8 @@
+/.lake/
+**/.lake/
+*.olean
+*.olean.private
+*.olean.server
+*.ilean
+*.log
+.DS_Store

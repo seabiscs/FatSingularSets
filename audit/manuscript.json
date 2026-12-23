@@ -1,0 +1,372 @@
+{
+  "name": "dkm_hex (1).tex",
+  "sha256": "82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca",
+  "encoding": "UTF-8",
+  "indexed_theorems": 114,
+  "items": [
+    {
+      "number": "Theorem 1.1",
+      "first": 408,
+      "last": 435,
+      "sha256": "55bcd83f72471c151e4c7f68e1e71b8ea9f891e336c723f1c021b02e755fa556",
+      "index": [
+        "FatSingularSets.exists_fat_singular_minimizer",
+        "FatSingularSets.exists_fat_singular_minimizer_with_sharpness"
+      ]
+    },
+    {
+      "number": "Corollary 1.2",
+      "first": 437,
+      "last": 444,
+      "sha256": "a317a0469db93fb7cdd9b3b6b4c8dbac8cb1a50959a1f4e963d015aa09361805",
+      "index": [
+        "FatSingularSets.singular_set_dimension_supremum"
+      ]
+    },
+    {
+      "number": "Remark 1.3",
+      "first": 449,
+      "last": 450,
+      "sha256": "bf84adbe00ac235db50253e5a40fb71e43960ee37b398572103a2a6ba5d6a86a",
+      "index": [
+        "FatSingularSets.sobolev_threshold_two_iff",
+        "FatSingularSets.tendsto_blowup_exponent_zero",
+        "FatSingularSets.sharp_exponent_of_cantor_cylinder_ae_power",
+        "FatSingularSets.cantor_power_necessity_ae"
+      ]
+    },
+    {
+      "number": "Remark 1.4",
+      "first": 451,
+      "last": 452,
+      "sha256": "007ee61420754f7ed9f8d57943a9fccc996cfae043b79afd0fb5800b246a65d1",
+      "index": [
+        "FatSingularSets.tendsto_average_norm_sub_weakGradient_cantorCylinder",
+        "FatSingularSets.exists_fat_singular_minimizer_memW2q",
+        "FatSingularSets.lt_codimension_of_lt_sobolev_threshold"
+      ]
+    },
+    {
+      "number": "Remark 1.5",
+      "first": 453,
+      "last": 454,
+      "sha256": "edb520042214b69f0ed2b1dedb5faf192f19fe5430ad92a54274082c31c530b4",
+      "index": [
+        "FatSingularSets.exists_quantitative_fat_singular_minimizer",
+        "FatSingularSets.tendsto_target_and_ellipticity_ratio_atTop",
+        "FatSingularSets.exists_uniform_singularSet_dimension_gap_of_ratio",
+        "FatSingularSets.eventually_dim_or_ratio_gt_of_tendsto_dimH_singularSet"
+      ]
+    },
+    {
+      "number": "Lemma 2.1",
+      "first": 589,
+      "last": 605,
+      "sha256": "73ef092873bed2f31d3fee57ec2264489eae7232cbbddec222d11dcd5f0c2524",
+      "index": [
+        "FatSingularSets.quadratic_add_perturbation",
+        "FatSingularSets.quadratic_sub_perturbation"
+      ]
+    },
+    {
+      "number": "Definition 2.2",
+      "first": 614,
+      "last": 621,
+      "sha256": "6726cd8802e86b438c560adc7c78dc3a40f92fe30c525a77c06694ce9976627e",
+      "index": [
+        "FatSingularSets.hasSkewColumnRepresentation_iff",
+        "FatSingularSets.hasSkewColumnMatrixRepresentation_iff"
+      ]
+    },
+    {
+      "number": "Lemma 2.3",
+      "first": 627,
+      "last": 634,
+      "sha256": "ae1af9d5ed82df7ebc4f5c389d632913a92bf09ebcf67ca69ff8c4693435b814",
+      "index": [
+        "FatSingularSets.integral_fderiv_quadraticNullLagrangian_eq_zero"
+      ]
+    },
+    {
+      "number": "Lemma 2.4",
+      "first": 679,
+      "last": 681,
+      "sha256": "b894b4ff209cec904be46c3ee6cfb326176bb6c0d0f8ad42d94e8cbce9bcbd51",
+      "index": [
+        "FatSingularSets.hausdorff_measure_lower_bound"
+      ]
+    },
+    {
+      "number": "Lemma 3.1",
+      "first": 730,
+      "last": 742,
+      "sha256": "52bf7beed251348178c3be71ac2a83cc3628830da0da1d10c97fcee378a3a2fa",
+      "index": [
+        "FatSingularSets.ModelMap.gradient_eq_H_gauge",
+        "FatSingularSets.ModelMap.norm_H",
+        "FatSingularSets.ModelMap.H_lipschitz_and_derivative_bound"
+      ]
+    },
+    {
+      "number": "Lemma 3.2",
+      "first": 757,
+      "last": 768,
+      "sha256": "befff6da7361db407c9ee28d3321f7e0855bc34b6952b2c9ac5c48a81ddc237a",
+      "index": [
+        "FatSingularSets.ConeIdentity.associated_Q_gradient_eq_kappa",
+        "FatSingularSets.ConeIdentity.pairing_gradient_eq_kappa_of_two_le"
+      ]
+    },
+    {
+      "number": "Proposition 3.3",
+      "first": 846,
+      "last": 857,
+      "sha256": "dab147fe3e92708890e50b9ed00bcf2e0aa5f9888a7e06c9d5b903bdad894631",
+      "index": [
+        "FatSingularSets.ConeComparison.modelOrder_cone_and_gradient_bounds",
+        "FatSingularSets.PrescribedRadius.cone_estimates"
+      ]
+    },
+    {
+      "number": "Remark 3.4",
+      "first": 901,
+      "last": 903,
+      "sha256": "3f5f30a517415517d3594bcbfcfe165a78348521ee7dd94a0725570153b1e432",
+      "index": [
+        "FatSingularSets.ConeKernel.kappa_deriv_one_neg",
+        "FatSingularSets.ConeComparison.exists_unit_negative_cone_secant",
+        "FatSingularSets.ConeComparison.eventually_not_cone_bound_of_fixed_order",
+        "FatSingularSets.ModelMap.model_memW22_iff",
+        "FatSingularSets.ModelMap.model_locally_memW22_iff",
+        "FatSingularSets.ConeKernel.kappa_deriv_one_neg_of_two_le",
+        "FatSingularSets.ConeComparison.exists_unit_negative_cone_secant_of_two_le",
+        "FatSingularSets.ConeComparison.eventually_not_cone_bound_of_fixed_order_of_two_le"
+      ]
+    },
+    {
+      "number": "Lemma 4.1",
+      "first": 983,
+      "last": 1003,
+      "sha256": "88840b2270b05e71825b0d6f6d9767d541aaee2ad538b8c72f5c8250211d670b",
+      "index": [
+        "FatSingularSets.CellCutoff.clocks_bounds"
+      ]
+    },
+    {
+      "number": "Lemma 4.2",
+      "first": 1040,
+      "last": 1068,
+      "sha256": "b2abf7eaebe10f3280a4cad3ba38a025be0381d56fec8ec652c1498d343cb9d5",
+      "index": [
+        "FatSingularSets.CellMap.exists_puncturedGauge_inverse",
+        "FatSingularSets.CellMap.component_derivative_formula",
+        "FatSingularSets.CellMap.gauge_level_formulas",
+        "FatSingularSets.CellMap.gauge_half_level_separation",
+        "FatSingularSets.PrescribedRadius.puncturedGauge_inverse",
+        "FatSingularSets.PrescribedRadius.component_derivative_formula",
+        "FatSingularSets.PrescribedRadius.gauge_level_formulas"
+      ]
+    },
+    {
+      "number": "Lemma 4.3",
+      "first": 1146,
+      "last": 1161,
+      "sha256": "624065c16e07e41a904a70963b821c0be4e0f8be1ac482c08d3d1ae66927401f",
+      "index": [
+        "FatSingularSets.CellMap.V_outer",
+        "FatSingularSets.CellMap.V_inner_of_gauge",
+        "FatSingularSets.CellMap.contDiffOn_V",
+        "FatSingularSets.PrescribedRadius.cell_profile"
+      ]
+    },
+    {
+      "number": "Lemma 4.4",
+      "first": 1166,
+      "last": 1192,
+      "sha256": "0d6d8e00e0d452bfe722b4c539ea583cff701170d4b9af15f723563897c1cfea",
+      "index": [
+        "FatSingularSets.FarConeEstimate.coneError_secant_bound",
+        "FatSingularSets.MarkerDerivative.marker_derivative",
+        "FatSingularSets.MarkerLipschitz.markerBlocks_lipschitz",
+        "FatSingularSets.PrescribedRadius.coneError_secant_bound",
+        "FatSingularSets.PrescribedRadius.gradient_before_rotation"
+      ]
+    },
+    {
+      "number": "Lemma 4.5",
+      "first": 1270,
+      "last": 1287,
+      "sha256": "69da83f8bbb19ce588f80d8931b1f8c016d723aaaa370e87fcd1a9eafa1b9419",
+      "index": [
+        "FatSingularSets.RotationError.rotationError_bounds",
+        "FatSingularSets.PrescribedRadius.gradient_near_center"
+      ]
+    },
+    {
+      "number": "Proposition 5.1",
+      "first": 1309,
+      "last": 1335,
+      "sha256": "df0db910c6759a057a31950211a33cbd3dfdbad5d814c258ec1a177f2eb97037",
+      "index": [
+        "FatSingularSets.NearComparison.exists_uniformCellBounds",
+        "FatSingularSets.NearComparison.exists_uniformCellBounds_above"
+      ]
+    },
+    {
+      "number": "Remark 5.2",
+      "first": 1488,
+      "last": 1490,
+      "sha256": "c514d5d291c1e58e1209693c57a7b1e6052588e52b2f5561446adbb63d03d56a",
+      "index": [
+        "FatSingularSets.exists_cantor_contact_construction"
+      ]
+    },
+    {
+      "number": "Lemma 6.1",
+      "first": 1527,
+      "last": 1548,
+      "sha256": "9c4f45fc154c0401ebb420cd2b8e8dcdd4c46c3fa5a4111589e173e50225304d",
+      "index": [
+        "FatSingularSets.iteration_first_cells",
+        "FatSingularSets.CellMap.V_collar"
+      ]
+    },
+    {
+      "number": "Lemma 6.2",
+      "first": 1581,
+      "last": 1610,
+      "sha256": "c2b388db0ba03fbcffec0f19785482a052dd2293b2d90c2884909ff9895e247f",
+      "index": [
+        "FatSingularSets.lintegral_iteratedFDeriv_iterationCorrection_three",
+        "FatSingularSets.iteratedFDeriv_iterationCorrection_wordMap",
+        "FatSingularSets.eLpNorm_top_iterationCorrection_pair",
+        "FatSingularSets.eLpNorm_top_iteratedFDeriv_iterationCorrection",
+        "FatSingularSets.euclideanDerivative_zero_norm",
+        "FatSingularSets.euclideanDerivative_one_norm_sq",
+        "FatSingularSets.euclideanDerivative_two_norm_sq",
+        "FatSingularSets.euclidean_iteration_scaling",
+        "FatSingularSets.CellMap.euclidean_cellIteration_scaling"
+      ]
+    },
+    {
+      "number": "Proposition 6.3",
+      "first": 1627,
+      "last": 1648,
+      "sha256": "94b4ea99eeeb4efce352eca5391294e7bbe0b5facbc8cfd6c2c5f59a83516ea1",
+      "index": [
+        "FatSingularSets.CellMap.full_cellIteration",
+        "FatSingularSets.tendstoLocallyW2p_iterationProfile",
+        "FatSingularSets.exists_full_cellIteration"
+      ]
+    },
+    {
+      "number": "Lemma 6.4",
+      "first": 1676,
+      "last": 1701,
+      "sha256": "55286f79e6e2988b126f75cbabeb3b3c5b9e52f3d12241582a5a1f4286e0517d",
+      "index": [
+        "FatSingularSets.cantorNested_eq_range",
+        "FatSingularSets.hausdorff_measure_nested_cantor_pos_finite",
+        "FatSingularSets.iteration_existsUnique_stoppingWord",
+        "FatSingularSets.iteration_cantor_eq_iUnion",
+        "FatSingularSets.iteration_cantor_subset_segment",
+        "FatSingularSets.iteration_exterior_infDist_lower",
+        "FatSingularSets.iteration_interior_infDist_bounds"
+      ]
+    },
+    {
+      "number": "Lemma 6.5",
+      "first": 1720,
+      "last": 1732,
+      "sha256": "6f90bbaa755f32e950dd8a171e29deb0c1f8e8ff85e2c95a52b2391ec28725ea",
+      "index": [
+        "FatSingularSets.CellMap.contDiffOn_cellIterationLimit",
+        "FatSingularSets.CellMap.hasFDerivAt_cellIterationLimit_stoppingWord"
+      ]
+    },
+    {
+      "number": "Proposition 6.6",
+      "first": 1746,
+      "last": 1753,
+      "sha256": "ec1002d82cd54892c2c7f08ad1500a3ea39458a13bd056d10e4b71bd635a9c0b",
+      "index": [
+        "FatSingularSets.iteration_gradient_growth"
+      ]
+    },
+    {
+      "number": "Proposition 6.7",
+      "first": 1762,
+      "last": 1769,
+      "sha256": "28a3ccac43dc5ded5ab3e197d0160fe081aa794cca6919b9b2a93841c2c23668",
+      "index": [
+        "FatSingularSets.CellMap.packedGradient_cellIteration_crossScale"
+      ]
+    },
+    {
+      "number": "Lemma 6.8",
+      "first": 1825,
+      "last": 1836,
+      "sha256": "276c450b8ba3d70a18434d46ac1ea5a3469dd6d53fe90c9d6e1892d8f822cb97",
+      "index": [
+        "FatSingularSets.CellMap.hasThreeDimensionalChart_cellIterationLiftedImage",
+        "FatSingularSets.liftedGradientImage_closed_and_secant"
+      ]
+    },
+    {
+      "number": "Proposition 7.1",
+      "first": 1854,
+      "last": 1870,
+      "sha256": "180fb12e4e80d004ea41781ac2d2aa09e97deefed157b483b7fd7308852da2a0",
+      "index": [
+        "FatSingularSets.exists_smooth_contactExtension_of_quadraticForm",
+        "FatSingularSets.exists_smooth_quadratic_extension"
+      ]
+    },
+    {
+      "number": "Remark 8.1",
+      "first": 2090,
+      "last": 2092,
+      "sha256": "251bb2b4aeae75a1b03838a1a344540eb2f1dbf7243e1afdf056ff7969bee952",
+      "index": [
+        "FatSingularSets.cellIterationLimit_pointwise_sharpness",
+        "FatSingularSets.cellIterationLimit_oscillation"
+      ]
+    },
+    {
+      "number": "Lemma 8.2",
+      "first": 2094,
+      "last": 2100,
+      "sha256": "9952499d2abb1fbb9720bdba3ae13bad2314c8a9e0d3411f629b3a3c142c24c3",
+      "index": [
+        "FatSingularSets.exists_nested_cantor_probability"
+      ]
+    },
+    {
+      "number": "Proposition 8.3",
+      "first": 2124,
+      "last": 2136,
+      "sha256": "65979b96c957e8cf639c2b851edc55440f3a3aff2f3bde1bddbbbc7c2c695968",
+      "index": [
+        "FatSingularSets.cantor_power_necessity"
+      ]
+    }
+  ],
+  "display": {
+    "number": "Equation (4.15)",
+    "first": 1017,
+    "last": 1024,
+    "sha256": "3e944f5b798603c9acd7e440f96e7732342db1b7a14a5e9c5b39017bf9c7290e",
+    "theorem": "FatSingularSets.PrescribedRadius.phi_derivative_estimates"
+  },
+  "lean_files": {
+    "FatSingularSets/CellCutoff.lean": "d2818b208ddeb6a88775e60654cb62ed428bd3648b6bd265f4104b08aa279f3c",
+    "FatSingularSets/CellMap.lean": "ee8b67776124c36f27dccf411e74f087856315c218811ffee66446c36ad7d530",
+    "FatSingularSets/Frozen/Corollary12.lean": "899e68f0aff136b77b6ec2924864d412e28da96621f6679557cd3d3bf59581c6",
+    "FatSingularSets/Frozen/Theorem11.lean": "b9cb58c373c8a3ef7e2fc437e92ae5194c2d4d66c5432b378c407c1656f8f673",
+    "FatSingularSets/PrescribedRadius.lean": "1f64dbb6faec37ba6d734dfa7b0e1c4912f7ab9afa0606658412a125314e645d",
+    "FatSingularSets/Variational.lean": "88bf1c5b5194bcba8e1606738ae38a098138ad92def61e25179c074da732a308",
+    "FatSingularSets/WarpBounds.lean": "7adb5956d528117fd75b8c75ddf6d7bdb24869545b52d391e3cfcefce664117c",
+    "FatSingularSets/WarpDerivativeBounds.lean": "02015ebc30c7e360ca92348484df239f532d520cb345737cfe317464caeead7a",
+    "FatSingularSets/WeakDerivative.lean": "3b8518ed6205cbb510d96f3136efbc5afb881026e2740d403420011fdc4cd9ec"
+  }
+}

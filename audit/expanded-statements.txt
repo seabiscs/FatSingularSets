@@ -1,0 +1,5 @@
+'FatSingularSets.exists_fat_singular_minimizer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FatSingularSets.singular_set_dimension_supremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FatSingularSets.IsLocalMinimizer.smooth_regularSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FatSingularSets.IsLocalMinimizer.singularSet_eq_all_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FatSingularSets.PrescribedRadius.phi_derivative_estimates' depends on axioms: [propext, Classical.choice, Quot.sound]

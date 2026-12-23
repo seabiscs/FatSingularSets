@@ -1,0 +1,33 @@
+Revised manuscript dkm_hex (1).tex
+82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca
+
+Prior manuscript identified in the historical frozen manifest
+5825ae3522b2bb56decfe28c9044107e4c41fa8f89ec49305ec9dd7b4e1660d2
+
+32 numbered environments and 24 proof environments match byte for byte.
+All 236 equation and label occurrences have the same location.
+The middle bound of (4.15) at line 1022 is now R₀/(2R).
+Theorem 1.1 at lines 408–435 and Corollary 1.2 at lines 437–444 are unchanged.
+Both frozen Lean files and both definition files match the earlier reviewed Lean 4.35.0 release byte for byte.
+
+Lean files
+d2818b208ddeb6a88775e60654cb62ed428bd3648b6bd265f4104b08aa279f3c  FatSingularSets/CellCutoff.lean
+ee8b67776124c36f27dccf411e74f087856315c218811ffee66446c36ad7d530  FatSingularSets/CellMap.lean
+899e68f0aff136b77b6ec2924864d412e28da96621f6679557cd3d3bf59581c6  FatSingularSets/Frozen/Corollary12.lean
+b9cb58c373c8a3ef7e2fc437e92ae5194c2d4d66c5432b378c407c1656f8f673  FatSingularSets/Frozen/Theorem11.lean
+1f64dbb6faec37ba6d734dfa7b0e1c4912f7ab9afa0606658412a125314e645d  FatSingularSets/PrescribedRadius.lean
+88bf1c5b5194bcba8e1606738ae38a098138ad92def61e25179c074da732a308  FatSingularSets/Variational.lean
+7adb5956d528117fd75b8c75ddf6d7bdb24869545b52d391e3cfcefce664117c  FatSingularSets/WarpBounds.lean
+02015ebc30c7e360ca92348484df239f532d520cb345737cfe317464caeead7a  FatSingularSets/WarpDerivativeBounds.lean
+3b8518ed6205cbb510d96f3136efbc5afb881026e2740d403420011fdc4cd9ec  FatSingularSets/WeakDerivative.lean
+
+External packages
+mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+aesop 4a174c490d8707121c4a9290800489f105d85e07
+Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8

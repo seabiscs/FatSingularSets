@@ -1,0 +1,8 @@
+Separate local macOS comparison of the two theorem targets. Linux sandbox disabled.
+FatSingularSets.exists_fat_singular_minimizer
+FatSingularSets.singular_set_dimension_supremum
+
+con-ron: accepted 66824 declarations (--verified)
+con-ron kernel accepts the solution
+Lean default kernel accepts the solution
+Your solution is okay!

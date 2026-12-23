@@ -1,0 +1,325 @@
+--- a/DeGiorgi/SobolevSpace/Approximation.lean
++++ b/DeGiorgi/SobolevSpace/Approximation.lean
+@@ -1031,8 +1031,8 @@
+ 
+ /-- Global smooth compactly supported approximation of a compactly supported
+ `W^{1,p}` function on `ℝ^d`, in the finite-`p` regime. -/
+-theorem exists_smooth_compactSupport_W1p_approx_univ
+-    {p : ℝ} (hp : 1 < p)
++theorem exists_smooth_compactSupport_W1p_approx_univ_of_one_le
++    {p : ℝ} (hp : 1 ≤ p)
+     {u : E → ℝ}
+     (hw : MemW1pWitness (ENNReal.ofReal p) u Set.univ)
+     (hu_compact : HasCompactSupport u) :
+@@ -1053,9 +1053,8 @@
+               (ENNReal.ofReal p) volume)
+           atTop (nhds 0)) := by
+   let _ := (inferInstance : NeZero d)
+-  have hp_le : 1 ≤ p := le_of_lt hp
+   have hp_enn : (1 : ℝ≥0∞) ≤ ENNReal.ofReal p := by
+-    simpa using (ENNReal.ofReal_le_ofReal hp_le : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)
++    simpa using (ENNReal.ofReal_le_ofReal hp : ENNReal.ofReal (1 : ℝ) ≤ ENNReal.ofReal p)
+   have hu_memLp : MemLp u (ENNReal.ofReal p) volume := by
+     simpa [Measure.restrict_univ] using hw.memLp
+   let φ : ℕ → E → ℝ := fun n =>
+@@ -1082,7 +1081,7 @@
+     exact tsupport_normed_convolution_subset_cthickening
+       (d := d) (shrinkingBump (d := d) n) hu_compact
+   · simpa [φ] using
+-      tendsto_eLpNorm_normedConvolution_sub (d := d) hp_le hu_memLp
++      tendsto_eLpNorm_normedConvolution_sub (d := d) hp hu_memLp
+   · intro i
+     have hGi_memLp : MemLp (fun y => hw.weakGrad y i) (ENNReal.ofReal p) volume := by
+       simpa [Measure.restrict_univ] using hw.weakGrad_component_memLp i
+@@ -1176,7 +1175,30 @@
+                             ((shrinkingBump (d := d) n).contDiff_normed :
+                               ContDiff ℝ (⊤ : ℕ∞) ((shrinkingBump (d := d) n).normed volume)))
+                         ((shrinkingBump (d := d) n).hasCompactSupport_normed) x)
+-    exact hEq ▸ tendsto_eLpNorm_normedConvolution_sub (d := d) hp_le hGi_memLp
++    exact hEq ▸ tendsto_eLpNorm_normedConvolution_sub (d := d) hp hGi_memLp
++
++theorem exists_smooth_compactSupport_W1p_approx_univ
++    {p : ℝ} (hp : 1 < p)
++    {u : E → ℝ}
++    (hw : MemW1pWitness (ENNReal.ofReal p) u Set.univ)
++    (hu_compact : HasCompactSupport u) :
++    ∃ φ : ℕ → E → ℝ,
++      (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
++      (∀ n, HasCompactSupport (φ n)) ∧
++      (∀ n,
++        tsupport (φ n) ⊆
++          Metric.cthickening (shrinkingBump (d := d) n).rOut (tsupport u)) ∧
++      Tendsto
++        (fun n => eLpNorm (fun x => φ n x - u x) (ENNReal.ofReal p) volume)
++        atTop (nhds 0) ∧
++      (∀ i : Fin d,
++        Tendsto
++          (fun n =>
++            eLpNorm
++              (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
++              (ENNReal.ofReal p) volume)
++          atTop (nhds 0)) :=
++  exists_smooth_compactSupport_W1p_approx_univ_of_one_le hp.le hw hu_compact
+ 
+ omit [NeZero d] in
+ private lemma fderiv_apply_eq_zero_of_eq_one_on_cthickening
+@@ -1234,9 +1256,9 @@
+ -- Global smooth approximation for a local witness whose function and weak
+ -- gradient are already supported in a compact set inside the open domain.
+ set_option maxHeartbeats 1000000 in
+-theorem exists_smooth_W1p_approx_of_supportedWitness
++theorem exists_smooth_W1p_approx_of_supportedWitness_of_one_le
+     {Ω K : Set E} (hΩ : IsOpen Ω)
+-    {p : ℝ} (hp : 1 < p)
++    {p : ℝ} (hp : 1 ≤ p)
+     {u : E → ℝ}
+     (hw : MemW1pWitness (ENNReal.ofReal p) u Ω)
+     (hK_compact : IsCompact K) (hKΩ : K ⊆ Ω)
+@@ -1256,7 +1278,6 @@
+               (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
+               (ENNReal.ofReal p) (volume.restrict Ω))
+           atTop (nhds 0)) := by
+-  have hp_le : 1 ≤ p := le_of_lt hp
+   have hK_compact_u : HasCompactSupport u := by
+     apply HasCompactSupport.intro' (K := K) hK_compact hK_compact.isClosed
+     intro x hx
+@@ -1369,7 +1390,7 @@
+         exact hright_pt x
+       rw [hleft_global, hright_global] at key_global
+       simpa [Measure.restrict_univ] using key_global
+-  rcases exists_smooth_compactSupport_W1p_approx_univ (d := d) hp hwUniv hK_compact_u with
++  rcases exists_smooth_compactSupport_W1p_approx_univ_of_one_le (d := d) hp hwUniv hK_compact_u with
+     ⟨φ, hφ_smooth, hφ_compact, hφ_sup, hφ_fun, hφ_grad⟩
+   have hsmall_lt :
+       ∀ᶠ n in atTop, (shrinkingBump (d := d) n).rOut < δ := by
+@@ -1438,6 +1459,30 @@
+     exact tendsto_of_tendsto_of_tendsto_of_le_of_le
+       tendsto_const_nhds hψ_grad_global hψ_grad_nonneg hψ_grad_bound
+ 
++theorem exists_smooth_W1p_approx_of_supportedWitness
++    {Ω K : Set E} (hΩ : IsOpen Ω)
++    {p : ℝ} (hp : 1 < p)
++    {u : E → ℝ}
++    (hw : MemW1pWitness (ENNReal.ofReal p) u Ω)
++    (hK_compact : IsCompact K) (hKΩ : K ⊆ Ω)
++    (hu_sub : tsupport u ⊆ K)
++    (hgrad_sub : ∀ i : Fin d, tsupport (fun x => hw.weakGrad x i) ⊆ K) :
++    ∃ φ : ℕ → E → ℝ,
++      (∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n)) ∧
++      (∀ n, HasCompactSupport (φ n)) ∧
++      (∀ n, tsupport (φ n) ⊆ Ω) ∧
++      Tendsto
++        (fun n => eLpNorm (fun x => φ n x - u x) (ENNReal.ofReal p) (volume.restrict Ω))
++        atTop (nhds 0) ∧
++      (∀ i : Fin d,
++        Tendsto
++          (fun n =>
++            eLpNorm
++              (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
++              (ENNReal.ofReal p) (volume.restrict Ω))
++          atTop (nhds 0)) :=
++  exists_smooth_W1p_approx_of_supportedWitness_of_one_le hΩ hp.le hw hK_compact hKΩ hu_sub hgrad_sub
++
+ /-- Localization by compact support: a finite-`p` Sobolev function whose
+ support is compactly contained in an open set belongs to `W₀^{1,p}`. -/
+ theorem memW01p_of_memW1p_of_tsupport_subset
+--- a/DeGiorgi/UnitBallApproximationCore/Approximation.lean
++++ b/DeGiorgi/UnitBallApproximationCore/Approximation.lean
+@@ -959,8 +959,8 @@
+ This is the core density statement we want. For every `ε > 0`, there is a
+ globally smooth approximant whose function and weak-gradient errors are all
+ smaller than `ε` on `B(0,1)`. -/
+-theorem exists_smooth_W1p_oneShot_on_unitBall
+-    {p : ℝ} (hp : 1 < p) {u : E → ℝ}
++theorem exists_smooth_W1p_oneShot_on_unitBall_of_one_le
++    {p : ℝ} (hp : 1 ≤ p) {u : E → ℝ}
+     (hw : MemW1pWitness (ENNReal.ofReal p) u (Metric.ball (0 : E) 1))
+     {ε : ℝ} (hε : 0 < ε) :
+     ∃ ψ : E → ℝ,
+@@ -974,20 +974,19 @@
+           (ENNReal.ofReal p) (volume.restrict (Metric.ball (0 : E) 1)) < ENNReal.ofReal ε := by
+   let B : Set E := Metric.ball (0 : E) 1
+   let q : ℝ≥0∞ := ENNReal.ofReal p
+-  have hp_le : 1 ≤ p := le_of_lt hp
+   have hq_ge_one : 1 ≤ q := by
+-    simpa [q] using (ENNReal.ofReal_le_ofReal hp_le)
++    simpa [q] using (ENNReal.ofReal_le_ofReal hp)
+   have hε_half_pos : 0 < ε / 2 := by positivity
+   have hε_quarter_pos : 0 < ε / 4 := by positivity
+   have hquarter_lt_half : ENNReal.ofReal (ε / 4) < ENNReal.ofReal (ε / 2) := by
+     refine (ENNReal.ofReal_lt_ofReal_iff hε_half_pos).2 ?_
+     nlinarith
+   obtain ⟨δu, hδu_pos, hδu⟩ :=
+-    exists_delta_unitBallDilate_close_of_memLp (d := d) (p := p) hp_le hw.memLp
++    exists_delta_unitBallDilate_close_of_memLp (d := d) (p := p) hp hw.memLp
+       (ε := ε / 2) hε_half_pos
+   choose δG hδG_pos hδG using
+     fun i : Fin d =>
+-      exists_delta_unitBallDilate_scaled_close_of_memLp (d := d) (p := p) hp_le
++      exists_delta_unitBallDilate_scaled_close_of_memLp (d := d) (p := p) hp
+         (hw.weakGrad_component_memLp i) (ε := ε / 2) hε_half_pos
+   let δgrad : ℝ := Finset.univ.inf' Finset.univ_nonempty δG
+   have hδgrad_pos : 0 < δgrad := by
+@@ -1053,7 +1052,7 @@
+   let udil : E → ℝ := DeGiorgi.unitBallDilate (d := d) lam u
+   let v : E → ℝ := fun x => η.toFun x * udil x
+   let hwDil : MemW1pWitness (ENNReal.ofReal p) udil Ω :=
+-    MemW1pWitness.unitBallDilate_largeBall (d := d) (p := p) hp_le hlam_gt_one hw
++    MemW1pWitness.unitBallDilate_largeBall (d := d) (p := p) hp hlam_gt_one hw
+   have hη_bound : ∀ x, |η.toFun x| ≤ 1 := by
+     intro x
+     rw [abs_of_nonneg (η.nonneg x)]
+@@ -1099,7 +1098,7 @@
+     simp [hwLoc, MemW1pWitness.mul_smooth_bounded_p, hwDil,
+       MemW1pWitness.unitBallDilate_largeBall, udil, DeGiorgi.unitBallDilate,
+       PiLp.toLp_apply, hηx, hηdx]
+-  rcases exists_smooth_W1p_approx_of_supportedWitness
++  rcases exists_smooth_W1p_approx_of_supportedWitness_of_one_le
+       (d := d) (Ω := Ω) (K := Metric.closedBall (0 : E) ((1 + lam) / 2))
+       isOpen_ball hp hwLoc (isCompact_closedBall (0 : E) ((1 + lam) / 2)) hKΩ
+       ((tsupport_smul_subset_left η.toFun (DeGiorgi.unitBallDilate (d := d) lam u)).trans η.support_subset)
+@@ -1310,9 +1309,24 @@
+   · intro i
+     simpa [B, q] using hgrad_final i
+ 
++theorem exists_smooth_W1p_oneShot_on_unitBall
++    {p : ℝ} (hp : 1 < p) {u : E → ℝ}
++    (hw : MemW1pWitness (ENNReal.ofReal p) u (Metric.ball (0 : E) 1))
++    {ε : ℝ} (hε : 0 < ε) :
++    ∃ ψ : E → ℝ,
++      ContDiff ℝ (⊤ : ℕ∞) ψ ∧
++      HasCompactSupport ψ ∧
++      eLpNorm (fun x => ψ x - u x)
++        (ENNReal.ofReal p) (volume.restrict (Metric.ball (0 : E) 1)) < ENNReal.ofReal ε ∧
++      ∀ i : Fin d,
++        eLpNorm
++          (fun x => (fderiv ℝ ψ x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
++          (ENNReal.ofReal p) (volume.restrict (Metric.ball (0 : E) 1)) < ENNReal.ofReal ε :=
++  exists_smooth_W1p_oneShot_on_unitBall_of_one_le hp.le hw hε
++
+ /-- Sequence form of full `W^{1,p}` smooth approximation on the unit ball. -/
+-theorem exists_smooth_W1p_approx_on_unitBall
+-    {p : ℝ} (hp : 1 < p) {u : E → ℝ}
++theorem exists_smooth_W1p_approx_on_unitBall_of_one_le
++    {p : ℝ} (hp : 1 ≤ p) {u : E → ℝ}
+     (hw : MemW1pWitness (ENNReal.ofReal p) u (Metric.ball (0 : E) 1)) :
+     ∃ ψ : ℕ → E → ℝ,
+       (∀ n, ContDiff ℝ (⊤ : ℕ∞) (ψ n)) ∧
+@@ -1332,7 +1346,7 @@
+     intro n
+     exact inv_pos.mpr (by positivity)
+   choose ψ hψ using
+-    fun n => exists_smooth_W1p_oneShot_on_unitBall (d := d) (p := p) hp hw
++    fun n => exists_smooth_W1p_oneShot_on_unitBall_of_one_le (d := d) (p := p) hp hw
+       (ε := eps n) (heps_pos n)
+   have hψ_smooth : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (ψ n) := fun n => (hψ n).1
+   have hψ_compact : ∀ n, HasCompactSupport (ψ n) := fun n => (hψ n).2.1
+@@ -1374,6 +1388,24 @@
+     filter_upwards [ENNReal.tendsto_nhds_zero.1 h_eps_tendsto ε hε] with n hn
+     exact le_trans (le_of_lt (hψ_grad n i)) hn
+ 
++theorem exists_smooth_W1p_approx_on_unitBall
++    {p : ℝ} (hp : 1 < p) {u : E → ℝ}
++    (hw : MemW1pWitness (ENNReal.ofReal p) u (Metric.ball (0 : E) 1)) :
++    ∃ ψ : ℕ → E → ℝ,
++      (∀ n, ContDiff ℝ (⊤ : ℕ∞) (ψ n)) ∧
++      (∀ n, HasCompactSupport (ψ n)) ∧
++      Tendsto
++        (fun n => eLpNorm (fun x => ψ n x - u x)
++          (ENNReal.ofReal p) (volume.restrict (Metric.ball (0 : E) 1)))
++        atTop (nhds 0) ∧
++      (∀ i : Fin d,
++        Tendsto
++          (fun n => eLpNorm
++            (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
++            (ENNReal.ofReal p) (volume.restrict (Metric.ball (0 : E) 1)))
++          atTop (nhds 0)) :=
++  exists_smooth_W1p_approx_on_unitBall_of_one_le hp.le hw
++
+ /-- `L²` specialization of the unit-ball smooth approximation theorem. -/
+ theorem exists_smooth_W12_approx_on_unitBall
+     {u : E → ℝ}
+--- a/DeGiorgi/SobolevPoincare.lean
++++ b/DeGiorgi/SobolevPoincare.lean
+@@ -213,7 +213,7 @@
+ /-- Poincare inequality for `W^{1,p}` witnesses on the unit ball.
+ Proved by density of smooth functions + `ge_of_tendsto`. -/
+ private theorem poincare_unitBall_W1p
+-    {p : ℝ} (hp : 1 < p)
++    {p : ℝ} (hp : 1 ≤ p)
+     {u : E → ℝ}
+     (hw : MemW1pWitness (ENNReal.ofReal p) u (Metric.ball (0 : E) 1)) :
+     eLpNorm (fun x => u x - ⨍ y in Metric.ball (0 : E) 1, u y ∂volume)
+@@ -229,7 +229,7 @@
+   have hp_pos : (0 : ℝ) < p := by linarith
+   have hpp : (1 : ℝ≥0∞) ≤ pp := by
+     simp only [pp]; rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
+-    exact ENNReal.ofReal_le_ofReal (le_of_lt hp)
++    exact ENNReal.ofReal_le_ofReal hp
+   have hpp_top : pp ≠ ⊤ := ENNReal.ofReal_ne_top
+   haveI hμ_fin : IsFiniteMeasure μ :=
+     ⟨by rw [Measure.restrict_apply_univ]; exact measure_ball_lt_top.lt_top⟩
+@@ -242,7 +242,7 @@
+   · exact le_top.trans_eq h_top.symm
+   -- === Smooth approximation ===
+   obtain ⟨ψ, hψ_smooth, _, hψ_fn, hψ_grad⟩ :=
+-    exists_smooth_W1p_approx_on_unitBall (d := d) hp hw
++    exists_smooth_W1p_approx_on_unitBall_of_one_le (d := d) hp hw
+   -- Smooth function measurability on μ
+   have hψn_aesm : ∀ n, AEStronglyMeasurable (ψ n) μ :=
+     fun n => (hψ_smooth n).continuous.aestronglyMeasurable.restrict
+@@ -256,7 +256,7 @@
+   have h_poinc : ∀ n,
+       eLpNorm (fun x => ψ n x - ⨍ y in B, ψ n y ∂volume) pp μ ≤
+         C * eLpNorm (fun x => ‖fderiv ℝ (ψ n) x‖) pp μ :=
+-    fun n => poincare_smooth_unitBall (d := d) (le_of_lt hp) (hψ_smooth n)
++    fun n => poincare_smooth_unitBall (d := d) hp (hψ_smooth n)
+   -- === Gradient error → 0 ===
+   -- Pointwise: ‖ ‖fderiv ψ_n x‖ - ‖hw.weakGrad x‖ ‖ ≤ ∑ᵢ ‖∂ᵢψ_n(x) - gᵢ(x)‖
+   -- by norm_fderiv_eq_norm_partials_local + reverse triangle + euclidean_norm_le_sum_norms
+@@ -352,7 +352,7 @@
+   have hu_int : Integrable u μ :=
+     hw.memLp.integrable (by
+       rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
+-      exact ENNReal.ofReal_le_ofReal (le_of_lt hp))
++      exact ENNReal.ofReal_le_ofReal hp)
+   have hψ_int : ∀ n, Integrable (ψ n) μ :=
+     fun n => ((hψ_smooth n).continuous.continuousOn.integrableOn_compact
+       (isCompact_closedBall (0 : E) 1)).mono_set ball_subset_closedBall
+@@ -468,6 +468,18 @@
+   exact ge_of_tendsto h_rhs (Eventually.of_forall h_bound)
+ 
+ /-- Unit-ball Poincare estimate packaged for direct reuse. -/
++theorem poincare_unitBall_W1p_public_of_one_le
++    {p : ℝ} (hp : 1 ≤ p)
++    {u : E → ℝ}
++    (hw : MemW1pWitness (ENNReal.ofReal p) u (Metric.ball (0 : E) 1)) :
++    eLpNorm (fun x => u x - ⨍ y in Metric.ball (0 : E) 1, u y ∂volume)
++      (ENNReal.ofReal p) (volume.restrict (Metric.ball (0 : E) 1)) ≤
++    ENNReal.ofReal (C_poinc_val d) *
++      eLpNorm (fun x => ‖hw.weakGrad x‖) (ENNReal.ofReal p)
++        (volume.restrict (Metric.ball (0 : E) 1)) :=
++  poincare_unitBall_W1p (d := d) hp hw
++
++/-- Unit-ball Poincare estimate packaged for direct reuse. -/
+ theorem poincare_unitBall_W1p_public
+     {p : ℝ} (hp : 1 < p)
+     {u : E → ℝ}
+@@ -477,7 +489,7 @@
+     ENNReal.ofReal (C_poinc_val d) *
+       eLpNorm (fun x => ‖hw.weakGrad x‖) (ENNReal.ofReal p)
+         (volume.restrict (Metric.ball (0 : E) 1)) :=
+-  poincare_unitBall_W1p (d := d) hp hw
++  poincare_unitBall_W1p (d := d) hp.le hw
+ 
+ /-! ## Extension gradient `eLpNorm` bound -/
+ 
+@@ -629,7 +641,7 @@
+       ENNReal.ofReal (C_poinc_val d) *
+         eLpNorm (fun x => ‖hw.weakGrad x‖) (ENNReal.ofReal p)
+           (volume.restrict B) :=
+-    poincare_unitBall_W1p (d := d) hp hw
++    poincare_unitBall_W1p (d := d) hp.le hw
+   have hv_poinc :
+       eLpNorm v (ENNReal.ofReal p) (volume.restrict B) ≤
+         ENNReal.ofReal (C_poinc_val d) *

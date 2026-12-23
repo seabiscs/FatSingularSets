@@ -1,0 +1,5 @@
+Changed types 0 []
+Reachable project constants 157 157 changes 0 []
+PASS 112 pre-existing indexed theorem types agree with the earlier checked release.
+PASS 157 transitively referenced project and vendor constants agree under canonical comparison.
+Driver SHA-256 106061a888333b4213205d12dccd46eb7aa8ccbd671243c3d0b6883c8fe8b850

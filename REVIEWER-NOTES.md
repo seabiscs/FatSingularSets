@@ -1,0 +1,13 @@
+# Mathematical account for reviewers
+
+The manuscript studies vector-valued local minimizers of autonomous variational integrals whose smooth integrands have uniform positive lower and finite upper Hessian bounds. The formalization uses Euclidean matrix coordinates with Frobenius norm. The local variational predicate tests on relatively compact open subsets. Dirichlet uniqueness is equality almost everywhere. The regular locus consists of points with a neighborhood on which the weak gradient has a continuous representative.
+
+**Theorem 1.1.** Choose $0<s<1$ and $0<\alpha<(1-s)/2$. The target dimension and quantitative constants are fixed before the source dimension $n\ge3$ varies. A homogeneous tensor model and a system of rescaled cells yield a singular Cantor set in three dimensions. Lifting its gradient image allows a smooth uniformly convex extension which agrees to first order with a quadratic null Lagrangian. Cancellation and strict convexity give the unique Dirichlet minimizer. Projection to the first three variables produces the cylinder in the radius-two ball, of dimension $n-3+s$ and positive finite Hausdorff measure in that dimension. The gradient grows like distance to the power $-\alpha$. The exact Sobolev range for finite real exponents is $1\le q<(3-s)/(1+\alpha)$.
+
+**Corollary 1.2.** For arbitrary local minimizers, Caccioppoli, reverse Hölder and Gehring estimates give higher integrability of the second weak derivatives. Excess decay and the Hausdorff dimension estimate yield a strict gap for fixed dimension and ellipticity data. The construction approaches the upper endpoint as $s$ tends to one. This proves both the supremum and nonattainment.
+
+**Additional results.** The library also proves regular-set smoothness of a Sobolev representative, the all-radii characterization, the strong local convergence of the actual approximants in Proposition 6.3, and the sharpness remarks. The [index](audit/SourceMap.md) and [audit](AUDIT.md) specify the coverage and proof routes.
+
+OpenAI Codex used Armstrong’s Lean workflow and separate source-audit agents. No human review has been reported. The mechanical checks apply to the stated Lean propositions. The correspondence with the mathematical text remains open to human review.
+
+The [statement review](audit/PrincipalStatements.md) documents the two main results. The [simultaneous bounds](FatSingularSets/WarpBounds.lean#L77) in (4.15)₃ include both Euclidean and operator norms, with the explicit coefficient $R_0/2$ in the first estimate and one absolute constant in the second. The [audit](AUDIT.md) explains the conventions and the verification scope.

@@ -1,0 +1,30 @@
+name: Lean build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          build: true
+          build-args: 'FatSingularSets'
+          test: false
+          lint: false
+      - name: Check manuscript index and source layout
+        run: python3 scripts/CheckSources.py
+      - name: Verify the manuscript index and pinned declarations
+        run: python3 scripts/CheckManuscript.py
+      - name: Check expanded theorem statements
+        run: lake env lean scripts/CheckStatements.lean
+      - name: Check closed supports and stopping-word estimates
+        run: lake env lean scripts/CheckIteration.lean
+      - name: Audit axiom dependencies
+        run: lake env lean --run scripts/CheckProofAxioms.lean

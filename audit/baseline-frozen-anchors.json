@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "source": {
+    "name": "dkm_hex.tex",
+    "sha256": "5825ae3522b2bb56decfe28c9044107e4c41fa8f89ec49305ec9dd7b4e1660d2"
+  },
+  "approval": "User approved both exact reviewed Lean types, subject to retaining their mathematical fidelity.",
+  "review_sha256": "7b5b4202807b9349d5ec92b733262dd72955c8f6265ea1e5aa31e176a2c52755",
+  "anchors": [
+    {
+      "id": "t.1.v1",
+      "source_locator": "dkm_hex.tex:408–435",
+      "state": "PROVED",
+      "proof_body": "Kernel-checked Lean proof in the anchor file",
+      "file_sha256": "6c443626f35459e49b2cae4dbe008b66e736f5b63d1ce6cd8666320c86921d2d",
+      "approved_statement_sha256": "84837093f7afe0e499feffe10c9516a814206f481f2b87d807ba87fd06588244",
+      "provider": "FatSingularSets.exists_fat_singular_minimizer",
+      "quarantine": "Imported by FatSingularSets.lean.",
+      "path": "FatSingularSets/Frozen/Theorem11.lean",
+      "export": "FatSingularSets.exists_fat_singular_minimizer",
+      "contract": {
+        "id": "t.1",
+        "version": "1"
+      },
+      "abi_sha256": "857aa55b941886e77b3ac337feb1d27a9f2f52a84600a5550b10c3971a151227",
+      "definition_closure": [
+        {
+          "path": "FatSingularSets/Variational.lean",
+          "sha256": "f67824200e315e713a5deac599e5dd5f9a803433cc7a85459aee738bb0dd913e"
+        },
+        {
+          "path": "FatSingularSets/WeakDerivative.lean",
+          "sha256": "9dfa3b8a4da7d0aefe3597a0d72a68e5733e3ce150ea11c493228f1fbee27fb7"
+        }
+      ]
+    },
+    {
+      "id": "c.1.v1",
+      "source_locator": "dkm_hex.tex:437–444",
+      "state": "PROVED",
+      "proof_body": "Kernel-checked Lean proof in the anchor file",
+      "file_sha256": "e8e33cdde2ff6761672ab1eead691df9fbc52dff1e7b1547b454a3db13105895",
+      "approved_statement_sha256": "a44c29f8d86d002b4cb046064f33485b8fb7af201efde1afaf9daecfc6d63c94",
+      "provider": "FatSingularSets.singular_set_dimension_supremum",
+      "quarantine": "Imported by FatSingularSets.lean.",
+      "path": "FatSingularSets/Frozen/Corollary12.lean",
+      "export": "FatSingularSets.singular_set_dimension_supremum",
+      "contract": {
+        "id": "c.1",
+        "version": "1"
+      },
+      "abi_sha256": "371db9eea3191fd25959f65018112b60f275a52c9985a293c619b8f9ff3bccb6",
+      "definition_closure": [
+        {
+          "path": "FatSingularSets/Variational.lean",
+          "sha256": "f67824200e315e713a5deac599e5dd5f9a803433cc7a85459aee738bb0dd913e"
+        },
+        {
+          "path": "FatSingularSets/WeakDerivative.lean",
+          "sha256": "9dfa3b8a4da7d0aefe3597a0d72a68e5733e3ce150ea11c493228f1fbee27fb7"
+        }
+      ]
+    }
+  ]
+}

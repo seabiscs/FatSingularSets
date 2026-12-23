@@ -1,0 +1,1664 @@
+@IsLocalMinimizer.smooth_regularSet : ∀ {n N : ℕ},
+  2 ≤ n →
+    ∀ {ν L : ℝ} {F : GradientMatrix N n → ℝ},
+      IsUniformlyConvexIntegrand ν L F →
+        ∀ {Ω : Set (Euclidean n)},
+          IsOpen Ω →
+            ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+              IsLocalMinimizer F Ω u G →
+                IsOpen (regularSet Ω G) ∧
+                  volume (singularSet Ω G) = 0 ∧
+                    ∃ v,
+                      v =ᵐ[volume.restrict Ω] u ∧
+                        ContDiffOn ℝ (↑⊤) v (regularSet Ω G) ∧ fderiv ℝ v =ᵐ[volume.restrict (regularSet Ω G)] G
+@IsLocalMinimizer.contDiffOn_regularSet : ∀ {n N : ℕ},
+  2 ≤ n →
+    ∀ {ν L : ℝ} {F : GradientMatrix N n → ℝ},
+      IsUniformlyConvexIntegrand ν L F →
+        ∀ {Ω : Set (Euclidean n)},
+          IsOpen Ω →
+            ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+              IsLocalMinimizer F Ω u G → ContinuousOn u (regularSet Ω G) → ContDiffOn ℝ (↑⊤) u (regularSet Ω G)
+@interior_schauder : ∀ {n N : ℕ}, 2 ≤ n → InteriorBootstrap.Schauder n N
+@IsLocalMinimizer.mem_regularSet_planar : ∀ {N : ℕ} {ν L : ℝ} {F : GradientMatrix N 2 → ℝ},
+  IsUniformlyConvexIntegrand ν L F →
+    ∀ {Ω : Set (Euclidean 2)},
+      IsOpen Ω →
+        ∀ {u : Euclidean 2 → Euclidean N} {G : Euclidean 2 → Euclidean 2 →L[ℝ] Euclidean N},
+          IsLocalMinimizer F Ω u G → ∀ {x : Euclidean 2}, x ∈ Ω → x ∈ regularSet Ω G
+@IsLocalMinimizer.exists_planar_higher_gradient : ∀ {N : ℕ} {ν L : ℝ} {F : GradientMatrix N 2 → ℝ},
+  IsUniformlyConvexIntegrand ν L F →
+    ∀ {Ω : Set (Euclidean 2)},
+      IsOpen Ω →
+        ∀ {u : Euclidean 2 → Euclidean N} {G : Euclidean 2 → Euclidean 2 →L[ℝ] Euclidean N},
+          IsLocalMinimizer F Ω u G →
+            ∀ {x : Euclidean 2},
+              x ∈ Ω → ∃ R > 0, ball x R ⊆ Ω ∧ ∃ p > 2, ∃ D, HasW1pGradient (ENNReal.ofReal p) (ball x R) G D
+exists_uniform_singularSet_dimension_gap : ∀ (n N : ℕ),
+  3 ≤ n →
+    ∀ {ν L : ℝ},
+      0 < ν →
+        ν ≤ L →
+          ∃ δ > 0,
+            ∀ {F : GradientMatrix N n → ℝ},
+              IsUniformlyConvexIntegrand ν L F →
+                ∀ {Ω : Set (Euclidean n)},
+                  IsOpen Ω →
+                    ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+                      IsLocalMinimizer F Ω u G → dimH (singularSet Ω G) ≤ ENNReal.ofReal (↑n - 2 - δ)
+@IsLocalMinimizer.dimH_singularSet_lt : ∀ {n N : ℕ},
+  3 ≤ n →
+    ∀ {ν L : ℝ} {F : GradientMatrix N n → ℝ},
+      IsUniformlyConvexIntegrand ν L F →
+        ∀ {Ω : Set (Euclidean n)},
+          IsOpen Ω →
+            ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+              IsLocalMinimizer F Ω u G → dimH (singularSet Ω G) < ENNReal.ofReal (↑n - 2)
+exists_uniform_localHasW1pGradient : ∀ (n N : ℕ),
+  2 < n →
+    ∀ {ν L : ℝ},
+      0 < ν →
+        ν ≤ L →
+          ∃ p,
+            2 < p ∧
+              p ≤ ↑n ∧
+                ∀ {F : GradientMatrix N n → ℝ},
+                  IsUniformlyConvexIntegrand ν L F →
+                    ∀ {Ω : Set (Euclidean n)},
+                      IsOpen Ω →
+                        ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+                          IsLocalMinimizer F Ω u G →
+                            ∀ x ∈ Ω, ∃ U, IsOpen U ∧ x ∈ U ∧ ∃ D, HasW1pGradient (ENNReal.ofReal p) U G D
+exists_fat_singular_minimizer : ∀ (s α : ℝ),
+  0 < s →
+    s < 1 →
+      0 < α →
+        α < (1 - s) / 2 →
+          ∃ N ν L c d₀,
+            0 < N ∧
+              0 < ν ∧
+                ν ≤ L ∧
+                  1 ≤ c ∧
+                    0 < d₀ ∧
+                      d₀ < 1 ∧
+                        ∀ (n : ℕ) (hn : 3 ≤ n),
+                          ∃ F C u G M,
+                            have Ω := ball 0 2;
+                            have S := Ω ∩ firstThree hn ⁻¹' C;
+                            have d := ↑n - 3 + s;
+                            IsUniformlyConvexIntegrand ν L F ∧
+                              F 0 = 0 ∧
+                                fderiv ℝ F 0 = 0 ∧
+                                  C.Nonempty ∧
+                                    IsCompact C ∧
+                                      Perfect C ∧
+                                        IsTotallyDisconnected C ∧
+                                          C ⊆ ball 0 1 ∧
+                                            (∃ a b, b ≠ 0 ∧ C ⊆ range fun t => a + t • b) ∧
+                                              HolderOnWith M (1 - α).toNNReal u (closedBall 0 2) ∧
+                                                IsUniqueDirichletMinimizer F Ω u G ∧
+                                                  singularSet Ω G = S ∧
+                                                    0 < μH[d] S ∧
+                                                      μH[d] S < ⊤ ∧
+                                                        dimH S = ENNReal.ofReal d ∧
+                                                          ContDiffOn ℝ (↑⊤) u (Ω \ S) ∧
+                                                            (∀ x ∈ S, ¬DifferentiableAt ℝ u x) ∧
+                                                              (∀ x ∈ Ω,
+                                                                  have r := infDist (firstThree hn x) C;
+                                                                  0 < r →
+                                                                    r ≤ d₀ → 1 / (c * r ^ α) ≤ ⋯ ∧ ⋯ ≤ c / r ^ α) ∧
+                                                                ∀ (q : ℝ),
+                                                                  1 ≤ q →
+                                                                    (MemW2p (ENNReal.ofReal q) Ω u ↔
+                                                                      q < (3 - s) / (1 + α))
+exists_fat_singular_minimizer_with_sharpness : ∀ (s α : ℝ),
+  0 < s →
+    s < 1 →
+      0 < α →
+        α < (1 - s) / 2 →
+          ∃ N ν L c d₀,
+            0 < N ∧
+              0 < ν ∧
+                ν ≤ L ∧
+                  1 ≤ c ∧
+                    0 < d₀ ∧
+                      d₀ < 1 ∧
+                        1 / (1 - s) ≤ ↑N ∧
+                          1 / (1 - s) ≤ L / ν ∧
+                            ∀ (n : ℕ) (hn : 3 ≤ n),
+                              ∃ F C u G M,
+                                have Ω := ball 0 2;
+                                have S := Ω ∩ firstThree hn ⁻¹' C;
+                                have d := ↑n - 3 + s;
+                                IsUniformlyConvexIntegrand ν L F ∧
+                                  F 0 = 0 ∧
+                                    fderiv ℝ F 0 = 0 ∧
+                                      C.Nonempty ∧
+                                        IsCompact C ∧
+                                          Perfect C ∧
+                                            IsTotallyDisconnected C ∧
+                                              C ⊆ ball 0 1 ∧
+                                                (∃ a b, b ≠ 0 ∧ C ⊆ range fun t => a + t • b) ∧
+                                                  HolderOnWith M (1 - α).toNNReal u (closedBall 0 2) ∧
+                                                    IsUniqueDirichletMinimizer F Ω u G ∧
+                                                      singularSet Ω G = S ∧
+                                                        0 < μH[d] S ∧
+                                                          μH[d] S < ⊤ ∧
+                                                            dimH S = ENNReal.ofReal d ∧
+                                                              ContDiffOn ℝ (↑⊤) u (Ω \ S) ∧
+                                                                (∀ x ∈ S, ¬DifferentiableAt ℝ u x) ∧
+                                                                  (∀ x ∈ Ω,
+                                                                      have r := infDist (firstThree hn x) C;
+                                                                      0 < r → r ≤ d₀ → ⋯) ∧
+                                                                    (∀ (q : ℝ),
+                                                                        1 ≤ q →
+                                                                          (MemW2p (ENNReal.ofReal q) Ω u ↔
+                                                                            q < (3 - s) / (1 + α))) ∧
+                                                                      (∀ x ∈ S, ∀ (θ D : ℝ), ⋯) ∧
+                                                                        ∀ x ∈ S, ∀ (A : GradientMatrix N n), ⋯
+singular_set_dimension_supremum : ∀ (n : ℕ),
+  3 ≤ n →
+    have dimensions :=
+      {d |
+        ∃ N Ω ν L F u G,
+          0 < N ∧ IsOpen Ω ∧ IsUniformlyConvexIntegrand ν L F ∧ IsLocalMinimizer F Ω u G ∧ d = dimH (singularSet Ω G)};
+    sSup dimensions = ENNReal.ofReal (↑n - 2) ∧ ENNReal.ofReal (↑n - 2) ∉ dimensions
+@sobolev_threshold_two_iff : ∀ {s α : ℝ}, 0 ≤ α → (2 < (3 - s) / (1 + α) ↔ s + 2 * α < 1)
+@tendsto_blowup_exponent_zero : ∀ {ι : Type u_1} {l : Filter ι} {s α : ι → ℝ},
+  Tendsto s l (nhdsWithin 1 (Iio 1)) → (∀ᶠ (i : ι) in l, 0 ≤ α i ∧ α i ≤ (1 - s i) / 2) → Tendsto α l (nhds 0)
+@sharp_exponent_of_cantor_cylinder_ae_power : ∀ {n : ℕ} (hn : 3 ≤ n) {C : Set (Euclidean 3)},
+  C ⊆ closedBall 0 (2 / 3) →
+    (C ⊆ range fun t => t • PiLp.single 2 2 1) →
+      ∀ {s c α d₀ q : ℝ},
+        0 < s →
+          1 ≤ c →
+            0 < α →
+              0 < d₀ →
+                d₀ ≤ 1 →
+                  1 ≤ q →
+                    ∀ {A : Set (Euclidean n)},
+                      IsCompact A →
+                        volume A = 0 →
+                          0 < μH[↑(n - 3) + s] A →
+                            (∀ y ∈ A, firstThree hn y ∈ C ∧ ‖((splitEuclideanAtThree hn) y).snd‖ ≤ 1) →
+                              ∀ {Y : Type u_1} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y]
+                                [CompleteSpace Y] [FiniteDimensional ℝ Y] {F : Euclidean n → Y}
+                                {K : Euclidean n → Euclidean n →L[ℝ] Y},
+                                HasW1pGradient (ENNReal.ofReal q) (ball 0 2) F K →
+                                  (∀ᵐ (x : Euclidean n) ∂volume.restrict (ball 0 2),
+                                      have r := infDist (firstThree hn x) C;
+                                      0 < r → r ≤ d₀ → 1 / (c * r ^ α) ≤ ‖F x‖ ∧ ‖F x‖ ≤ c / r ^ α) →
+                                    q < (3 - s) / (1 + α) ∧ (q = 2 → s + 2 * α < 1)
+@cantor_power_necessity_ae : ∀ {n k m : ℕ} (hn : 3 ≤ n) {s R : ℝ},
+  0 < s →
+    s < 1 →
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            ∀ {w : Euclidean n → Euclidean k} {α c d₀ q : ℝ},
+              0 < α →
+                1 ≤ c →
+                  0 < d₀ →
+                    d₀ < 1 →
+                      1 ≤ q →
+                        MemW2p (ENNReal.ofReal q) (ball 0 2) w →
+                          ∀ {G : Euclidean n → Euclidean n →L[ℝ] Euclidean k},
+                            HasWeakFDerivOn (ball 0 2) w G →
+                              have e := PiLp.single 2 2 1;
+                              have C := cantorNested R (lengthScale s m) (iterationCenter e m);
+                              (∀ᵐ (x : Euclidean n) ∂volume.restrict (ball 0 2),
+                                  have r := infDist (firstThree hn x) C;
+                                  0 < r →
+                                    r ≤ d₀ →
+                                      1 / (c * r ^ α) ≤ ‖gradientMatrix (G x)‖ ∧ ‖gradientMatrix (G x)‖ ≤ c / r ^ α) →
+                                q < (3 - s) / (1 + α) ∧ (q = 2 → s + 2 * α < 1)
+@tendsto_average_norm_sub_weakGradient_cantorCylinder : ∀ {n N : ℕ} (hn : 3 ≤ n) {Ω : Set (Euclidean n)},
+  IsOpen Ω →
+    ∀ {C : Set (Euclidean 3)},
+      IsClosed C →
+        ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+          HasW1pGradient 2 Ω u G →
+            volume (Ω ∩ firstThree hn ⁻¹' C) = 0 →
+              ContDiffOn ℝ 1 u (Ω \ (Ω ∩ firstThree hn ⁻¹' C)) →
+                ∀ {α c d₀ : ℝ},
+                  0 < α →
+                    0 < c →
+                      0 < d₀ →
+                        (∀ y ∈ Ω,
+                            0 < infDist (firstThree hn y) C →
+                              infDist (firstThree hn y) C ≤ d₀ →
+                                1 / (c * infDist (firstThree hn y) C ^ α) ≤ ‖gradientMatrix (fderiv ℝ u y)‖) →
+                          ∀ {x : Euclidean n},
+                            x ∈ Ω ∩ firstThree hn ⁻¹' C →
+                              ∀ (A : GradientMatrix N n),
+                                Tendsto (fun r => ⨍ (y : Euclidean n) in ball x r, ‖gradientMatrix (G y) - A‖)
+                                  (nhdsWithin 0 (Ioi 0)) atTop
+@exists_fat_singular_minimizer_memW2q : ∀ {s α q : ℝ},
+  0 < s →
+    s < 1 →
+      2 < q →
+        q < 3 - s →
+          0 < α →
+            α < (3 - s - q) / q →
+              ∃ N ν L c d₀,
+                0 < N ∧
+                  0 < ν ∧
+                    ν ≤ L ∧
+                      1 ≤ c ∧
+                        0 < d₀ ∧
+                          d₀ < 1 ∧
+                            1 / (1 - s) ≤ ↑N ∧
+                              1 / (1 - s) ≤ L / ν ∧
+                                ∀ (n : ℕ) (hn : 3 ≤ n),
+                                  ∃ F C u G,
+                                    have Ω := ball 0 2;
+                                    IsUniformlyConvexIntegrand ν L F ∧
+                                      IsUniqueDirichletMinimizer F Ω u G ∧
+                                        C.Nonempty ∧
+                                          IsCompact C ∧
+                                            Perfect C ∧
+                                              IsTotallyDisconnected C ∧
+                                                C ⊆ ball 0 1 ∧
+                                                  singularSet Ω G = Ω ∩ firstThree hn ⁻¹' C ∧
+                                                    dimH (singularSet Ω G) = ENNReal.ofReal (↑n - 3 + s) ∧
+                                                      MemW2p (ENNReal.ofReal q) Ω u ∧
+                                                        ∀ x ∈ Ω,
+                                                          have r := infDist (firstThree hn x) C;
+                                                          0 < r →
+                                                            r ≤ d₀ →
+                                                              1 / (c * r ^ α) ≤ ‖gradientMatrix (fderiv ℝ u x)‖ ∧
+                                                                ‖gradientMatrix (fderiv ℝ u x)‖ ≤ c / r ^ α
+@lt_codimension_of_lt_sobolev_threshold : ∀ {s α q : ℝ}, 0 ≤ α → 0 ≤ q → q < (3 - s) / (1 + α) → q < 3 - s
+exists_quantitative_fat_singular_minimizer : ∀ (s α : ℝ),
+  0 < s →
+    s < 1 →
+      0 < α →
+        α < (1 - s) / 2 →
+          ∃ N ν L c d₀,
+            0 < N ∧
+              0 < ν ∧
+                ν ≤ L ∧
+                  1 ≤ c ∧
+                    0 < d₀ ∧
+                      d₀ < 1 ∧
+                        1 / (1 - s) ≤ ↑N ∧
+                          1 / (1 - s) ≤ L / ν ∧
+                            ∀ (n : ℕ) (hn : 3 ≤ n),
+                              ∃ F C u H M,
+                                have Ω := ball 0 2;
+                                have S := Ω ∩ firstThree hn ⁻¹' C;
+                                have d := ↑n - 3 + s;
+                                IsUniformlyConvexIntegrand ν L F ∧
+                                  F 0 = 0 ∧
+                                    fderiv ℝ F 0 = 0 ∧
+                                      C.Nonempty ∧
+                                        IsCompact C ∧
+                                          Perfect C ∧
+                                            IsTotallyDisconnected C ∧
+                                              C ⊆ ball 0 1 ∧
+                                                (∃ a b, b ≠ 0 ∧ C ⊆ range fun t => a + t • b) ∧
+                                                  HolderOnWith M (1 - α).toNNReal u (closedBall 0 2) ∧
+                                                    IsUniqueDirichletMinimizer F Ω u H ∧
+                                                      singularSet Ω H = S ∧
+                                                        0 < μH[d] S ∧
+                                                          μH[d] S < ⊤ ∧
+                                                            dimH S = ENNReal.ofReal d ∧
+                                                              ContDiffOn ℝ (↑⊤) u (Ω \ S) ∧
+                                                                (∀ x ∈ S, ¬DifferentiableAt ℝ u x) ∧
+                                                                  (∀ x ∈ Ω,
+                                                                      have r := infDist (firstThree hn x) C;
+                                                                      0 < r → r ≤ d₀ → ⋯) ∧
+                                                                    (∀ (q : ℝ),
+                                                                        1 ≤ q →
+                                                                          q < (3 - s) / (1 + α) →
+                                                                            MemW2p (ENNReal.ofReal q) Ω u) ∧
+                                                                      (∀ x ∈ S, ∀ (θ D : ℝ), ⋯) ∧
+                                                                        C ⊆ closedBall ⋯ (2 / 3) ∧ C ⊆ ⋯ ∧ ∃ A, ⋯
+@tendsto_target_and_ellipticity_ratio_atTop : ∀ {ι : Type u_1} {l : Filter ι} {s ν L : ι → ℝ} {N : ι → ℕ},
+  Tendsto s l (nhdsWithin 1 (Iio 1)) →
+    (∀ᶠ (i : ι) in l, 1 / (1 - s i) ≤ ↑(N i)) →
+      (∀ᶠ (i : ι) in l, 1 / (1 - s i) ≤ L i / ν i) → Tendsto N l atTop ∧ Tendsto (fun i => L i / ν i) l atTop
+exists_uniform_singularSet_dimension_gap_of_ratio : ∀ (n N₀ : ℕ),
+  3 ≤ n →
+    ∀ {M : ℝ},
+      1 ≤ M →
+        ∃ δ > 0,
+          ∀ N ≤ N₀,
+            ∀ {ν L : ℝ} {F : GradientMatrix N n → ℝ},
+              IsUniformlyConvexIntegrand ν L F →
+                L / ν ≤ M →
+                  ∀ {Ω : Set (Euclidean n)},
+                    IsOpen Ω →
+                      ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+                        IsLocalMinimizer F Ω u G → dimH (singularSet Ω G) ≤ ENNReal.ofReal (↑n - 2 - δ)
+@eventually_dim_or_ratio_gt_of_tendsto_dimH_singularSet : ∀ {n : ℕ},
+  3 ≤ n →
+    ∀ {ι : Type u_1} {l : Filter ι} {N : ι → ℕ} {ν L : ι → ℝ} {F : (i : ι) → GradientMatrix (N i) n → ℝ}
+      {Ω : ι → Set (Euclidean n)} {u : (i : ι) → Euclidean n → Euclidean (N i)}
+      {G : (i : ι) → Euclidean n → Euclidean n →L[ℝ] Euclidean (N i)},
+      (∀ (i : ι), IsUniformlyConvexIntegrand (ν i) (L i) (F i)) →
+        (∀ (i : ι), IsOpen (Ω i)) →
+          (∀ (i : ι), IsLocalMinimizer (F i) (Ω i) (u i) (G i)) →
+            Tendsto (fun i => dimH (singularSet (Ω i) (G i))) l (nhds (ENNReal.ofReal (↑n - 2))) →
+              ∀ (N₀ : ℕ) (M : ℝ), ∀ᶠ (i : ι) in l, N₀ < N i ∨ M < L i / ν i
+@IsLocalMinimizer.singularSet_eq_all_radii : ∀ {n N : ℕ},
+  2 ≤ n →
+    ∀ {ν L : ℝ} {F : GradientMatrix N n → ℝ},
+      IsUniformlyConvexIntegrand ν L F →
+        ∀ {Ω : Set (Euclidean n)},
+          IsOpen Ω →
+            ∀ {u : Euclidean n → Euclidean N} {G : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+              IsLocalMinimizer F Ω u G →
+                singularSet Ω G =
+                  {x |
+                      x ∈ Ω ∧
+                        0 <
+                          liminf
+                            (fun r =>
+                              ENNReal.ofReal
+                                (⨍ (y : Euclidean n) in ball x r,
+                                  ‖gradientMatrix (G y) - ballAverage volume (fun z => gradientMatrix (G z)) x r‖ ^ 2))
+                            (nhdsWithin 0 (Ioi 0))} ∪
+                    {x |
+                      x ∈ Ω ∧
+                        limsup (fun r => ENNReal.ofReal ‖ballAverage volume (fun z => gradientMatrix (G z)) x r‖)
+                            (nhdsWithin 0 (Ioi 0)) =
+                          ⊤}
+@quadratic_add_perturbation : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  (Q : QuadraticForm ℝ V) {a b M d : ℝ},
+  1 ≤ a →
+    1 ≤ b →
+      0 < M →
+        0 ≤ d →
+          (∀ (x : V), |Q x| ≤ M * ‖x‖ ^ 2) →
+            ∀ {Z₀ Z₁ : V},
+              d ^ 2 / a ≤ Q Z₀ →
+                ‖Z₀‖ ≤ b * d →
+                  ‖Z₁‖ ≤ d / (6 * a * b * M) →
+                    d ^ 2 / (2 * a) ≤ Q (Z₀ + Z₁) ∧
+                      ‖Z₀ + Z₁‖ ^ 2 / (8 * a * b ^ 2) ≤ d ^ 2 / (2 * a) ∧ ‖Z₀ + Z₁‖ ≤ 2 * b * d
+@quadratic_sub_perturbation : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  (Q : QuadraticForm ℝ V) {a M : ℝ},
+  1 ≤ a →
+    0 < M →
+      (∀ (x : V), |Q x| ≤ M * ‖x‖ ^ 2) →
+        ∀ {X Y : V}, ‖X‖ ^ 2 / a ≤ Q X → ‖Y‖ ≤ ‖X‖ / (6 * a * M) → ‖X - Y‖ ^ 2 / (8 * a) ≤ Q (X - Y)
+@hasSkewColumnRepresentation_iff : ∀ {n N : ℕ} {Q : GradientMatrix N n → ℝ},
+  HasSkewColumnRepresentation Q ↔ IsQuadraticNullLagrangian Q
+@hasSkewColumnMatrixRepresentation_iff : ∀ {n N : ℕ} {Q : GradientMatrix N n → ℝ},
+  HasSkewColumnMatrixRepresentation Q ↔ IsQuadraticNullLagrangian Q
+@IsQuadraticNullLagrangian.directSum : ∀ {n N₁ N₂ : ℕ} {Q₁ : GradientMatrix N₁ n → ℝ} {Q₂ : GradientMatrix N₂ n → ℝ},
+  IsQuadraticNullLagrangian Q₁ →
+    IsQuadraticNullLagrangian Q₂ → IsQuadraticNullLagrangian (nullLagrangianDirectSum Q₁ Q₂)
+@integral_fderiv_quadraticNullLagrangian_eq_zero : ∀ {n N : ℕ} {Q : GradientMatrix N n → ℝ},
+  IsQuadraticNullLagrangian Q →
+    ∀ {Ω : Set (Euclidean n)},
+      IsOpen Ω →
+        ∀ {u φ : Euclidean n → Euclidean N} {G H : Euclidean n → Euclidean n →L[ℝ] Euclidean N},
+          HasLocalW12Gradient Ω u G →
+            HasW1pGradient 2 Ω φ H →
+              ∀ {K : Set (Euclidean n)},
+                IsCompact K →
+                  K ⊆ Ω →
+                    (∀ᵐ (x : Euclidean n) ∂volume.restrict Ω, x ∉ K → φ x = 0) →
+                      have dQ := fun x => (fderiv ℝ Q (gradientMatrix (G x))) (gradientMatrix (H x));
+                      IntegrableOn dQ Ω volume ∧ ∫ (x : Euclidean n) in Ω, dQ x = 0
+@hausdorff_measure_lower_bound : ∀ {X : Type u_1} [inst : MetricSpace X] [inst_1 : MeasurableSpace X]
+  [inst_2 : BorelSpace X] (μ : Measure X) {t c : ℝ},
+  0 < t →
+    1 ≤ c →
+      (∀ (x : X) (r : ℝ), 0 < r → μ (ball x r) ≤ ENNReal.ofReal c * ENNReal.ofReal r ^ t) →
+        ∀ (A : Set X), μ A / (2 ^ t * ENNReal.ofReal c) ≤ μH[t] A
+ConeComparison.modelOrder_minimal : ∀ (γ : ℝ) (hγ : γ < 1 / 2) {l : ℕ},
+  ConeComparison.IsModelOrder γ l → ConeComparison.modelOrder γ hγ ≤ l
+ConeComparison.modelOrder_spec : ∀ (γ : ℝ) (hγ : γ < 1 / 2),
+  ConeComparison.IsModelOrder γ (ConeComparison.modelOrder γ hγ)
+ConeComparison.tendsto_modelOrder_atTop : Tendsto (fun γ => if h : γ < 1 / 2 then ConeComparison.modelOrder γ h else 0)
+  (nhdsWithin (1 / 2) (Iio (1 / 2))) atTop
+ModelMap.iteratedFDeriv_g_smul : ∀ (l j : ℕ) {β r : ℝ},
+  0 < β →
+    0 < r →
+      ∀ {x : ModelMap.Vec3},
+        x ≠ 0 → iteratedFDeriv ℝ j (ModelMap.g l β) (r • x) = r ^ (β - ↑j) • iteratedFDeriv ℝ j (ModelMap.g l β) x
+ModelMap.model_derivative_power_bounds : ∀ (l : ℕ) {β : ℝ},
+  0 < β →
+    ∃ B₁ ≥ 0,
+      ∃ B₂ ≥ 0,
+        ∀ (x : ModelMap.Vec3),
+          x ≠ 0 →
+            ‖fderiv ℝ (ModelMap.g l β) x‖ ≤ B₁ * ‖x‖ ^ (β - 1) ∧
+              ‖fderiv ℝ (fderiv ℝ (ModelMap.g l β)) x‖ ≤ B₂ * ‖x‖ ^ (β - 2)
+ModelMap.gradient_eq_H_gauge : ∀ (l : ℕ) {γ : ℝ},
+  γ < 1 / 2 → ∀ {x : ModelMap.Vec3}, x ≠ 0 → ModelMap.gradient l (1 - γ) x = ModelMap.H l (1 - γ) (‖x‖ ^ (-1 - γ) • x)
+@ModelMap.norm_H : ∀ {l : ℕ}, 1 ≤ l → ∀ (β : ℝ) (p : ModelMap.Vec3), ‖ModelMap.H l β p‖ = √(β ^ 2 + 2 * ↑l) * ‖p‖
+@ModelMap.H_lipschitz_and_derivative_bound : ∀ {l : ℕ},
+  1 ≤ l →
+    ∀ (β : ℝ),
+      ∃ c,
+        1 ≤ c ∧
+          (∀ (p q : ModelMap.Vec3), ‖ModelMap.H l β p - ModelMap.H l β q‖ ≤ c * ‖p - q‖) ∧
+            ∀ (p : ModelMap.Vec3), p ≠ 0 → ‖fderiv ℝ (ModelMap.H l β) p‖ ≤ c
+@ConeIdentity.associated_Q_gradient_eq_kappa : ∀ {l : ℕ},
+  3 ≤ l →
+    ∀ (β : ℝ) {x y : ModelMap.Vec3},
+      ‖x‖ = 1 →
+        ‖y‖ = 1 →
+          (((QuadraticMap.associatedHom ℝ) (ConePairing.Q l)) (ModelMap.gradient l β x)) (ModelMap.gradient l β y) =
+            ConeKernel.kappa l β (inner ℝ x y)
+@ConeIdentity.pairing_gradient_eq_kappa_of_two_le : ∀ {l : ℕ},
+  2 ≤ l →
+    ∀ (β : ℝ) {x y : ModelMap.Vec3},
+      ‖x‖ = 1 →
+        ‖y‖ = 1 →
+          ((ConePairing.pairing l) (ModelMap.gradient l β x)) (ModelMap.gradient l β y) =
+            ConeKernel.kappa l β (inner ℝ x y)
+@ConeComparison.modelOrder_cone_and_gradient_bounds : ∀ {γ : ℝ},
+  0 < γ →
+    ∀ (hγ₁ : γ < 1 / 2),
+      have l := ConeComparison.modelOrder γ hγ₁;
+      ∃ c₀ cH,
+        1 ≤ c₀ ∧
+          1 ≤ cH ∧
+            (∀ (p q : ModelMap.Vec3),
+                ‖p - q‖ ^ 2 / c₀ ≤ (ConePairing.Q l) (ModelMap.H l (1 - γ) p - ModelMap.H l (1 - γ) q)) ∧
+              ∀ (x y : ModelMap.Vec3),
+                x ≠ 0 →
+                  y ≠ 0 →
+                    ‖ModelMap.gradient l (1 - γ) x - ModelMap.gradient l (1 - γ) y‖ ^ 2 / (c₀ * cH ^ 2) ≤
+                      (ConePairing.Q l) (ModelMap.gradient l (1 - γ) x - ModelMap.gradient l (1 - γ) y)
+@PrescribedRadius.cone_estimates : ∀ {γ : ℝ},
+  0 < γ →
+    ∀ (hγ₁ : γ < 1 / 2),
+      have l := ConeComparison.modelOrder γ hγ₁;
+      have β := 1 - γ;
+      ∃ c₀ cH,
+        1 ≤ c₀ ∧
+          1 ≤ cH ∧
+            (∀ (x : ModelMap.Vec3), x ≠ 0 → ModelMap.gradient l β x = ModelMap.H l β (‖x‖ ^ (-1 - γ) • x)) ∧
+              (∀ (p : ModelMap.Vec3) (t : ℝ), 0 ≤ t → ModelMap.H l β (t • p) = t • ModelMap.H l β p) ∧
+                (∀ (p : ModelMap.Vec3), ‖ModelMap.H l β p‖ = √(β ^ 2 + 2 * ↑l) * ‖p‖) ∧
+                  ContDiffOn ℝ (↑⊤) (ModelMap.H l β) {0}ᶜ ∧
+                    (∀ (p q : ModelMap.Vec3), ‖ModelMap.H l β p - ModelMap.H l β q‖ ≤ cH * ‖p - q‖) ∧
+                      (∀ (p : ModelMap.Vec3), p ≠ 0 → ‖PrescribedRadius.columns (fderiv ℝ (ModelMap.H l β) p)‖ ≤ cH) ∧
+                        (∀ (p q : ModelMap.Vec3),
+                            ‖p - q‖ ^ 2 / c₀ ≤ (ConePairing.Q l) (ModelMap.H l β p - ModelMap.H l β q)) ∧
+                          ∀ (x y : ModelMap.Vec3),
+                            x ≠ 0 →
+                              y ≠ 0 →
+                                ‖ModelMap.gradient l β x - ModelMap.gradient l β y‖ ^ 2 / (c₀ * cH ^ 2) ≤
+                                  (ConePairing.Q l) (ModelMap.gradient l β x - ModelMap.gradient l β y)
+@ConeKernel.kappa_deriv_one_neg : ∀ {l : ℕ},
+  3 ≤ l → ∀ {β : ℝ}, (4 * β - 2) * (↑l - 1 / 2) < β ^ 2 → deriv (ConeKernel.kappa l β) 1 < 0
+@ConeComparison.exists_unit_negative_cone_secant : ∀ {l : ℕ},
+  3 ≤ l →
+    Even l →
+      ∀ {β : ℝ},
+        1 / 2 < β →
+          β < 1 →
+            (4 * β - 2) * (↑l - 1 / 2) < β ^ 2 →
+              deriv (ConeKernel.kappa l β) 1 < 0 ∧
+                ∃ p q, ‖p‖ = 1 ∧ ‖q‖ = 1 ∧ (ConePairing.Q l) (ModelMap.H l β p - ModelMap.H l β q) < 0
+@ConeComparison.eventually_not_cone_bound_of_fixed_order : ∀ {l : ℕ},
+  3 ≤ l →
+    Even l →
+      ∀ᶠ (γ : ℝ) in nhdsWithin (1 / 2) (Iio (1 / 2)),
+        ¬∃ c,
+            1 ≤ c ∧
+              ∀ (p q : ModelMap.Vec3),
+                ‖p - q‖ ^ 2 / c ≤ (ConePairing.Q l) (ModelMap.H l (1 - γ) p - ModelMap.H l (1 - γ) q)
+ModelMap.model_memW22_iff : ∀ (l : ℕ) {γ R : ℝ},
+  0 < γ → γ < 1 → 0 < R → (MemW2p 2 (ball 0 R) (ModelMap.g l (1 - γ)) ↔ γ < 1 / 2)
+ModelMap.model_locally_memW22_iff : ∀ (l : ℕ) {γ : ℝ},
+  0 < γ → γ < 1 → ((∀ (R : ℝ), 0 < R → MemW2p 2 (ball 0 R) (ModelMap.g l (1 - γ))) ↔ γ < 1 / 2)
+@ConeKernel.kappa_deriv_one_neg_of_two_le : ∀ {l : ℕ},
+  2 ≤ l → ∀ {β : ℝ}, (4 * β - 2) * (↑l - 1 / 2) < β ^ 2 → deriv (ConeKernel.kappa l β) 1 < 0
+@ConeComparison.exists_unit_negative_cone_secant_of_two_le : ∀ {l : ℕ},
+  2 ≤ l →
+    Even l →
+      ∀ {β : ℝ},
+        1 / 2 < β →
+          β < 1 →
+            (4 * β - 2) * (↑l - 1 / 2) < β ^ 2 →
+              deriv (ConeKernel.kappa l β) 1 < 0 ∧
+                ∃ p q, ‖p‖ = 1 ∧ ‖q‖ = 1 ∧ (ConePairing.Q l) (ModelMap.H l β p - ModelMap.H l β q) < 0
+@ConeComparison.eventually_not_cone_bound_of_fixed_order_of_two_le : ∀ {l : ℕ},
+  2 ≤ l →
+    Even l →
+      ∀ᶠ (γ : ℝ) in nhdsWithin (1 / 2) (Iio (1 / 2)),
+        ¬∃ c,
+            1 ≤ c ∧
+              ∀ (p q : ModelMap.Vec3),
+                ‖p - q‖ ^ 2 / c ≤ (ConePairing.Q l) (ModelMap.H l (1 - γ) p - ModelMap.H l (1 - γ) q)
+CellCutoff.clocks_bounds : ∃ B,
+  0 ≤ B ∧
+    ∀ (T ε : ℝ),
+      4 ≤ T →
+        0 < ε →
+          ε < 1 →
+            have S := CellCutoff.transitionScale T ε;
+            (ContDiffOn ℝ (↑⊤) CellCutoff.zeta (Ioi 0) ∧
+                ContDiffOn ℝ (↑⊤) (CellCutoff.theta T ε) (Ioi 0) ∧ ContDiffOn ℝ (↑⊤) (CellCutoff.eta S) (Ioi 0)) ∧
+              (∀ r > 0,
+                  CellCutoff.zeta r ∈ Icc 0 1 ∧ (r ≤ 1 / 2 → CellCutoff.zeta r = 0) ∧ (1 ≤ r → CellCutoff.zeta r = 1)) ∧
+                (∀ {m : ℕ},
+                    2 ≤ m →
+                      ∀ (i : Fin m),
+                        ContDiffOn ℝ (↑⊤) (CellCutoff.directionClock i T ε) (Ioi 0) ∧
+                          ∀ r > 0,
+                            (r ≤ T → CellCutoff.directionClock i T ε r = CellCutoff.branchBasis i) ∧
+                              (S ≤ r → CellCutoff.directionClock i T ε r = CellCutoff.branchMean m) ∧
+                                ‖CellCutoff.directionClock i T ε r‖ = 1 ∧
+                                  (∀ (j : Fin m), 0 ≤ (CellCutoff.directionClock i T ε r).ofLp j) ∧
+                                    r * ‖deriv (CellCutoff.directionClock i T ε) r‖ +
+                                        r ^ 2 * ‖deriv (deriv (CellCutoff.directionClock i T ε)) r‖ ≤
+                                      B * ε) ∧
+                  CellCutoff.etaFrozen S ∈ Icc S (2 * S) ∧
+                    ∀ r > 0,
+                      (r ≤ 1 / 2 → CellCutoff.eta S r = 0) ∧
+                        (1 ≤ r → r ≤ S → CellCutoff.eta S r = r) ∧
+                          (2 * S ≤ r → CellCutoff.eta S r = CellCutoff.etaFrozen S) ∧
+                            (1 ≤ r →
+                                0 ≤ r * deriv (CellCutoff.eta S) r ∧
+                                  r * deriv (CellCutoff.eta S) r ≤ CellCutoff.eta S r ∧ 1 ≤ CellCutoff.eta S r) ∧
+                              CellCutoff.eta S r ∈ Icc 0 r ∧
+                                |deriv (CellCutoff.eta S) r| + r * |deriv (deriv (CellCutoff.eta S)) r| ≤ B
+PrescribedRadius.deriv_le_cutoffSlope : ∀ (t : ℝ), |deriv CellCutoff.chi t| ≤ PrescribedRadius.cutoffSlope
+@PrescribedRadius.offset_lipschitz : ∀ {R : ℝ},
+  PrescribedRadius.radius ≤ R →
+    ∀ {m : ℕ} (i : Fin m), LipschitzWith (1 / 2) fun x => CellCutoff.chi (‖x‖ / R) • CellCutoff.center m i
+@PrescribedRadius.norm_phi_sub_id_bound : ∀ {R : ℝ},
+  PrescribedRadius.radius ≤ R →
+    ∀ {m : ℕ} (i : Fin m) (x : ModelMap.Vec3),
+      ‖fderiv ℝ (CellMap.phi R i) x - ContinuousLinearMap.id ℝ ModelMap.Vec3‖ ≤ PrescribedRadius.radius / 2 / R ∧
+        PrescribedRadius.radius / 2 / R ≤ 1 / 2
+PrescribedRadius.norm_second_phi_bound : ∃ B,
+  1 ≤ B ∧
+    ∀ {m : ℕ} (i : Fin m) {R : ℝ}, 0 < R → ∀ (x : ModelMap.Vec3), ‖fderiv ℝ (fderiv ℝ (CellMap.phi R i)) x‖ ≤ B / R ^ 2
+@PrescribedRadius.phi_inverse : ∀ {R : ℝ},
+  PrescribedRadius.radius ≤ R →
+    ∀ {m : ℕ} (i : Fin m),
+      ∃ e,
+        (∀ (x : ModelMap.Vec3), e x = CellMap.phi R i x) ∧
+          ContDiff ℝ ↑⊤ ⇑e.symm ∧ ∀ (z : ModelMap.Vec3), ‖fderiv ℝ (⇑e.symm) z‖ ≤ 2
+@PrescribedRadius.phi_injective : ∀ {R : ℝ},
+  PrescribedRadius.radius ≤ R → ∀ {m : ℕ} (i : Fin m), Function.Injective (CellMap.phi R i)
+@PrescribedRadius.norm_columns_phi_sub_id : ∀ {m : ℕ} (i : Fin m) {R : ℝ},
+  0 < R →
+    ∀ (x : ModelMap.Vec3),
+      have D := fderiv ℝ (CellMap.phi R i) x - ContinuousLinearMap.id ℝ ModelMap.Vec3;
+      ‖PrescribedRadius.columns D‖ = ‖D‖
+PrescribedRadius.phi_derivative_estimates : ∃ c,
+  1 ≤ c ∧
+    ∀ {m : ℕ} (i : Fin m) {R : ℝ},
+      PrescribedRadius.radius ≤ R →
+        ∀ (x : ModelMap.Vec3),
+          have D := fderiv ℝ (CellMap.phi R i) x - ContinuousLinearMap.id ℝ ModelMap.Vec3;
+          have A := fderiv ℝ (fderiv ℝ (CellMap.phi R i)) x;
+          ‖PrescribedRadius.columns D‖ ≤ PrescribedRadius.radius / (2 * R) ∧
+            ‖D‖ ≤ PrescribedRadius.radius / (2 * R) ∧
+              PrescribedRadius.radius / (2 * R) ≤ 1 / 2 ∧
+                ‖PrescribedRadius.secondColumns A‖ ≤ c / R ^ 2 ∧ ‖A‖ ≤ c / R ^ 2
+CellMap.exists_puncturedGauge_inverse : ∃ R₀,
+  8 ≤ R₀ ∧
+    ∀ {R : ℝ},
+      R₀ ≤ R →
+        ∀ {m : ℕ} (i : Fin m) {K γ : ℝ},
+          0 < K →
+            0 < γ →
+              γ < 1 / 2 →
+                have X := {CellCutoff.center m i}ᶜ;
+                have Y := {0}ᶜ;
+                Function.Injective (CellMap.phi R i) ∧
+                  ContDiffOn ℝ (↑⊤) (CellMap.gauge R K γ i) X ∧
+                    MapsTo (CellMap.gauge R K γ i) X Y ∧
+                      ∃ π,
+                        ContDiffOn ℝ (↑⊤) π Y ∧
+                          MapsTo π Y X ∧
+                            LeftInvOn π (CellMap.gauge R K γ i) X ∧
+                              RightInvOn π (CellMap.gauge R K γ i) Y ∧
+                                ∀ p ∈ Y, ‖fderiv ℝ π p‖ ≤ 2 * γ⁻¹ * (‖CellMap.phi R i (π p)‖ / ‖p‖)
+@CellMap.component_derivative_formula : ∀ {m : ℕ} (l : ℕ) {R K γ : ℝ} (i : Fin m),
+  1 ≤ R →
+    0 < K →
+      γ < 1 / 2 →
+        Function.Injective (CellMap.phi R i) →
+          ∀ {x : ModelMap.Vec3},
+            x ≠ CellCutoff.center m i →
+              ∃ D,
+                (∀ (j : Fin 3),
+                    D (EuclideanSpace.single j 1) = (ModelMap.H l (1 - γ) (CellMap.gauge R K γ i x)).ofLp j) ∧
+                  HasFDerivAt (CellMap.component l R K γ i) (D ∘SL fderiv ℝ (CellMap.phi R i) x) x ∧
+                    (‖x‖ < R ∨ 2 * R < ‖x‖ → fderiv ℝ (CellMap.component l R K γ i) x = D)
+@CellMap.gauge_level_formulas : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ (i : Fin m) {R K γ t : ℝ},
+      1 ≤ R →
+        8 ≤ K →
+          0 < γ →
+            γ < 1 / 2 →
+              1 / 2 ≤ t →
+                Function.Injective (CellMap.phi R i) →
+                  have r := (t * K * √↑m) ^ (-1 / γ);
+                  r ≤ 1 / (16 * ↑m) ∧
+                    {x | x ≠ CellCutoff.center m i ∧ t ≤ CellMap.rho R K γ i x} =
+                        closedBall (CellCutoff.center m i) r \ {CellCutoff.center m i} ∧
+                      ∀ x ∈ closedBall (CellCutoff.center m i) r \ {CellCutoff.center m i},
+                        CellMap.gauge R K γ i x = radialGauge (CellMap.scale K m) γ (x - CellCutoff.center m i) ∧
+                          CellMap.rho R K γ i x = ‖x - CellCutoff.center m i‖ ^ (-γ) / (K * √↑m)
+@CellMap.gauge_half_level_separation : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ {K γ : ℝ},
+      8 ≤ K →
+        0 < γ →
+          γ < 1 / 2 →
+            have r := (1 / 2 * K * √↑m) ^ (-1 / γ);
+            (∀ (i : Fin m), closedBall (CellCutoff.center m i) r ⊆ ball 0 1) ∧
+              (Pairwise fun i j =>
+                  Disjoint (closedBall (CellCutoff.center m i) r) (closedBall (CellCutoff.center m j) r)) ∧
+                ∀ (i : Fin m) (x : ModelMap.Vec3),
+                  (x ∈ closedBall (CellCutoff.center m i) r ∨
+                      ∀ (j : Fin m), dist x (CellCutoff.center m i) ≤ dist x (CellCutoff.center m j)) →
+                    (∀ (j : Fin m), j ≠ i → |↑↑i - ↑↑j| / (4 * ↑m) ≤ dist x (CellCutoff.center m j)) ∧
+                      1 / ↑m * ∑ j ∈ Finset.univ.erase i, 1 / dist x (CellCutoff.center m j) ^ (2 * γ) ≤ 8 / (1 - 2 * γ)
+@PrescribedRadius.puncturedGauge_inverse : ∀ {R : ℝ},
+  PrescribedRadius.radius ≤ R →
+    ∀ {m : ℕ} (i : Fin m) {K γ : ℝ},
+      0 < K →
+        0 < γ →
+          γ < 1 / 2 →
+            have X := {CellCutoff.center m i}ᶜ;
+            have Y := {0}ᶜ;
+            Function.Injective (CellMap.phi R i) ∧
+              ContDiffOn ℝ (↑⊤) (CellMap.gauge R K γ i) X ∧
+                MapsTo (CellMap.gauge R K γ i) X Y ∧
+                  ∃ π,
+                    ContDiffOn ℝ (↑⊤) π Y ∧
+                      MapsTo π Y X ∧
+                        LeftInvOn π (CellMap.gauge R K γ i) X ∧
+                          RightInvOn π (CellMap.gauge R K γ i) Y ∧
+                            ∀ p ∈ Y,
+                              ‖fderiv ℝ π p‖ ≤ 2 * γ⁻¹ * (‖CellMap.phi R i (π p)‖ / ‖p‖) ∧
+                                ‖PrescribedRadius.columns (fderiv ℝ π p)‖ ≤ 4 * γ⁻¹ * (‖CellMap.phi R i (π p)‖ / ‖p‖)
+@PrescribedRadius.component_derivative_formula : ∀ {m : ℕ} (l : ℕ) {R K γ : ℝ} (i : Fin m),
+  PrescribedRadius.radius ≤ R →
+    0 < K →
+      γ < 1 / 2 →
+        ∀ {x : ModelMap.Vec3},
+          x ≠ CellCutoff.center m i →
+            ∃ D,
+              (∀ (j : Fin 3), D (EuclideanSpace.single j 1) = (ModelMap.H l (1 - γ) (CellMap.gauge R K γ i x)).ofLp j) ∧
+                HasFDerivAt (CellMap.component l R K γ i) (D ∘SL fderiv ℝ (CellMap.phi R i) x) x ∧
+                  (‖x‖ < R ∨ 2 * R < ‖x‖ → fderiv ℝ (CellMap.component l R K γ i) x = D)
+@PrescribedRadius.gauge_level_formulas : ∀ {m : ℕ},
+  2 ≤ m →
+    ∀ (i : Fin m) {R K γ t : ℝ},
+      PrescribedRadius.radius ≤ R →
+        8 ≤ K →
+          0 < γ →
+            γ < 1 / 2 →
+              1 / 2 ≤ t →
+                have r := (t * K * √↑m) ^ (-1 / γ);
+                r ≤ 1 / (16 * ↑m) ∧
+                  {x | x ≠ CellCutoff.center m i ∧ t ≤ CellMap.rho R K γ i x} =
+                      closedBall (CellCutoff.center m i) r \ {CellCutoff.center m i} ∧
+                    ∀ x ∈ closedBall (CellCutoff.center m i) r \ {CellCutoff.center m i},
+                      CellMap.gauge R K γ i x = radialGauge (CellMap.scale K m) γ (x - CellCutoff.center m i) ∧
+                        CellMap.rho R K γ i x = ‖x - CellCutoff.center m i‖ ^ (-γ) / (K * √↑m)
+CellMap.V_outer : ∀ (l m : ℕ) {R K γ T ε μ : ℝ},
+  0 < R →
+    0 < K →
+      0 ≤ γ →
+        1 / 2 ≤ T →
+          ∀ {x : ModelMap.Vec3},
+            2 * R ≤ ‖x‖ →
+              1 ≤ ‖x‖ →
+                CellMap.scale K m ≤ 1 / 2 →
+                  CellMap.V l m R K γ T ε μ x =
+                    WithLp.toLp 2
+                      (CellQuadratic.scalarBlocks (CellCutoff.branchMean m) (K⁻¹ • ModelMap.g l (1 - γ) x), 0)
+@CellMap.V_inner_of_gauge : ∀ {m : ℕ} (l : ℕ) {R K γ T ε μ : ℝ},
+  2 ≤ m →
+    1 ≤ R →
+      8 ≤ K →
+        0 < γ →
+          γ < 1 / 2 →
+            1 / 2 ≤ T →
+              0 < ε →
+                1 ≤ CellCutoff.transitionScale T ε →
+                  (∀ (j : Fin m), Function.Injective (CellMap.phi R j)) →
+                    ∀ (i : Fin m) {x : ModelMap.Vec3},
+                      (∀ (j : Fin m), x ≠ CellCutoff.center m j) →
+                        2 * CellCutoff.transitionScale T ε ≤ CellMap.rho R K γ i x →
+                          CellMap.V l m R K γ T ε μ x =
+                            WithLp.toLp 2
+                              (CellMap.background l R K γ i (CellCutoff.center m i) +
+                                  CellQuadratic.scalarBlocks (CellCutoff.branchMean m)
+                                    (CellMap.scale K m • ModelMap.g l (1 - γ) (x - CellCutoff.center m i)),
+                                (μ * CellCutoff.etaFrozen (CellCutoff.transitionScale T ε)) •
+                                  CellQuadratic.scalarBlocks (CellCutoff.branchBasis i) (x - CellCutoff.center m i))
+CellMap.contDiffOn_V : ∀ (l m : ℕ) {R K γ T ε μ : ℝ},
+  0 < R →
+    0 < K →
+      0 < T →
+        0 ≤ ε →
+          ∀ {s : Set ModelMap.Vec3},
+            (∀ x ∈ s, ∀ (i : Fin m), CellMap.phi R i x ≠ 0) → ContDiffOn ℝ (↑⊤) (CellMap.V l m R K γ T ε μ) s
+PrescribedRadius.cell_profile : ∀ (l : ℕ) {m : ℕ},
+  2 ≤ m →
+    ∀ {R K γ T ε μ : ℝ},
+      PrescribedRadius.radius ≤ R →
+        8 ≤ K →
+          0 < γ →
+            γ < 1 / 2 →
+              4 ≤ T →
+                0 < ε →
+                  ContDiffOn ℝ (↑⊤) (CellMap.V l m R K γ T ε μ) {x | ∀ (i : Fin m), x ≠ CellCutoff.center m i} ∧
+                    (∀ (x : ModelMap.Vec3),
+                        2 * R ≤ ‖x‖ →
+                          CellMap.V l m R K γ T ε μ x =
+                            WithLp.toLp 2
+                              (CellQuadratic.scalarBlocks (CellCutoff.branchMean m) (K⁻¹ • ModelMap.g l (1 - γ) x),
+                                0)) ∧
+                      ∀ (i : Fin m) (x : ModelMap.Vec3),
+                        (∀ (j : Fin m), x ≠ CellCutoff.center m j) →
+                          2 * CellCutoff.transitionScale T ε ≤ CellMap.rho R K γ i x →
+                            CellMap.V l m R K γ T ε μ x =
+                              WithLp.toLp 2
+                                (CellMap.background l R K γ i (CellCutoff.center m i) +
+                                    CellQuadratic.scalarBlocks (CellCutoff.branchMean m)
+                                      (CellMap.scale K m • ModelMap.g l (1 - γ) (x - CellCutoff.center m i)),
+                                  (μ * CellCutoff.etaFrozen (CellCutoff.transitionScale T ε)) •
+                                    CellQuadratic.scalarBlocks (CellCutoff.branchBasis i) (x - CellCutoff.center m i))
+@FarConeEstimate.coneError_secant_bound : ∀ {l : ℕ},
+  1 ≤ l →
+    ∀ {γ : ℝ},
+      0 < γ →
+        γ < 1 / 2 →
+          ∃ R₀ C,
+            8 ≤ R₀ ∧
+              1 ≤ C ∧
+                ∀ {m : ℕ},
+                  2 ≤ m →
+                    ∀ {R K T ε μ : ℝ},
+                      R₀ ≤ R →
+                        8 ≤ K →
+                          0 < T →
+                            0 ≤ ε →
+                              ∀ {x y : ModelMap.Vec3},
+                                (∀ (i : Fin m), x ≠ CellCutoff.center m i) →
+                                  (∀ (i : Fin m), y ≠ CellCutoff.center m i) →
+                                    (∀ (i : Fin m), CellMap.rho R K γ i x ≤ T) →
+                                      (∀ (i : Fin m), CellMap.rho R K γ i y ≤ T) →
+                                        ‖FarComparison.coneError l m R K γ T ε μ x -
+                                              FarComparison.coneError l m R K γ T ε μ y‖ ≤
+                                          C * (1 / R + 1 / K) *
+                                            ‖FarComparison.gaugeList m R K γ x - FarComparison.gaugeList m R K γ y‖
+MarkerDerivative.marker_derivative : ∀ (l m : ℕ),
+  2 ≤ m →
+    ∀ {R K γ T ε μ : ℝ},
+      1 ≤ R →
+        8 ≤ K →
+          0 < γ →
+            γ < 1 / 2 →
+              0 < T →
+                0 ≤ ε →
+                  (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                    ∀ {x : ModelMap.Vec3},
+                      (∀ (i : Fin m), x ≠ CellCutoff.center m i) →
+                        WithLp.snd
+                            (CellNull.pack
+                              (WithLp.toLp 2 fun b =>
+                                (fderiv ℝ (CellMap.V l m R K γ T ε μ) x) (EuclideanSpace.single b 1))) =
+                          μ •
+                            WithLp.toLp 2 fun i =>
+                              MarkerComparison.markerMatrix (CellCutoff.transitionScale T ε) γ (CellMap.gauge R K γ i x)
+MarkerLipschitz.markerBlocks_lipschitz : ∀ (γ : ℝ),
+  ∃ C,
+    1 ≤ C ∧
+      ∀ S ≥ 4,
+        ∀ {m : ℕ} (p q : CellQuadratic.MarkerTarget m),
+          ‖(WithLp.toLp 2 fun i => MarkerComparison.markerMatrix S γ (p.ofLp i)) -
+                WithLp.toLp 2 fun i => MarkerComparison.markerMatrix S γ (q.ofLp i)‖ ≤
+            C * ‖p - q‖
+@PrescribedRadius.coneError_secant_bound : ∀ {l : ℕ},
+  1 ≤ l →
+    ∀ {γ : ℝ},
+      0 < γ →
+        γ < 1 / 2 →
+          ∃ C,
+            1 ≤ C ∧
+              ∀ {m : ℕ},
+                2 ≤ m →
+                  ∀ {R K T ε μ : ℝ},
+                    PrescribedRadius.radius ≤ R →
+                      8 ≤ K →
+                        0 < T →
+                          0 ≤ ε →
+                            ∀ {x y : ModelMap.Vec3},
+                              (∀ (i : Fin m), x ≠ CellCutoff.center m i) →
+                                (∀ (i : Fin m), y ≠ CellCutoff.center m i) →
+                                  (∀ (i : Fin m), CellMap.rho R K γ i x ≤ T) →
+                                    (∀ (i : Fin m), CellMap.rho R K γ i y ≤ T) →
+                                      ‖FarComparison.coneError l m R K γ T ε μ x -
+                                            FarComparison.coneError l m R K γ T ε μ y‖ ≤
+                                        C * (1 / R + 1 / K) *
+                                          ‖FarComparison.gaugeList m R K γ x - FarComparison.gaugeList m R K γ y‖
+@PrescribedRadius.gradient_before_rotation : ∀ {γ : ℝ},
+  0 < γ →
+    ∀ (hγ' : γ < 1 / 2),
+      have l := ConeComparison.modelOrder γ hγ';
+      ∃ c₂,
+        1 ≤ c₂ ∧
+          ∀ {m : ℕ},
+            2 ≤ m →
+              ∀ {R K T ε μ : ℝ},
+                PrescribedRadius.radius ≤ R →
+                  8 ≤ K →
+                    4 ≤ T →
+                      0 < ε →
+                        (∀ (x : ModelMap.Vec3), 2 * R ≤ ‖x‖ → FarComparison.coneError l m R K γ T ε μ x = 0) ∧
+                          (∀ (x y : ModelMap.Vec3),
+                              (∀ (i : Fin m), x ≠ CellCutoff.center m i) →
+                                (∀ (i : Fin m), y ≠ CellCutoff.center m i) →
+                                  (∀ (i : Fin m), CellMap.rho R K γ i x ≤ T) →
+                                    (∀ (i : Fin m), CellMap.rho R K γ i y ≤ T) →
+                                      ‖FarComparison.coneError l m R K γ T ε μ x -
+                                            FarComparison.coneError l m R K γ T ε μ y‖ ≤
+                                        c₂ * (1 / R + 1 / K) *
+                                          ‖FarComparison.gaugeList m R K γ x - FarComparison.gaugeList m R K γ y‖) ∧
+                            (∀ (x : ModelMap.Vec3),
+                                (∀ (i : Fin m), x ≠ CellCutoff.center m i) →
+                                  WithLp.snd (NearComparison.packedGradient l m R K γ T ε μ x) =
+                                    μ •
+                                      PrescribedRadius.markerList (CellCutoff.transitionScale T ε) γ
+                                        (FarComparison.gaugeList m R K γ x)) ∧
+                              ∀ (P U : CellQuadratic.MarkerTarget m),
+                                ‖PrescribedRadius.markerList (CellCutoff.transitionScale T ε) γ P -
+                                      PrescribedRadius.markerList (CellCutoff.transitionScale T ε) γ U‖ ≤
+                                  c₂ * ‖P - U‖
+RotationError.rotationError_bounds : ∀ (l : ℕ) (γ : ℝ),
+  ∃ C,
+    1 ≤ C ∧
+      ∀ {m : ℕ} (i : Fin m) {T ε : ℝ},
+        0 < T →
+          0 ≤ ε →
+            ε ≤ 1 →
+              ∀ (p q : ModelMap.Vec3),
+                ‖RotationError.rotationError l i γ T ε p‖ ≤ C * ε * ‖p‖ ∧
+                  ‖RotationError.rotationError l i γ T ε p - RotationError.rotationError l i γ T ε q‖ ≤ C * ε * ‖p - q‖
+@PrescribedRadius.gradient_near_center : ∀ {γ : ℝ},
+  0 < γ →
+    ∀ (hγ' : γ < 1 / 2),
+      have l := ConeComparison.modelOrder γ hγ';
+      ∃ c₃,
+        1 ≤ c₃ ∧
+          ∀ {m : ℕ},
+            2 ≤ m →
+              ∀ {R K T ε μ : ℝ},
+                PrescribedRadius.radius ≤ R →
+                  8 ≤ K →
+                    4 ≤ T →
+                      0 < ε →
+                        ε < 1 →
+                          ∀ (i : Fin m),
+                            (∀ (x : ModelMap.Vec3),
+                                (∀ (j : Fin m), x ≠ CellCutoff.center m j) →
+                                  1 ≤ CellMap.rho R K γ i x →
+                                    have p := CellMap.gauge R K γ i x;
+                                    WithLp.fst (NearComparison.packedGradient l m R K γ T ε μ x) =
+                                        CellQuadratic.blockH l m (1 - γ)
+                                            (CellQuadratic.scalarBlocks (CellCutoff.directionClock i T ε ‖p‖) p) +
+                                          RotationError.rotationError l i γ T ε p ∧
+                                      WithLp.snd (NearComparison.packedGradient l m R K γ T ε μ x) =
+                                        μ •
+                                          CellQuadratic.scalarBlocks (CellCutoff.branchBasis i)
+                                            (MarkerComparison.markerMatrix (CellCutoff.transitionScale T ε) γ p)) ∧
+                              (∀ (p : ModelMap.Vec3),
+                                  ‖p‖ ≤ T ∨ CellCutoff.transitionScale T ε ≤ ‖p‖ →
+                                    RotationError.rotationError l i γ T ε p = 0) ∧
+                                ∀ (p q : ModelMap.Vec3),
+                                  ‖RotationError.rotationError l i γ T ε p‖ ≤ c₃ * ε * ‖p‖ ∧
+                                    ‖RotationError.rotationError l i γ T ε p -
+                                          RotationError.rotationError l i γ T ε q‖ ≤
+                                      c₃ * ε * ‖p - q‖
+@NearComparison.exists_uniformCellBounds : ∀ {l : ℕ},
+  8 ≤ l →
+    Even l →
+      ∀ {γ : ℝ},
+        0 < γ →
+          γ < 1 / 2 →
+            1 ≤ (1 - 2 * γ) * ↑l →
+              ∃ R K T ε μ δ c₁ cLower cUpper,
+                NearComparison.paperRadius ≤ R ∧
+                  8 ≤ R ∧
+                    8 ≤ K ∧
+                      4 ≤ T ∧
+                        0 < ε ∧
+                          ε < 1 ∧
+                            0 < μ ∧
+                              μ < 1 ∧
+                                0 < δ ∧
+                                  δ < 1 ∧
+                                    1 ≤ c₁ ∧
+                                      1 ≤ cLower ∧
+                                        1 ≤ cUpper ∧
+                                          ∀ {m : ℕ},
+                                            2 ≤ m →
+                                              (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) ∧
+                                                NearComparison.HasSingleCellBounds l m R K γ T ε μ δ c₁ cLower cUpper
+NearComparison.exists_uniformCellBounds_above : ∀ (Rmin : ℝ) {l : ℕ},
+  8 ≤ l →
+    Even l →
+      ∀ {γ : ℝ},
+        0 < γ →
+          γ < 1 / 2 →
+            1 ≤ (1 - 2 * γ) * ↑l →
+              ∃ R K T ε μ δ c₁ cLower cUpper c₀ cH c₂ c₃,
+                Rmin ≤ R ∧
+                  K = R ∧
+                    1 ≤ c₀ ∧
+                      1 ≤ cH ∧
+                        1 ≤ c₂ ∧
+                          1 ≤ c₃ ∧
+                            μ = NearComparison.cellTolerance l c₀ cH / (4 * c₂) ∧
+                              ε = NearComparison.cellTolerance l c₀ cH * μ / (4 * c₃) ∧
+                                δ = NearComparison.cellTolerance l c₀ cH * μ / 8 ∧
+                                  8 ≤ R ∧
+                                    8 ≤ K ∧
+                                      4 ≤ T ∧
+                                        0 < ε ∧
+                                          ε < 1 ∧
+                                            0 < μ ∧
+                                              μ < 1 ∧
+                                                0 < δ ∧
+                                                  δ < 1 ∧
+                                                    1 ≤ c₁ ∧
+                                                      1 ≤ cLower ∧
+                                                        1 ≤ cUpper ∧
+                                                          ∀ {m : ℕ},
+                                                            2 ≤ m →
+                                                              (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) ∧
+                                                                NearComparison.HasSingleCellBounds l m R K γ T ε μ δ c₁
+                                                                  cLower cUpper
+@exists_cantor_contact_construction : ∀ {s α : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        ∃ l m R K T ε μ δ c₁ cLower cUpper,
+          ConeComparison.IsModelOrder (s / 2 + α) l ∧
+            8 ≤ R ∧
+              8 ≤ K ∧
+                4 ≤ T ∧
+                  0 < ε ∧
+                    0 < μ ∧
+                      0 < δ ∧
+                        IterationSizeChoice l m s α R K T ε μ δ c₁ cLower cUpper ∧
+                          have r := lengthScale s m;
+                          have Λ := gradientScale s α m;
+                          have γ := s / 2 + α;
+                          have U₀ := CellMap.initialProfile l m R K γ;
+                          have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                          have U := iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                          have C := cantorNested R r (CellCutoff.center m);
+                          have J := liftedGradientImage U C;
+                          have P := liftedQ l m;
+                          (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) ∧
+                            C.Nonempty ∧
+                              IsCompact C ∧
+                                Perfect C ∧
+                                  IsTotallyDisconnected C ∧
+                                    C ⊆ ball 0 1 ∧
+                                      ContDiffOn ℝ (↑⊤) (liftedMap U) Cᶜ ∧
+                                        (∀ x ∈ C, ¬DifferentiableAt ℝ (liftedMap U) x) ∧
+                                          (∃ M, HolderOnWith M (1 - α).toNNReal (liftedMap U) (closedBall 0 2)) ∧
+                                            (∃ c,
+                                                1 ≤ c ∧
+                                                  ∀ (x : ModelMap.Vec3),
+                                                    0 < infDist x C →
+                                                      infDist x C < (4 * R - 1) * r →
+                                                        1 / (c * ⋯) ≤ ‖(gradientBlocksOfDerivative l m) ⋯‖ ∧
+                                                          ‖(gradientBlocksOfDerivative l m) ⋯‖ ≤ c / ⋯ ^ α) ∧
+                                              ∃ ν L G,
+                                                0 < ν ∧
+                                                  ν ≤ L ∧
+                                                    ↑l ≤ L ∧
+                                                      ContDiff ℝ (↑⊤) G ∧
+                                                        (∀
+                                                            (x v :
+                                                              LiftedGradientSpace (CellQuadratic.GradientBlocks l m)),
+                                                            ⋯) ∧
+                                                          ∀
+                                                            (x :
+                                                              LiftedGradientSpace (CellQuadratic.GradientBlocks l m)),
+                                                            ⋯
+@paperScaleChoice_iff : ∀ {l m : ℕ} {s α R K T ε μ δ σ c₁ cLower cUpper : ℝ},
+  0 < σ →
+    0 < μ →
+      δ = σ * μ / 8 →
+        (PaperScaleChoice l m s α R K T ε σ c₁ cLower cUpper ↔ IterationSizeChoice l m s α R K T ε μ δ c₁ cLower cUpper)
+@iteration_first_cells : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {m : ℕ} (e : X),
+  ‖e‖ = 1 →
+    ∀ {s R : ℝ},
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            have c := iterationCenter e m;
+            have r₀ := lengthScale s m;
+            (∀ (i : Fin m), iterationCellMap r₀ c i '' closedBall 0 (4 * R) ⊆ ball 0 1) ∧
+              Pairwise fun i j =>
+                Disjoint (iterationCellMap r₀ c i '' closedBall 0 (4 * R))
+                  (iterationCellMap r₀ c j '' closedBall 0 (4 * R))
+@CellMap.V_collar : ∀ {m : ℕ} (l : ℕ) {R K γ T ε μ r Λ : ℝ},
+  2 ≤ m →
+    1 ≤ R →
+      8 ≤ K →
+        0 < γ →
+          γ < 1 / 2 →
+            1 / 2 ≤ T →
+              0 < ε →
+                1 ≤ CellCutoff.transitionScale T ε →
+                  (∀ (j : Fin m), Function.Injective (CellMap.phi R j)) →
+                    ∀ (i : Fin m) {y : ModelMap.Vec3},
+                      0 < r →
+                        r ^ (1 - γ) * (√↑m)⁻¹ = r * Λ →
+                          2 * R ≤ ‖y‖ →
+                            (∀ (j : Fin m), CellCutoff.center m i + r • y ≠ CellCutoff.center m j) →
+                              2 * CellCutoff.transitionScale T ε ≤ CellMap.rho R K γ i (CellCutoff.center m i + r • y) →
+                                CellMap.V l m R K γ T ε μ (CellCutoff.center m i + r • y) =
+                                  CellMap.affineCorrection l R K γ T ε μ r i y + (r * Λ) • CellMap.V l m R K γ T ε μ y
+@lintegral_iteratedFDeriv_iterationCorrection_three : ∀ {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y] {m : ℕ} {r : ℝ}
+  {center : Fin m → X} {v₀ : X → Y} {B : Set X} [inst_4 : MeasurableSpace X] [BorelSpace X] [FiniteDimensional ℝ X]
+  (μ : Measure X) [μ.IsAddHaarMeasure],
+  0 < r →
+    ∀ {Λ : ℝ},
+      0 ≤ Λ →
+        Module.finrank ℝ X = 3 →
+          (∀ (i : Fin m), iterationCellMap r center i '' B ⊆ B) →
+            (Pairwise fun i j => Disjoint (iterationCellMap r center i '' B) (iterationCellMap r center j '' B)) →
+              tsupport v₀ ⊆ B →
+                ∀ {j : ℕ},
+                  ContDiff ℝ (↑(j + 1)) v₀ →
+                    ∀ {q : ℝ},
+                      0 < q →
+                        ∀ (k : ℕ),
+                          ∫⁻ (x : X), ‖iteratedFDeriv ℝ j (iterationCorrection r (r * Λ) center v₀ k) x‖ₑ ^ q ∂μ =
+                            ENNReal.ofReal (↑m * r ^ 3 * (r ^ (1 - ↑j) * Λ) ^ q) ^ k *
+                              ∫⁻ (x : X), ‖iteratedFDeriv ℝ j v₀ x‖ₑ ^ q ∂μ
+@iteratedFDeriv_iterationCorrection_wordMap : ∀ {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y] {m : ℕ} {r a : ℝ}
+  {center : Fin m → X} {v₀ : X → Y} {B : Set X},
+  r ≠ 0 →
+    (∀ (i : Fin m), iterationCellMap r center i '' B ⊆ B) →
+      (Pairwise fun i j => Disjoint (iterationCellMap r center i '' B) (iterationCellMap r center j '' B)) →
+        tsupport v₀ ⊆ B →
+          ∀ {j : ℕ},
+            ContDiff ℝ (↑j) v₀ →
+              ∀ {k : ℕ} (w : Fin k → Fin m) {y : X},
+                y ∈ B →
+                  iteratedFDeriv ℝ j (iterationCorrection r a center v₀ k) (iterationWordMap r center w y) =
+                    (a ^ k * (r ^ k)⁻¹ ^ j) • iteratedFDeriv ℝ j v₀ y
+@eLpNorm_top_iterationCorrection_pair : ∀ {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y] [inst_4 : MeasurableSpace X]
+  [BorelSpace X] [SecondCountableTopology X] {μ : Measure X} [μ.IsOpenPosMeasure] {m : ℕ},
+  0 < m →
+    ∀ {r Λ : ℝ} {center : Fin m → X} {v₀ : X → Y} {B : Set X},
+      0 < r →
+        0 ≤ Λ →
+          (∀ (i : Fin m), iterationCellMap r center i '' B ⊆ B) →
+            (Pairwise fun i j => Disjoint (iterationCellMap r center i '' B) (iterationCellMap r center j '' B)) →
+              tsupport v₀ ⊆ B →
+                ContDiff ℝ 1 v₀ →
+                  ∀ (k : ℕ),
+                    have v := iterationCorrection r (r * Λ) center v₀ k;
+                    eLpNorm v ⊤ μ = ENNReal.ofReal ((r * Λ) ^ k) * eLpNorm v₀ ⊤ μ ∧
+                      eLpNorm (fderiv ℝ v) ⊤ μ = ENNReal.ofReal (Λ ^ k) * eLpNorm (fderiv ℝ v₀) ⊤ μ
+@eLpNorm_top_iteratedFDeriv_iterationCorrection : ∀ {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup Y] [inst_3 : NormedSpace ℝ Y] [inst_4 : MeasurableSpace X]
+  [BorelSpace X] [SecondCountableTopology X] {μ : Measure X} [μ.IsOpenPosMeasure] {m : ℕ},
+  0 < m →
+    ∀ {r a : ℝ} {center : Fin m → X} {v₀ : X → Y} {B : Set X},
+      r ≠ 0 →
+        (∀ (i : Fin m), iterationCellMap r center i '' B ⊆ B) →
+          (Pairwise fun i j => Disjoint (iterationCellMap r center i '' B) (iterationCellMap r center j '' B)) →
+            tsupport v₀ ⊆ B →
+              ∀ {j : ℕ},
+                ContDiff ℝ (↑j) v₀ →
+                  ∀ (k : ℕ),
+                    eLpNorm (iteratedFDeriv ℝ j (iterationCorrection r a center v₀ k)) ⊤ μ =
+                      ‖a ^ k * (r ^ k)⁻¹ ^ j‖ₑ * eLpNorm (iteratedFDeriv ℝ j v₀) ⊤ μ
+@euclideanDerivative_zero_norm : ∀ {Y : Type u_1} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y]
+  (u : ModelMap.Vec3 → Y) (x : ModelMap.Vec3), ‖euclideanDerivative 0 u x‖ = ‖u x‖
+@euclideanDerivative_one_norm_sq : ∀ {Y : Type u_1} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y]
+  (u : ModelMap.Vec3 → Y) (x : ModelMap.Vec3),
+  ‖euclideanDerivative 1 u x‖ ^ 2 = ∑ i, ‖(fderiv ℝ u x) (EuclideanSpace.single i 1)‖ ^ 2
+@euclideanDerivative_two_norm_sq : ∀ {Y : Type u_1} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y]
+  (u : ModelMap.Vec3 → Y) (x : ModelMap.Vec3),
+  ‖euclideanDerivative 2 u x‖ ^ 2 =
+    ∑ i, ∑ j, ‖((fderiv ℝ (fderiv ℝ u) x) (EuclideanSpace.single i 1)) (EuclideanSpace.single j 1)‖ ^ 2
+@euclidean_iteration_scaling : ∀ {Y : Type u_1} [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] {m : ℕ}
+  {r Λ : ℝ} {center : Fin m → ModelMap.Vec3} {v₀ : ModelMap.Vec3 → Y},
+  0 < m →
+    0 < r →
+      0 ≤ Λ →
+        ∀ {B : Set ModelMap.Vec3},
+          (∀ (i : Fin m), iterationCellMap r center i '' B ⊆ B) →
+            (Pairwise fun i j => Disjoint (iterationCellMap r center i '' B) (iterationCellMap r center j '' B)) →
+              tsupport v₀ ⊆ B →
+                ContDiff ℝ (↑⊤) v₀ →
+                  ∀ (k : ℕ),
+                    have v := iterationCorrection r (r * Λ) center v₀ k;
+                    eLpNorm v ⊤ volume = ENNReal.ofReal ((r * Λ) ^ k) * eLpNorm v₀ ⊤ volume ∧
+                      eLpNorm (euclideanDerivative 1 v) ⊤ volume =
+                          ENNReal.ofReal (Λ ^ k) * eLpNorm (euclideanDerivative 1 v₀) ⊤ volume ∧
+                        ∀ (q : ℝ),
+                          1 ≤ q →
+                            ∀ (j : ℕ),
+                              ∫⁻ (x : ModelMap.Vec3), ‖euclideanDerivative j v x‖ₑ ^ q =
+                                ENNReal.ofReal (↑m * r ^ 3 * (r ^ (1 - ↑j) * Λ) ^ q) ^ k *
+                                  ∫⁻ (x : ModelMap.Vec3), ‖euclideanDerivative j v₀ x‖ₑ ^ q
+CellMap.euclidean_cellIteration_scaling : ∀ (l m : ℕ) {s α R K T ε μ : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          ∀ (k : ℕ),
+                            have r := lengthScale s m;
+                            have Λ := gradientScale s α m;
+                            have γ := s / 2 + α;
+                            have v₀ := CellMap.firstReplacement l m R K γ T ε μ r Λ - CellMap.initialProfile l m R K γ;
+                            have v := iterationCorrection r (r * Λ) (CellCutoff.center m) v₀ k;
+                            eLpNorm v ⊤ volume = ENNReal.ofReal ((r * Λ) ^ k) * eLpNorm v₀ ⊤ volume ∧
+                              eLpNorm (euclideanDerivative 1 v) ⊤ volume =
+                                  ENNReal.ofReal (Λ ^ k) * eLpNorm (euclideanDerivative 1 v₀) ⊤ volume ∧
+                                ∀ (q : ℝ),
+                                  1 ≤ q →
+                                    ∀ j ≤ 2,
+                                      ∫⁻ (x : ModelMap.Vec3), ‖euclideanDerivative j v x‖ₑ ^ q =
+                                        ENNReal.ofReal (↑m * r ^ 3 * (r ^ (1 - ↑j) * Λ) ^ q) ^ k *
+                                          ∫⁻ (x : ModelMap.Vec3), ‖euclideanDerivative j v₀ x‖ₑ ^ q
+CellMap.full_cellIteration : ∀ (l m : ℕ) {s α R K T ε μ : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          have r := lengthScale s m;
+                          have Λ := gradientScale s α m;
+                          have γ := s / 2 + α;
+                          have U₀ := CellMap.initialProfile l m R K γ;
+                          have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                          have U := iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                          have Uapprox := iterationProfile r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                          TendstoUniformly Uapprox U atTop ∧
+                            Continuous U ∧
+                              (∃ C,
+                                  0 ≤ C ∧
+                                    ∀ (x y : EuclideanSpace ℝ (Fin 3)),
+                                      dist x y ≤ 1 → ‖U x - U y‖ ≤ C * dist x y ^ (1 - α)) ∧
+                                (∀ (q : ℝ),
+                                    1 ≤ q → q < (3 - s) / (1 + α) → TendstoLocallyW2p (ENNReal.ofReal q) Uapprox U) ∧
+                                  (∀ (i : Fin m),
+                                      ∀ y ∈ ball 0 (4 * R),
+                                        U (iterationCellMap r (CellCutoff.center m) i y) =
+                                          CellMap.affineCorrection l R K γ T ε μ r i y + (r * Λ) • U y) ∧
+                                    EqOn U (CellMap.V l m R K γ T ε μ)
+                                      (⋃ i, iterationCellMap r (CellCutoff.center m) i '' closedBall 0 (2 * R))ᶜ
+@tendstoLocallyW2p_iterationProfile : ∀ {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X]
+  [inst_1 : NormedSpace ℝ X] [inst_2 : MeasureSpace X] [BorelSpace X] [FiniteDimensional ℝ X] [volume.IsAddHaarMeasure]
+  [inst_6 : NormedAddCommGroup Y] [inst_7 : NormedSpace ℝ Y] [CompleteSpace Y] {m : ℕ} {r Λ : ℝ} {center : Fin m → X}
+  {B : Set X} {U₀ U₁ : X → Y},
+  0 < r →
+    0 ≤ Λ →
+      Module.finrank ℝ X = 3 →
+        (∀ (i : Fin m), iterationCellMap r center i '' B ⊆ B) →
+          (Pairwise fun i j => Disjoint (iterationCellMap r center i '' B) (iterationCellMap r center j '' B)) →
+            IsCompact B →
+              tsupport (U₁ - U₀) ⊆ B →
+                ContDiff ℝ 3 U₀ →
+                  ContDiff ℝ 3 U₁ →
+                    ∀ {p : ENNReal},
+                      1 ≤ p →
+                        p ≠ ⊤ →
+                          (∀ j ≤ 2, ↑m * r ^ 3 * (r ^ (1 - ↑j) * Λ) ^ p.toReal < 1) →
+                            TendstoLocallyW2p p (iterationProfile r (r * Λ) center U₀ U₁)
+                              (iterationLimit r (r * Λ) center U₀ U₁)
+@exists_full_cellIteration : ∀ {s α : ℝ},
+  0 < s →
+    s < 1 →
+      0 < α →
+        α < (1 - s) / 2 →
+          ∃ l R K T ε μ δ c₁ cLower cUpper c₀ cH c₂ c₃,
+            have γ := s / 2 + α;
+            have σ := NearComparison.cellTolerance l c₀ cH;
+            ConeComparison.IsModelOrder γ l ∧
+              (∀ (k : ℕ), ConeComparison.IsModelOrder γ k → l ≤ k) ∧
+                NearComparison.paperRadius ≤ R ∧
+                  K = R ∧
+                    8 ≤ R ∧
+                      8 ≤ K ∧
+                        4 ≤ T ∧
+                          0 < ε ∧
+                            ε < 1 ∧
+                              0 < μ ∧
+                                μ < 1 ∧
+                                  0 < δ ∧
+                                    δ < 1 ∧
+                                      1 ≤ c₁ ∧
+                                        1 ≤ cLower ∧
+                                          1 ≤ cUpper ∧
+                                            1 ≤ c₀ ∧
+                                              1 ≤ cH ∧
+                                                1 ≤ c₂ ∧
+                                                  1 ≤ c₃ ∧
+                                                    μ = σ / (4 * c₂) ∧
+                                                      ε = σ * μ / (4 * c₃) ∧
+                                                        δ = σ * μ / 8 ∧
+                                                          (∀ (m : ℕ),
+                                                              2 ≤ m →
+                                                                NearComparison.HasSingleCellBounds l m R K γ T ε μ δ c₁
+                                                                  cLower cUpper) ∧
+                                                            ∃ m,
+                                                              PaperScaleChoice l m s α R K T ε σ c₁ cLower cUpper ∧
+                                                                (∀ (k : ℕ),
+                                                                    PaperScaleChoice l k s α R K T ε σ c₁ cLower
+                                                                        cUpper →
+                                                                      m ≤ k) ∧
+                                                                  have r := lengthScale s m;
+                                                                  have Λ := gradientScale s α m;
+                                                                  have U₀ := CellMap.initialProfile l m R K γ;
+                                                                  ⋯
+@cantorNested_eq_range : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V]
+  {m : ℕ} {r : ℝ} {center : Fin m → V} [NeZero m],
+  0 < r →
+    r ≤ 1 / 4 →
+      ∀ {R : ℝ}, 8 ≤ R → (∀ (i : Fin m), ‖center i‖ ≤ 1 / 2) → cantorNested R r center = range (cantorCode r center)
+@hausdorff_measure_nested_cantor_pos_finite : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [CompleteSpace V] {m : ℕ} [inst_3 : MeasurableSpace V] [inst_4 : BorelSpace V] (e : V),
+  ‖e‖ = 1 →
+    ∀ {s α R : ℝ},
+      0 < s →
+        α < (1 - s) / 2 →
+          2 ≤ m →
+            8 ≤ R →
+              40 * R * ↑m * lengthScale s m ≤ 1 →
+                0 < μH[s] (cantorNested R (lengthScale s m) (iterationCenter e m)) ∧
+                  μH[s] (cantorNested R (lengthScale s m) (iterationCenter e m)) < ⊤
+@iteration_existsUnique_stoppingWord : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {m : ℕ}
+  {R : ℝ} (e : X),
+  ‖e‖ = 1 →
+    ∀ {s : ℝ},
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            ∀ {x : X},
+              x ∉ cantorNested R (lengthScale s m) (iterationCenter e m) →
+                have r := lengthScale s m;
+                have center := iterationCenter e m;
+                ∃! p, x = iterationWordMap r center p.1.snd p.2 ∧ stoppingSource R r center p.1.fst p.2
+@iteration_cantor_eq_iUnion : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {m : ℕ} {R : ℝ}
+  [CompleteSpace X] (e : X),
+  ‖e‖ = 1 →
+    ∀ {s : ℝ},
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            have r := lengthScale s m;
+            have center := iterationCenter e m;
+            have C := cantorNested R r center;
+            C = ⋃ i, iterationCellMap r center i '' C
+@iteration_cantor_subset_segment : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {m : ℕ}
+  {R : ℝ} [CompleteSpace X] (e : X),
+  ‖e‖ = 1 →
+    ∀ {s : ℝ},
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            cantorNested R (lengthScale s m) (iterationCenter e m) ⊆ (fun t => t • e) '' Ioc 0 (2 / 3)
+@iteration_exterior_infDist_lower : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {m : ℕ}
+  {R : ℝ} [CompleteSpace X] (e : X),
+  ‖e‖ = 1 →
+    ∀ {s : ℝ},
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            ∀ {x : X},
+              x ∈ stoppingExterior R (lengthScale s m) (iterationCenter e m) →
+                (4 * R - 1) * lengthScale s m ≤ infDist x (cantorNested R (lengthScale s m) (iterationCenter e m))
+@iteration_interior_infDist_bounds : ∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {m : ℕ}
+  {R : ℝ} [CompleteSpace X] (e : X),
+  ‖e‖ = 1 →
+    ∀ {s : ℝ},
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            ∀ {k : ℕ} (w : Fin k → Fin m) {y : X},
+              y ∈ stoppingInterior R (lengthScale s m) (iterationCenter e m) →
+                have r := lengthScale s m;
+                have center := iterationCenter e m;
+                have x := iterationWordMap r center w y;
+                have C := cantorNested R r center;
+                (4 * R - 1) * r ^ (k + 1) ≤ infDist x C ∧ infDist x C ≤ (4 * R + 1) * r ^ k
+CellMap.contDiffOn_cellIterationLimit : ∀ (l m : ℕ) {s α R K T ε μ : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          have r := lengthScale s m;
+                          have Λ := gradientScale s α m;
+                          have γ := s / 2 + α;
+                          have U₀ := CellMap.initialProfile l m R K γ;
+                          have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                          ContDiffOn ℝ (↑⊤) (iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁)
+                            (cantorNested R r (CellCutoff.center m))ᶜ
+CellMap.hasFDerivAt_cellIterationLimit_stoppingWord : ∀ (l m : ℕ) {s α R K T ε μ : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          ∀ {k : ℕ} (w : Fin k → Fin m) {y : ModelMap.Vec3},
+                            stoppingSource R (lengthScale s m) (CellCutoff.center m) k y →
+                              have r := lengthScale s m;
+                              have Λ := gradientScale s α m;
+                              have γ := s / 2 + α;
+                              have U₀ := CellMap.initialProfile l m R K γ;
+                              have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                              have U := iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                              have M := fun i =>
+                                (μ * CellCutoff.etaFrozen (CellCutoff.transitionScale T ε)) •
+                                  CellMap.markerDerivative l (CellCutoff.branchBasis i);
+                              HasFDerivAt U (Λ ^ k • fderiv ℝ (CellMap.V l m R K γ T ε μ) y + ∑ j, Λ ^ ↑j • M (w j))
+                                (iterationWordMap r (CellCutoff.center m) w y)
+iteration_gradient_growth : ∀ (l m : ℕ) {s α R K T ε μ δ a b : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          0 < a →
+                            0 < b →
+                              0 ≤ μ * CellCutoff.etaFrozen (CellCutoff.transitionScale T ε) →
+                                μ * CellCutoff.etaFrozen (CellCutoff.transitionScale T ε) / (gradientScale s α m - 1) ≤
+                                    δ →
+                                  (∀ y ∈ stoppingInterior R (lengthScale s m) (CellCutoff.center m),
+                                      ∀ (ξ : EuclideanSpace ℝ (Fin m)),
+                                        ‖ξ‖ ≤ δ → a ≤ ‖NearComparison.X l m R K (s / 2 + α) T ε μ ξ y‖) →
+                                    (∀ y ∈ stoppingInterior R (lengthScale s m) (CellCutoff.center m),
+                                        ∀ (ξ : EuclideanSpace ℝ (Fin m)),
+                                          ‖ξ‖ ≤ δ →
+                                            ‖NearComparison.X l m R K (s / 2 + α) T ε μ ξ y‖ ≤
+                                              b * max 1 (NearComparison.maxGauge m R K (s / 2 + α) y)) →
+                                      have r := lengthScale s m;
+                                      have Λ := gradientScale s α m;
+                                      have γ := s / 2 + α;
+                                      have U₀ := CellMap.initialProfile l m R K γ;
+                                      have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                                      have U := iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                                      have C := cantorNested R r (CellCutoff.center m);
+                                      ∃ c,
+                                        1 ≤ c ∧
+                                          ∀ (x : ModelMap.Vec3),
+                                            0 < infDist x C →
+                                              infDist x C < (4 * R - 1) * r →
+                                                1 / (c * infDist x C ^ α) ≤
+                                                    ‖(gradientBlocksOfDerivative l m) (fderiv ℝ U x)‖ ∧
+                                                  ‖(gradientBlocksOfDerivative l m) (fderiv ℝ U x)‖ ≤
+                                                    c / infDist x C ^ α
+CellMap.packedGradient_cellIteration_crossScale : ∀ (l m : ℕ) {s α R K T ε μ δ c₁ cLower cUpper : ℝ},
+  2 ≤ l →
+    0 < s →
+      0 < α →
+        α < (1 - s) / 2 →
+          2 ≤ m →
+            8 ≤ R →
+              8 ≤ K →
+                1 / 2 ≤ T →
+                  0 < ε →
+                    1 ≤ CellCutoff.transitionScale T ε →
+                      (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                        40 * R * ↑m * lengthScale s m ≤ 1 →
+                          4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                            1 ≤ c₁ →
+                              1 ≤ cLower →
+                                1 ≤ cUpper →
+                                  12 * ↑l * c₁ * cLower * cUpper * CellCutoff.transitionScale T ε ≤
+                                      gradientScale s α m →
+                                    0 ≤ μ * CellCutoff.etaFrozen (CellCutoff.transitionScale T ε) →
+                                      μ * CellCutoff.etaFrozen (CellCutoff.transitionScale T ε) /
+                                            (gradientScale s α m - 1) ≤
+                                          δ →
+                                        have r := lengthScale s m;
+                                        have Λ := gradientScale s α m;
+                                        have γ := s / 2 + α;
+                                        have U₀ := CellMap.initialProfile l m R K γ;
+                                        have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                                        have U := iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                                        have G := fun x => (gradientBlocksOfDerivative l m) (fderiv ℝ U x);
+                                        have C := cantorNested R r (CellCutoff.center m);
+                                        have X := NearComparison.X l m R K γ T ε μ;
+                                        have regular := fun x => ∀ (i : Fin m), x ≠ CellCutoff.center m i;
+                                        (∀ (x y : ModelMap.Vec3) (ξ ζ : EuclideanSpace ℝ (Fin m)),
+                                            regular x →
+                                              regular y →
+                                                ‖ξ‖ ≤ δ →
+                                                  ‖ζ‖ ≤ δ →
+                                                    ‖X ξ x - X ζ y‖ ^ 2 / c₁ ≤ (CellQuadratic.Q l m) (X ξ x - X ζ y)) →
+                                          (∀ (x : ModelMap.Vec3) (ξ : EuclideanSpace ℝ (Fin m)),
+                                              regular x → ‖ξ‖ ≤ δ → ‖X ξ x‖ ^ 2 / c₁ ≤ (CellQuadratic.Q l m) (X ξ x)) →
+                                            (∀ (x : ModelMap.Vec3) (ξ : EuclideanSpace ℝ (Fin m)),
+                                                regular x → ‖ξ‖ ≤ δ → ‖x‖ ≤ 4 * R → 1 / cLower ≤ ‖X ξ x‖) →
+                                              (∀ (x : ModelMap.Vec3) (ξ : EuclideanSpace ℝ (Fin m)),
+                                                  regular x →
+                                                    ‖ξ‖ ≤ δ →
+                                                      ∀ (b : ℝ),
+                                                        1 ≤ b →
+                                                          (∀ (i : Fin m), CellMap.rho R K γ i x ≤ b) →
+                                                            ‖X ξ x‖ ≤ cUpper * b) →
+                                                ∀ x ∈ Cᶜ,
+                                                  ∀ y ∈ Cᶜ,
+                                                    ‖G x - G y‖ ^ 2 / (8 * c₁) ≤ (CellQuadratic.Q l m) (G x - G y)
+CellMap.hasThreeDimensionalChart_cellIterationLiftedImage : ∀ (l m : ℕ) {s α R K T ε μ : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          have r := lengthScale s m;
+                          have Λ := gradientScale s α m;
+                          have γ := s / 2 + α;
+                          have U₀ := CellMap.initialProfile l m R K γ;
+                          have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                          have U := iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                          have J := liftedGradientImage U (cantorNested R r (CellCutoff.center m));
+                          ∀ X ∈ J, HasThreeDimensionalChart J X
+@liftedGradientImage_closed_and_secant : ∀ {l m : ℕ} {U : ModelMap.Vec3 → CellQuadratic.Target l m}
+  {C : Set ModelMap.Vec3},
+  IsClosed C →
+    ContDiffOn ℝ (↑⊤) U Cᶜ →
+      ∀ {η : ℝ},
+        η ≤ 1 / 2 →
+          (∀ x ∈ C, Tendsto (fun z => ‖(gradientBlocksOfDerivative l m) (fderiv ℝ U z)‖) (nhdsWithin x Cᶜ) atTop) →
+            (∀ x ∈ Cᶜ,
+                ∀ y ∈ Cᶜ,
+                  have Z :=
+                    (gradientBlocksOfDerivative l m) (fderiv ℝ U x) - (gradientBlocksOfDerivative l m) (fderiv ℝ U y);
+                  η * ‖Z‖ ^ 2 ≤ (CellQuadratic.Q l m) Z) →
+              IsClosed (liftedGradientImage U C) ∧
+                ∀ X ∈ liftedGradientImage U C, ∀ Y ∈ liftedGradientImage U C, η * ‖X - Y‖ ^ 2 ≤ (liftedQ l m) (X - Y)
+@exists_smooth_contactExtension_of_quadraticForm : ∀ {V : Type u_1} [inst : NormedAddCommGroup V]
+  [inst_1 : InnerProductSpace ℝ V] [inst_2 : FiniteDimensional ℝ V] [inst_3 : MeasurableSpace V] [BorelSpace V]
+  (μ : Measure V) [μ.IsAddHaarMeasure] (P : QuadraticForm ℝ V) {a : ℝ},
+  0 < a →
+    ∀ {K : Set V},
+      IsClosed K →
+        K.Nonempty →
+          (∀ x ∈ K, HasSmoothContactChart K x) →
+            (∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ^ 2 / a ≤ P (x - y)) →
+              have τ := extensionTau a ‖quadraticOperator P‖;
+              have σ := 1 / (10 * a);
+              have ν := σ / (1 + 2 * τ * σ);
+              have L := 1 / τ + ν;
+              0 < ν ∧
+                ν ≤ L ∧
+                  ∃ G,
+                    ContDiff ℝ (↑⊤) G ∧
+                      (∀ (x v : V),
+                          ν * ‖v‖ ^ 2 ≤ ((fderiv ℝ (fderiv ℝ G) x) v) v ∧
+                            ((fderiv ℝ (fderiv ℝ G) x) v) v ≤ L * ‖v‖ ^ 2) ∧
+                        ∀ x ∈ K, G x = P x ∧ fderiv ℝ G x = fderiv ℝ (⇑P) x
+@exists_smooth_quadratic_extension : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : InnerProductSpace ℝ V]
+  [inst_2 : FiniteDimensional ℝ V] (P : QuadraticForm ℝ V) {a : ℝ},
+  1 ≤ a →
+    ∀ {K : Set V},
+      IsClosed K →
+        K.Nonempty →
+          (∀ x ∈ K, HasSmoothContactChart K x) →
+            (∀ x ∈ K, ∀ y ∈ K, ‖x - y‖ ^ 2 / a ≤ P (x - y)) →
+              have τ := extensionTau a ‖quadraticOperator P‖;
+              have σ := 1 / (10 * a);
+              have ν := σ / (1 + 2 * τ * σ);
+              have L := 1 / τ + ν;
+              0 < ν ∧
+                ν ≤ L ∧
+                  ∃ G,
+                    ContDiff ℝ (↑⊤) G ∧
+                      (∀ (x v : V),
+                          ν * ‖v‖ ^ 2 ≤ ((fderiv ℝ (fderiv ℝ G) x) v) v ∧
+                            ((fderiv ℝ (fderiv ℝ G) x) v) v ≤ L * ‖v‖ ^ 2) ∧
+                        ∀ x ∈ K, G x = P x ∧ fderiv ℝ G x = fderiv ℝ (⇑P) x
+cellIterationLimit_pointwise_sharpness : ∀ (l m : ℕ) {s α R K T ε μ : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          have r := lengthScale s m;
+                          have Λ := gradientScale s α m;
+                          have γ := s / 2 + α;
+                          have U₀ := CellMap.initialProfile l m R K γ;
+                          have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                          ∀ x ∈ cantorNested R r (CellCutoff.center m),
+                            ¬DifferentiableAt ℝ (iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁) x ∧
+                              ∀ (θ C : ℝ),
+                                1 - α < θ →
+                                  0 ≤ C →
+                                    ¬∀ᶠ (y : EuclideanSpace ℝ (Fin 3)) in nhds x,
+                                        dist (iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁ y)
+                                            (iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁ x) ≤
+                                          C * dist y x ^ θ
+cellIterationLimit_oscillation : ∀ (l m : ℕ) {s α R K T ε μ : ℝ},
+  0 < s →
+    0 < α →
+      α < (1 - s) / 2 →
+        2 ≤ m →
+          8 ≤ R →
+            8 ≤ K →
+              1 / 2 ≤ T →
+                0 < ε →
+                  1 ≤ CellCutoff.transitionScale T ε →
+                    (∀ (i : Fin m), Function.Injective (CellMap.phi R i)) →
+                      40 * R * ↑m * lengthScale s m ≤ 1 →
+                        4 * K * CellCutoff.transitionScale T ε * (4 * R) ^ (s / 2 + α) ≤ gradientScale s α m →
+                          have r := lengthScale s m;
+                          have Λ := gradientScale s α m;
+                          have γ := s / 2 + α;
+                          have U₀ := CellMap.initialProfile l m R K γ;
+                          have U₁ := CellMap.firstReplacement l m R K γ T ε μ r Λ;
+                          have U := iterationLimit r (r * Λ) (CellCutoff.center m) U₀ U₁;
+                          have e := PiLp.single 2 0 1;
+                          have p := (5 * R / 2) • e;
+                          have q := (7 * R / 2) • e;
+                          have z := (3 * R) • e;
+                          have b := U p + U q - U z - U z;
+                          b ≠ 0 ∧
+                            ∀ x ∈ cantorNested R r (CellCutoff.center m),
+                              ∀ (k : ℕ),
+                                1 ≤ k → ∃ y ∈ ball x (4 * R * r ^ k), r ^ (↑k * (1 - α)) * ‖b‖ / 4 ≤ dist (U y) (U x)
+@exists_nested_cantor_probability : ∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]
+  [CompleteSpace V] {m : ℕ} [inst_3 : MeasurableSpace V] [BorelSpace V] (e : V),
+  ‖e‖ = 1 →
+    ∀ {s α R : ℝ},
+      0 < s →
+        α < (1 - s) / 2 →
+          2 ≤ m →
+            8 ≤ R →
+              40 * R * ↑m * lengthScale s m ≤ 1 →
+                ∃ μ,
+                  IsProbabilityMeasure μ ∧
+                    μ (cantorNested R (lengthScale s m) (iterationCenter e m))ᶜ = 0 ∧
+                      ∀ (x : V) (ρ : ℝ), 0 < ρ → μ (ball x ρ) ≤ ENNReal.ofReal (lengthScale s m ^ (-s) * ρ ^ s)
+@cantor_power_necessity : ∀ {n k m : ℕ} (hn : 3 ≤ n) {s R : ℝ},
+  0 < s →
+    s < 1 →
+      2 ≤ m →
+        8 ≤ R →
+          40 * R * ↑m * lengthScale s m ≤ 1 →
+            ∀ {w : Euclidean n → Euclidean k} {α c d₀ q : ℝ},
+              0 < α →
+                1 ≤ c →
+                  0 < d₀ →
+                    d₀ < 1 →
+                      1 ≤ q →
+                        MemW2p (ENNReal.ofReal q) (ball 0 2) w →
+                          have e := PiLp.single 2 2 1;
+                          have C := cantorNested R (lengthScale s m) (iterationCenter e m);
+                          ContDiffOn ℝ 1 w (ball 0 2 \ firstThree hn ⁻¹' C) →
+                            (∀ x ∈ ball 0 2,
+                                have r := infDist (firstThree hn x) C;
+                                0 < r →
+                                  r ≤ d₀ →
+                                    1 / (c * r ^ α) ≤ ‖gradientMatrix (fderiv ℝ w x)‖ ∧
+                                      ‖gradientMatrix (fderiv ℝ w x)‖ ≤ c / r ^ α) →
+                              q < (3 - s) / (1 + α) ∧ (q = 2 → s + 2 * α < 1)

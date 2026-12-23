@@ -1,0 +1,1 @@
+PASS 177 project modules, 114 manuscript index entries, 206 Lean source files, zero proof placeholders.

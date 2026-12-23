@@ -1,0 +1,3 @@
+'_private.scripts.CheckIteration.0.IterationAudit.checked_iteration' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

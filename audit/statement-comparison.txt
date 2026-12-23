@@ -1,0 +1,18 @@
+FatSingularSets.exists_fat_singular_minimizer canonical types match; Solution axioms: ['propext', 'Classical.choice', 'Quot.sound']
+FatSingularSets.singular_set_dimension_supremum canonical types match; Solution axioms: ['propext', 'Classical.choice', 'Quot.sound']
+FatSingularSets.gradientMatrix canonical definitions match
+FatSingularSets.HasW1pZeroGradient canonical definitions match
+FatSingularSets.HasLocalW12Gradient canonical definitions match
+FatSingularSets.IsUniqueDirichletMinimizer canonical definitions match
+FatSingularSets.IsUniformlyConvexIntegrand canonical definitions match
+FatSingularSets.regularSet canonical definitions match
+FatSingularSets.Euclidean canonical definitions match
+FatSingularSets.singularSet canonical definitions match
+FatSingularSets.HasWeakFDerivOn canonical definitions match
+FatSingularSets.GradientMatrix canonical definitions match
+FatSingularSets.MemW2p canonical definitions match
+FatSingularSets.IsLocalMinimizer canonical definitions match
+FatSingularSets.HasW1pGradient canonical definitions match
+FatSingularSets.firstThree canonical definitions match
+FatSingularSets.energy canonical definitions match
+FatSingularSets.SmoothCompactlySupportedIn canonical definitions match

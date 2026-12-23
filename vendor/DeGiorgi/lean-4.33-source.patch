@@ -1,0 +1,643 @@
+diff --git a/DeGiorgi/BallExtension/ApproximationControl.lean b/DeGiorgi/BallExtension/ApproximationControl.lean
+index f68633e..7e27610 100644
+--- a/DeGiorgi/BallExtension/ApproximationControl.lean
++++ b/DeGiorgi/BallExtension/ApproximationControl.lean
+@@ -221,7 +221,7 @@ lemma tendsto_measure_unitBallBadAnnulusOne :
+   have hsphere_zero : volume (Metric.sphere (0 : E) 1) = 0 := by
+     simpa using (Measure.addHaar_sphere (μ := (volume : Measure E)) (x := (0 : E)) 1)
+   rw [iInter_unitBallBadAnnulusOne_eq_sphere (d := d), hsphere_zero] at h
+-  simpa using h
++  exact h
+ 
+ lemma tendsto_measure_unitBallBadAnnulusTwo :
+     Tendsto (fun n => volume (unitBallBadAnnulusTwo (d := d) (unitBallApproxEps n)))
+@@ -236,7 +236,7 @@ lemma tendsto_measure_unitBallBadAnnulusTwo :
+   have hsphere_zero : volume (Metric.sphere (0 : E) 2) = 0 := by
+     simpa using (Measure.addHaar_sphere (μ := (volume : Measure E)) (x := (0 : E)) 2)
+   rw [iInter_unitBallBadAnnulusTwo_eq_sphere (d := d), hsphere_zero] at h
+-  simpa using h
++  exact h
+ 
+ omit [NeZero d] in
+ lemma tendsto_smoothUnitBallExtensionApprox_pointwise
+diff --git a/DeGiorgi/BallExtension/RoughInput.lean b/DeGiorgi/BallExtension/RoughInput.lean
+index b94d4ab..09211eb 100644
+--- a/DeGiorgi/BallExtension/RoughInput.lean
++++ b/DeGiorgi/BallExtension/RoughInput.lean
+@@ -291,8 +291,7 @@ lemma contDiffOn_unitBallShellFormula
+   have hinv :
+       ContDiffOn ℝ 1 (fun x : E => EuclideanGeometry.inversion (0 : E) 1 x)
+         (unitBallOuterShell (d := d)) := by
+-    simpa using
+-      (contDiffOn_const.inversion contDiffOn_const contDiffOn_id
++    exact (contDiffOn_const.inversion contDiffOn_const contDiffOn_id
+         (fun x hx => by
+           have hx0 : 0 < ‖x‖ := by linarith [hx.1]
+           have hxne_norm : ‖x‖ ≠ 0 := ne_of_gt hx0
+@@ -788,8 +787,7 @@ private theorem measurable_unitBallRetraction :
+ omit [NeZero d] in
+ private theorem measurable_unitBallCutoff :
+     Measurable (unitBallCutoff (d := d)) := by
+-  simpa [unitBallCutoff] using
+-    (measurable_const.min ((measurable_const.sub measurable_norm).max measurable_const))
++  exact measurable_const.min ((measurable_const.sub measurable_norm).max measurable_const)
+ 
+ omit [NeZero d] in
+ theorem measurable_unitBallExtension
+diff --git a/DeGiorgi/BallExtension/SmoothApproximation.lean b/DeGiorgi/BallExtension/SmoothApproximation.lean
+index f17b93e..3bed682 100644
+--- a/DeGiorgi/BallExtension/SmoothApproximation.lean
++++ b/DeGiorgi/BallExtension/SmoothApproximation.lean
+@@ -280,7 +280,9 @@ private theorem exists_gradApply_error_bound_badAnnulusOne
+       have hγ_eq :
+           fderiv ℝ (fun y => 1 - sphereOneBlend (d := d) ε y) x =
+             -fderiv ℝ (sphereOneBlend (d := d) ε) x := by
+-        simpa using ((hasFDerivAt_const (1 : ℝ) x).sub hβ_diff.hasFDerivAt).fderiv
++        have h := ((hasFDerivAt_const (1 : ℝ) x).sub hβ_diff.hasFDerivAt).fderiv
++        rw [zero_sub] at h
++        exact h
+       rw [hγ_eq, norm_neg]
+       exact hβ_fderiv
+     have hEq :
+@@ -431,7 +433,9 @@ private theorem exists_gradApply_error_bound_badAnnulusTwo
+       have hβm1_eq :
+           fderiv ℝ (fun y => sphereTwoBlend (d := d) ε y - 1) x =
+             fderiv ℝ (sphereTwoBlend (d := d) ε) x := by
+-        simpa using (hβ_diff.hasFDerivAt.sub (hasFDerivAt_const (1 : ℝ) x)).fderiv
++        have h := (hβ_diff.hasFDerivAt.sub (hasFDerivAt_const (1 : ℝ) x)).fderiv
++        rw [sub_zero] at h
++        exact h
+       rw [hβm1_eq]
+       exact hβ_fderiv
+     have hβm1_diff : DifferentiableAt ℝ (fun y => sphereTwoBlend (d := d) ε y - 1) x := by
+@@ -1312,8 +1316,7 @@ theorem smooth_input_unitBallExtension_smoothing
+     have hΦ_tendsto_grad :=
+       tendsto_eLpNorm_fderiv_smoothUnitBallExtensionApprox_sub_exactGradApply (d := d) hp hψ_smooth
+     exact hasWeakPartials_of_global_smoothApprox (d := d) hp huExt_memLp hGψ_memLp
+-      hΦ_smooth hΦ_cpt hΦ_tendsto_fun (fun i => by
+-        convert hΦ_tendsto_grad i using 2)
++      hΦ_smooth hΦ_cpt hΦ_tendsto_fun hΦ_tendsto_grad
+   let hwExt : MemW1pWitness (ENNReal.ofReal p)
+       (unitBallExtension (d := d) ψ) Set.univ :=
+     { memLp := by rw [Measure.restrict_univ]; exact huExt_memLp
+@@ -1490,9 +1493,8 @@ theorem weakGrad_component_cauchy_bound
+       hΦ_smooth_ψ hΦ_cpt_ψ
+       (tendsto_eLpNorm_smoothUnitBallExtensionApprox_sub_unitBallExtension
+         (d := d) hp hψ_smooth)
+-      (fun j => by
+-        convert tendsto_eLpNorm_fderiv_smoothUnitBallExtensionApprox_sub_exactGradApply
+-          (d := d) hp hψ_smooth j using 2) i
++      (tendsto_eLpNorm_fderiv_smoothUnitBallExtensionApprox_sub_exactGradApply
++          (d := d) hp hψ_smooth) i
+   have hGdiff_loc : LocallyIntegrable (fun x => G₁ x i - G₂ x i)
+       (volume.restrict Set.univ) := by
+     rw [Measure.restrict_univ]
+diff --git a/DeGiorgi/BallExtension/SmoothCore.lean b/DeGiorgi/BallExtension/SmoothCore.lean
+index cca0f57..882d2db 100644
+--- a/DeGiorgi/BallExtension/SmoothCore.lean
++++ b/DeGiorgi/BallExtension/SmoothCore.lean
+@@ -143,8 +143,8 @@ lemma sphereOneBlend_fderiv_bound {ε : ℝ} (hε : 0 < ε) (x : E) :
+   have hEq :
+       fderiv ℝ (sphereOneBlend (d := d) ε) x =
+         -(fderiv ℝ (myCutoff (0 : E) (1 - ε) (1 + ε)) x) := by
+-    simpa [sphereOneBlend] using
+-      (fderiv_const_sub (𝕜 := ℝ) (f := myCutoff (0 : E) (1 - ε) (1 + ε)) (c := (1 : ℝ)) (x := x))
++    exact fderiv_const_sub (𝕜 := ℝ) (f := myCutoff (0 : E) (1 - ε) (1 + ε))
++      (c := (1 : ℝ)) (x := x)
+   calc
+     ‖fderiv ℝ (sphereOneBlend (d := d) ε) x‖
+         = ‖fderiv ℝ (myCutoff (0 : E) (1 - ε) (1 + ε)) x‖ := by
+@@ -159,7 +159,8 @@ lemma sphereTwoBlend_fderiv_bound {ε : ℝ} (hε : 0 < ε) (x : E) :
+       ‖fderiv ℝ (myCutoff (0 : E) (2 - ε) (2 + ε)) x‖ ≤ ↑Mst * ((2 + ε) - (2 - ε))⁻¹ :=
+     myCutoff_fderiv_bound (d := d) (x₀ := (0 : E)) (r := 2 - ε) (R := 2 + ε) (by linarith) x
+   have hden : ((2 + ε) - (2 - ε))⁻¹ = (ε + ε)⁻¹ := by ring_nf
+-  simpa [sphereTwoBlend, hden] using hcut
++  rw [← hden]
++  exact hcut
+ 
+ omit [NeZero d] in
+ lemma norm_fderiv_mul_le
+@@ -170,7 +171,7 @@ lemma norm_fderiv_mul_le
+   have hfg :
+       fderiv ℝ (fun y => f y * g y) x =
+         f x • fderiv ℝ g x + g x • fderiv ℝ f x := by
+-    simpa using (hf.hasFDerivAt.mul hg.hasFDerivAt).fderiv
++    exact (hf.hasFDerivAt.mul hg.hasFDerivAt).fderiv
+   calc
+     ‖fderiv ℝ (fun y => f y * g y) x‖
+         = ‖f x • fderiv ℝ g x + g x • fderiv ℝ f x‖ := by rw [hfg]
+diff --git a/DeGiorgi/BallExtensionEstimates.lean b/DeGiorgi/BallExtensionEstimates.lean
+index f0eab68..483699f 100644
+--- a/DeGiorgi/BallExtensionEstimates.lean
++++ b/DeGiorgi/BallExtensionEstimates.lean
+@@ -47,10 +47,7 @@ private theorem cauchy_Lp_component_limit
+       (fun n => hG_comp_memLp n i) (hG_comp_cauchy i)
+   choose g_i hg_i_memLp hg_i_tendsto using hcomp_limit
+   -- Assemble vector limit: Gext x = (g_0 x, g_1 x, ..., g_{d-1} x) as EuclideanSpace
+-  refine ⟨fun x => EuclideanSpace.equiv (ι := Fin d) ℝ |>.symm (fun i => g_i i x),
+-    fun i => ?_, fun i => ?_⟩
+-  · convert hg_i_memLp i using 1
+-  · convert hg_i_tendsto i using 2
++  exact ⟨fun x => WithLp.toLp 2 (fun i => g_i i x), hg_i_memLp, hg_i_tendsto⟩
+ 
+ omit [NeZero d] in
+ private theorem aestronglyMeasurable_euclidean_of_components
+@@ -563,8 +560,7 @@ theorem exists_smooth_global_approx_of_unitBallExtension
+                             ext x
+                             simp
+                     _ = eLpNorm (fun x => G n x - Gext x) (ENNReal.ofReal p) volume := by
+-                          simpa only using
+-                            (eLpNorm_neg (f := fun x => G n x - Gext x)
++                          exact (eLpNorm_neg (f := fun x => G n x - Gext x)
+                               (p := ENNReal.ofReal p) (μ := volume))
+                 simp [hneg_eq]
+         refine tendsto_of_tendsto_of_tendsto_of_le_of_le ?_ ?_
+@@ -576,8 +572,7 @@ theorem exists_smooth_global_approx_of_unitBallExtension
+                   eLpNorm Gext (ENNReal.ofReal p) volume -
+                     eLpNorm (fun x => G n x - Gext x) (ENNReal.ofReal p) volume)
+                 atTop (nhds (eLpNorm Gext (ENNReal.ofReal p) volume - 0)) := by
+-              simpa using
+-                (((ENNReal.continuous_sub_left hGext_memLp_vec.eLpNorm_ne_top).tendsto 0).comp
++              exact (((ENNReal.continuous_sub_left hGext_memLp_vec.eLpNorm_ne_top).tendsto 0).comp
+                   hG_tendsto)
+           simpa using hsub
+         · have hadd :
+@@ -666,8 +661,7 @@ theorem exists_smooth_global_approx_of_unitBallExtension
+                             ext x
+                             ring
+                     _ = eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) μB := by
+-                          simpa only using
+-                            (eLpNorm_neg (f := fun x => ψ n x - u x)
++                          exact (eLpNorm_neg (f := fun x => ψ n x - u x)
+                               (p := ENNReal.ofReal p) (μ := μB))
+                 simp [hneg_eq]
+         -- Squeeze: eLpNorm(u) - eLpNorm(ψ n - u) ≤ eLpNorm(ψ n) ≤ eLpNorm(ψ n - u) + eLpNorm(u)
+@@ -685,8 +679,7 @@ theorem exists_smooth_global_approx_of_unitBallExtension
+                   eLpNorm u (ENNReal.ofReal p) μB -
+                     eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) μB)
+                 atTop (nhds (eLpNorm u (ENNReal.ofReal p) μB - 0)) := by
+-              simpa using
+-                (((ENNReal.continuous_sub_left hw.memLp.eLpNorm_ne_top).tendsto 0).comp hψ_fun)
++              exact (((ENNReal.continuous_sub_left hw.memLp.eLpNorm_ne_top).tendsto 0).comp hψ_fun)
+           simpa using hsub
+         · have hadd :
+               Tendsto
+@@ -792,8 +785,7 @@ theorem exists_smooth_global_approx_of_unitBallExtension
+                               ext x
+                               simp
+                       _ = eLpNorm (fun x => gradVec n x - hw.weakGrad x) (ENNReal.ofReal p) μB := by
+-                            simpa only using
+-                              (eLpNorm_neg (f := fun x => gradVec n x - hw.weakGrad x)
++                            exact (eLpNorm_neg (f := fun x => gradVec n x - hw.weakGrad x)
+                                 (p := ENNReal.ofReal p) (μ := μB))
+                   simp [hneg_eq]
+           refine tendsto_of_tendsto_of_tendsto_of_le_of_le ?_ ?_
+@@ -810,8 +802,7 @@ theorem exists_smooth_global_approx_of_unitBallExtension
+                     eLpNorm hw.weakGrad (ENNReal.ofReal p) μB -
+                       eLpNorm (fun x => gradVec n x - hw.weakGrad x) (ENNReal.ofReal p) μB)
+                   atTop (nhds (eLpNorm hw.weakGrad (ENNReal.ofReal p) μB - 0)) := by
+-                simpa using
+-                  (((ENNReal.continuous_sub_left hweakGrad_memLp_vec.eLpNorm_ne_top).tendsto 0).comp
++                exact (((ENNReal.continuous_sub_left hweakGrad_memLp_vec.eLpNorm_ne_top).tendsto 0).comp
+                     hgradVec_tendsto)
+             simpa using hsub
+           · have hadd :
+diff --git a/DeGiorgi/Poincare.lean b/DeGiorgi/Poincare.lean
+index e2bcccf..11e3ef9 100644
+--- a/DeGiorgi/Poincare.lean
++++ b/DeGiorgi/Poincare.lean
+@@ -1400,7 +1400,7 @@ theorem poincare_smooth_unitBall
+     have h1 : ContDiff ℝ 1 u := hu.of_le (by norm_num)
+     have hcont_fderiv : Continuous (fderiv ℝ u) := h1.continuous_fderiv (by norm_num)
+     have hg_cont : Continuous g := by
+-      simpa [g] using (continuous_norm.comp hcont_fderiv)
++      simpa only [g, Function.comp_def] using (continuous_norm.comp hcont_fderiv)
+     obtain ⟨z₀, hz₀_mem, hz₀_max⟩ :=
+       (isCompact_closedBall (0 : E) 1).exists_isMaxOn
+         (Metric.nonempty_closedBall.mpr (le_of_lt one_pos)) hg_cont.continuousOn
+@@ -1539,7 +1539,7 @@ theorem poincare_smooth_unitBall
+       rw [integrable_prod_iff hF_aesm]
+       constructor
+       · filter_upwards [ae_restrict_mem measurableSet_ball] with x hx
+-        simpa [mul_comm] using
++        simpa [IntegrableOn, mul_comm] using
+           (hK_int x hx).mul_continuousOn_of_subset hgpow_cont.continuousOn
+             measurableSet_ball (isCompact_closedBall (0 : E) 1)
+             Metric.ball_subset_closedBall
+@@ -1547,8 +1547,8 @@ theorem poincare_smooth_unitBall
+             ∀ᵐ x ∂(volume.restrict B).restrict Set.univ,
+               ‖∫ y in B, ‖|g y| ^ p * K (x - y)‖ ∂volume‖ ≤ Cg ^ p * M := by
+           filter_upwards [show ∀ᵐ x ∂(volume.restrict B).restrict Set.univ, x ∈ B by
+-            simpa [Measure.restrict_univ] using
+-              (ae_restrict_mem (μ := volume) measurableSet_ball)] with x hx
++            simpa only [Measure.restrict_univ] using
++              (ae_restrict_mem (μ := volume) (show MeasurableSet B from measurableSet_ball))] with x hx
+           have hslice_int : IntegrableOn (fun y => |g y| ^ p * K (x - y)) B volume := by
+             simpa [mul_comm] using
+               (hK_int x hx).mul_continuousOn_of_subset hgpow_cont.continuousOn
+@@ -1626,8 +1626,8 @@ theorem poincare_smooth_unitBall
+       have hhpow_bdd :
+           ∀ᵐ x ∂(volume.restrict B).restrict Set.univ, ‖|h x| ^ p‖ ≤ (Cg * M) ^ p := by
+         filter_upwards [show ∀ᵐ x ∂(volume.restrict B).restrict Set.univ, x ∈ B by
+-          simpa [Measure.restrict_univ] using
+-            (ae_restrict_mem (μ := volume) measurableSet_ball)] with x hx
++          simpa only [Measure.restrict_univ] using
++            (ae_restrict_mem (μ := volume) (show MeasurableSet B from measurableSet_ball))] with x hx
+         rw [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _),
+           abs_of_nonneg (hh_nonneg x)]
+         exact Real.rpow_le_rpow (hh_nonneg x) (hh_bound x hx) hp_nonneg
+@@ -1685,7 +1685,7 @@ theorem poincare_smooth_unitBall
+           refine hinner_int.congr ?_
+           filter_upwards with y
+           exact hpull y
+-        · simpa [mul_comm] using hgpow_int.mul_const M
++        · simpa [IntegrableOn, mul_comm] using hgpow_int.mul_const M
+         · exact measurableSet_ball
+         · intro y hy
+           apply mul_le_mul_of_nonneg_left (hK_L1_swap y hy)
+diff --git a/DeGiorgi/SobolevPoincare.lean b/DeGiorgi/SobolevPoincare.lean
+index ad722dd..afd797d 100644
+--- a/DeGiorgi/SobolevPoincare.lean
++++ b/DeGiorgi/SobolevPoincare.lean
+@@ -368,7 +368,7 @@ private theorem poincare_unitBall_W1p
+       atTop (nhds 0) :=
+     tendsto_of_tendsto_of_tendsto_of_le_of_le'
+       tendsto_const_nhds hψ_fn
+-      (Eventually.of_forall fun _ => zero_le _)
++      (Eventually.of_forall fun _ => zero_le)
+       (Eventually.of_forall h_mean_le)
+   -- === Triangle inequality for each n ===
+   -- u - ⨍u = -(ψ_n-u) + (ψ_n-⨍ψ_n) + ⨍(ψ_n-u)
+diff --git a/DeGiorgi/SobolevSpace/Approximation.lean b/DeGiorgi/SobolevSpace/Approximation.lean
+index 641c786..f2304bb 100644
+--- a/DeGiorgi/SobolevSpace/Approximation.lean
++++ b/DeGiorgi/SobolevSpace/Approximation.lean
+@@ -841,13 +841,12 @@ private theorem tendsto_eLpNorm_normedConvolution_sub
+         eLpNorm (fun x => g x - f x) (ENNReal.ofReal p) volume ≤
+       (ENNReal.ofReal (εr / 3) + ENNReal.ofReal (εr / 3)) + ENNReal.ofReal (εr / 3) := by
+     have hfg' : eLpNorm (fun x => f x - g x) (ENNReal.ofReal p) volume ≤ ENNReal.ofReal (εr / 3) := by
+-      simpa [sub_eq_add_neg, add_comm] using hfg
++      exact hfg
+     have hgf' : eLpNorm (fun x => g x - f x) (ENNReal.ofReal p) volume ≤ ENNReal.ofReal (εr / 3) := by
+       have hEq :
+           eLpNorm (fun x => f x - g x) (ENNReal.ofReal p) volume =
+             eLpNorm (fun x => g x - f x) (ENNReal.ofReal p) volume := by
+-        simpa [sub_eq_add_neg] using
+-          (eLpNorm_sub_comm (fun x => f x) (fun x => g x) (ENNReal.ofReal p) volume)
++        exact eLpNorm_sub_comm f g (ENNReal.ofReal p) volume
+       rw [← hEq]
+       exact hfg'
+     have hfirst_le :
+@@ -964,8 +963,8 @@ private theorem convolution_fderiv_eq_convolution_weakPartial_univ
+   let T : Homeomorph E E := (Homeomorph.neg E).trans (Homeomorph.addLeft x)
+   let ψ : E → ℝ := φ ∘ T
+   have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := by
+-    simpa [ψ, T, Function.comp, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+-      hφ_smooth.comp (contDiff_const.add contDiff_id.neg)
++    change ContDiff ℝ (⊤ : ℕ∞) (φ ∘ fun t : E => x + -t)
++    exact hφ_smooth.comp (contDiff_const.add contDiff_id.neg)
+   have hψ_compact : HasCompactSupport ψ := by
+     simpa [ψ, T, Function.comp] using hφ_compact.comp_homeomorph T
+   have key := hweak ψ hψ_smooth hψ_compact (by simp)
+@@ -977,10 +976,13 @@ private theorem convolution_fderiv_eq_convolution_weakPartial_univ
+     have hfd :
+         HasFDerivAt ψ
+           (((fderiv ℝ φ (x + -t)).comp ((0 : E →L[ℝ] E) - 1)) : E →L[ℝ] ℝ) t := by
+-      simpa [ψ, T, Function.comp, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+-        ((hφ_smooth.differentiable
+-            (show (((⊤ : ℕ∞) : WithTop ℕ∞)) ≠ 0 by simp) (x + -t)).hasFDerivAt.comp t
+-          ((hasFDerivAt_const x t).add (hasFDerivAt_id t).neg))
++      have ha : HasFDerivAt (fun z : E => x + -z) ((0 : E →L[ℝ] E) - 1) t := by
++        have hb : HasFDerivAt (fun z : E => x + -z)
++            (0 + -(ContinuousLinearMap.id ℝ E)) t :=
++          (hasFDerivAt_const x t).add (hasFDerivAt_id t).neg
++        exact hb.congr_fderiv (by ext z; simp)
++      have h := (hφ_smooth.differentiable (by simp) (x + -t)).hasFDerivAt.comp t ha
++      exact h
+     calc
+       (fderiv ℝ ψ t) (EuclideanSpace.single i 1)
+         = (((fderiv ℝ φ (x + -t)).comp ((0 : E →L[ℝ] E) - 1))
+@@ -1299,7 +1301,8 @@ theorem exists_smooth_W1p_approx_of_supportedWitness
+       let ψ : E → ℝ := fun x => χ x * φ x
+       have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := hχ_smooth.mul hφ_smooth
+       have hψ_compact : HasCompactSupport ψ := by
+-        simpa [ψ] using hχ_compact.mul_right (f' := φ)
++        change HasCompactSupport (χ * φ)
++        exact hχ_compact.mul_right (f' := φ)
+       have hψ_sub : tsupport ψ ⊆ Ω := (tsupport_smul_subset_left χ φ).trans hχ_sub
+       have key := hw.isWeakGrad i ψ hψ_smooth hψ_compact hψ_sub
+       let ei : E := EuclideanSpace.single i 1
+@@ -1391,11 +1394,11 @@ theorem exists_smooth_W1p_approx_of_supportedWitness
+         Tendsto
+           (fun n => eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) volume)
+           atTop (nhds 0) := by
+-      simpa [ψ] using hφ_fun.comp (tendsto_add_atTop_nat N)
++      exact hφ_fun.comp (tendsto_add_atTop_nat N)
+     have hψ_fun_nonneg :
+         ∀ n,
+           (0 : ℝ≥0∞) ≤ eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) (volume.restrict Ω) :=
+-      fun n => zero_le _
++      fun _ => zero_le
+     have hψ_fun_bound :
+         ∀ n,
+           eLpNorm (fun x => ψ n x - u x) (ENNReal.ofReal p) (volume.restrict Ω) ≤
+@@ -1412,14 +1415,14 @@ theorem exists_smooth_W1p_approx_of_supportedWitness
+               (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
+               (ENNReal.ofReal p) volume)
+           atTop (nhds 0) := by
+-      simpa [ψ] using (hφ_grad i).comp (tendsto_add_atTop_nat N)
++      exact (hφ_grad i).comp (tendsto_add_atTop_nat N)
+     have hψ_grad_nonneg :
+         ∀ n,
+           (0 : ℝ≥0∞) ≤
+             eLpNorm
+               (fun x => (fderiv ℝ (ψ n) x) (EuclideanSpace.single i 1) - hw.weakGrad x i)
+               (ENNReal.ofReal p) (volume.restrict Ω) :=
+-      fun n => zero_le _
++      fun _ => zero_le
+     have hψ_grad_bound :
+         ∀ n,
+           eLpNorm
+diff --git a/DeGiorgi/SobolevSpace/WeakDerivatives.lean b/DeGiorgi/SobolevSpace/WeakDerivatives.lean
+index 6272420..723e299 100644
+--- a/DeGiorgi/SobolevSpace/WeakDerivatives.lean
++++ b/DeGiorgi/SobolevSpace/WeakDerivatives.lean
+@@ -358,7 +358,8 @@ theorem HasWeakPartialDeriv.of_eLpNormApprox_p
+           fun n => (∫ x in Ω, f x * dφ x) + ∫ x, dφ x * (ψ n x - f x) ∂μ := by
+       funext n
+       have hfi : Integrable (fun x => f x * dφ x) μ := by
+-        simpa [mul_comm] using hdφ_memLp.integrable_mul hf_memLp
++        change Integrable (f * dφ) μ
++        simpa only [mul_comm] using hdφ_memLp.integrable_mul hf_memLp
+       have hdi : Integrable (fun x => dφ x * (ψ n x - f x)) μ :=
+         hdφ_memLp.integrable_mul (hψ_fun_memLp n)
+       calc
+@@ -378,7 +379,8 @@ theorem HasWeakPartialDeriv.of_eLpNormApprox_p
+           fun n => -(∫ x in Ω, g x * φ x) - ∫ x, φ x * (gψ n x - g x) ∂μ := by
+       funext n
+       have hgi : Integrable (fun x => g x * φ x) μ := by
+-        simpa [mul_comm] using hφ_memLp.integrable_mul hg_memLp
++        change Integrable (g * φ) μ
++        simpa only [mul_comm] using hφ_memLp.integrable_mul hg_memLp
+       have hdi : Integrable (fun x => φ x * (gψ n x - g x)) μ :=
+         hφ_memLp.integrable_mul (hψ_grad_memLp n)
+       have : ∫ x, gψ n x * φ x ∂μ =
+diff --git a/DeGiorgi/SobolevSpace/Witnesses.lean b/DeGiorgi/SobolevSpace/Witnesses.lean
+index 5298ebc..72b2232 100644
+--- a/DeGiorgi/SobolevSpace/Witnesses.lean
++++ b/DeGiorgi/SobolevSpace/Witnesses.lean
+@@ -97,7 +97,8 @@ noncomputable def MemW1pWitness.add
+   weakGrad := fun x => hu.weakGrad x + hv.weakGrad x
+   weakGrad_component_memLp := by
+     intro i
+-    simpa using (hu.weakGrad_component_memLp i).add (hv.weakGrad_component_memLp i)
++    change MemLp ((fun x => hu.weakGrad x i) + (fun x => hv.weakGrad x i)) 2 (volume.restrict Ω)
++    exact (hu.weakGrad_component_memLp i).add (hv.weakGrad_component_memLp i)
+   isWeakGrad := by
+     intro i φ hφ hφ_supp hφ_sub
+     let ei : E := EuclideanSpace.single i (1 : ℝ)
+@@ -272,7 +273,7 @@ noncomputable def MemW1pWitness.mul_smooth_bounded_p
+             _ ≤ C₁ * ‖u x‖ := by
+                   gcongr
+                   exact hη_grad_bound x
+-    simpa using hfirst.add hsecond
++    exact hfirst.add hsecond
+   isWeakGrad := by
+     intro i
+     simpa using HasWeakPartialDeriv.mul_smooth hΩ
+@@ -372,7 +373,7 @@ theorem MemW01p.add
+               eLpNorm (fun x => φv n x - v x) 2 (volume.restrict Ω))
+           atTop (nhds (0 + 0)) :=
+       hφu_fun.add hφv_fun
+-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun n => zero_le _) hupper
++    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ => zero_le) hupper
+     simpa using hsum
+   · intro i
+     have hupper :
+@@ -436,7 +437,7 @@ theorem MemW01p.add
+                 2 (volume.restrict Ω))
+           atTop (nhds (0 + 0)) :=
+       (hφu_grad i).add (hφv_grad i)
+-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun n => zero_le _) hupper
++    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ?_ (fun _ => zero_le) hupper
+     simpa using hsum
+ 
+ /-- `H₀¹(Ω)` is closed under scalar multiplication. -/
+@@ -450,7 +451,8 @@ theorem MemW01p.smul
+   · intro n
+     simpa [smul_eq_mul] using (contDiff_const.mul (hφ_smooth n))
+   · intro n
+-    simpa [Pi.smul_apply, smul_eq_mul] using (hφ_compact n).smul_left (f := fun _ : E => c)
++    change HasCompactSupport ((fun _ : E => c) * φ n)
++    exact (hφ_compact n).smul_left (f := fun _ : E => c)
+   · intro n
+     simpa [Pi.smul_apply, smul_eq_mul] using
+       (tsupport_smul_subset_right (fun _ : E => c) (φ n)).trans (hφ_sub n)
+@@ -504,7 +506,8 @@ theorem MemW01p.smul
+               (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1) - hwu.weakGrad x i) := by
+         ext x
+         have hfd : fderiv ℝ (fun y => c * φ n y) x = c • fderiv ℝ (φ n) x := by
+-          simpa [smul_eq_mul] using congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := φ n) c) x
++          change fderiv ℝ (c • φ n) x = c • fderiv ℝ (φ n) x
++          exact congrFun (fderiv_const_smul_field (𝕜 := ℝ) (f := φ n) c) x
+         simp [MemW1pWitness.smul, Pi.smul_apply, smul_eq_mul, hfd]
+         ring
+       rw [hfun, eLpNorm_const_smul]
+diff --git a/DeGiorgi/UnitBallApproximationCore/Approximation.lean b/DeGiorgi/UnitBallApproximationCore/Approximation.lean
+index 1de5276..ce64b7f 100644
+--- a/DeGiorgi/UnitBallApproximationCore/Approximation.lean
++++ b/DeGiorgi/UnitBallApproximationCore/Approximation.lean
+@@ -249,11 +249,11 @@ private theorem exists_unitBallDilate_close_of_memLp
+         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
+           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left
+           Measure.restrict_le_self.absolutelyContinuous
+-    simpa using hfg_mem.1.comp_quasiMeasurePreserving hqmp
++    exact hfg_mem.1.comp_quasiMeasurePreserving hqmp
+   have hb_aesm : AEStronglyMeasurable b μB := by
+     dsimp [b, DeGiorgi.unitBallDilate]
+     have hdil_cont : Continuous (fun x : E => g (lam⁻¹ • x)) := by
+-      simpa using hg_cont.comp (by fun_prop)
++      exact hg_cont.comp (continuous_const_smul _)
+     exact hdil_cont.aestronglyMeasurable.sub hg_cont.aestronglyMeasurable
+   have hc_aesm : AEStronglyMeasurable c μB := by
+     dsimp [c]
+@@ -554,11 +554,11 @@ private theorem exists_delta_unitBallDilate_close_of_memLp
+         (MeasureTheory.Measure.quasiMeasurePreserving_smul (μ := volume) (r := lam⁻¹)
+           (inv_ne_zero (ne_of_gt hlam_pos))).mono_left
+           Measure.restrict_le_self.absolutelyContinuous
+-    simpa using hfg_mem.1.comp_quasiMeasurePreserving hqmp
++    exact hfg_mem.1.comp_quasiMeasurePreserving hqmp
+   have hb_aesm : AEStronglyMeasurable b μB := by
+     dsimp [b, DeGiorgi.unitBallDilate]
+     have hdil_cont : Continuous (fun x : E => g (lam⁻¹ • x)) := by
+-      simpa using hg_cont.comp (by fun_prop)
++      exact hg_cont.comp (continuous_const_smul _)
+     exact hdil_cont.aestronglyMeasurable.sub hg_cont.aestronglyMeasurable
+   have hc_aesm : AEStronglyMeasurable c μB := by
+     dsimp [c]
+@@ -807,7 +807,7 @@ private theorem exists_delta_unitBallDilate_scaled_close_of_memLp
+           Measure.restrict_le_self.absolutelyContinuous
+     have hdil0_aesm : AEStronglyMeasurable (fun x => DeGiorgi.unitBallDilate (d := d) lam f0 x) μB := by
+       dsimp [DeGiorgi.unitBallDilate]
+-      simpa using hf0.aestronglyMeasurable.comp_quasiMeasurePreserving hqmp
++      exact hf0.aestronglyMeasurable.comp_quasiMeasurePreserving hqmp
+     exact hdil0_aesm.congr hEqAe.symm
+   have hcoeff_inv_le_one : ENNReal.ofReal lam⁻¹ ≤ 1 := by
+     simpa using
+@@ -1354,7 +1354,8 @@ theorem exists_smooth_W1p_approx_on_unitBall
+     have h_eps_tendsto_real : Tendsto eps atTop (nhds (0 : ℝ)) := by
+       simpa [eps] using h_eps_tendsto_real'
+     have h_eps_tendsto : Tendsto (fun n => ENNReal.ofReal (eps n)) atTop (nhds 0) := by
+-      simpa using (ENNReal.continuous_ofReal.tendsto (0 : ℝ)).comp h_eps_tendsto_real
++      simpa only [Function.comp_def, ENNReal.ofReal_zero] using
++        (ENNReal.continuous_ofReal.tendsto (0 : ℝ)).comp h_eps_tendsto_real
+     refine ENNReal.tendsto_nhds_zero.2 ?_
+     intro ε hε
+     filter_upwards [ENNReal.tendsto_nhds_zero.1 h_eps_tendsto ε hε] with n hn
+@@ -1366,7 +1367,8 @@ theorem exists_smooth_W1p_approx_on_unitBall
+     have h_eps_tendsto_real : Tendsto eps atTop (nhds (0 : ℝ)) := by
+       simpa [eps] using h_eps_tendsto_real'
+     have h_eps_tendsto : Tendsto (fun n => ENNReal.ofReal (eps n)) atTop (nhds 0) := by
+-      simpa using (ENNReal.continuous_ofReal.tendsto (0 : ℝ)).comp h_eps_tendsto_real
++      simpa only [Function.comp_def, ENNReal.ofReal_zero] using
++        (ENNReal.continuous_ofReal.tendsto (0 : ℝ)).comp h_eps_tendsto_real
+     refine ENNReal.tendsto_nhds_zero.2 ?_
+     intro ε hε
+     filter_upwards [ENNReal.tendsto_nhds_zero.1 h_eps_tendsto ε hε] with n hn
+diff --git a/DeGiorgi/UnitBallApproximationCore/Dilation.lean b/DeGiorgi/UnitBallApproximationCore/Dilation.lean
+index 56c4b5c..50aa4bb 100644
+--- a/DeGiorgi/UnitBallApproximationCore/Dilation.lean
++++ b/DeGiorgi/UnitBallApproximationCore/Dilation.lean
+@@ -34,7 +34,8 @@ noncomputable def MemW1pWitness.unitBallDilate
+       have hlt : lam⁻¹ < 1 := by
+         exact inv_lt_one_of_one_lt₀ hlam
+       exact lt_trans hx hlt)
+-  simpa [DeGiorgi.unitBallDilate] using
++  change MemW1pWitness p (fun z : E => u (lam⁻¹ • z)) (Metric.ball (0 : E) 1)
++  simpa only [zero_add] using
+     (MemW1pWitness.rescale_to_unitBall (d := d) (x₀ := (0 : E))
+       (R := lam⁻¹) (u := u) (by positivity) hwSmall)
+ 
+@@ -117,7 +118,7 @@ private lemma weakPartialDeriv_unitBallDilate_to_ball
+   intro φ hφ_smooth hφ_supp hφ_sub
+   set ψ : E → ℝ := fun z => φ (lam • z)
+   have hψ_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ := by
+-    simpa [ψ] using hφ_smooth.comp (contDiff_const_smul lam)
++    exact hφ_smooth.comp (contDiff_const_smul lam)
+   have hψ_supp : HasCompactSupport ψ := by
+     set h : E ≃ₜ E := Homeomorph.smulOfNeZero lam hlam.ne'
+     exact (show ψ = φ ∘ h from by
+@@ -137,7 +138,7 @@ private lemma weakPartialDeriv_unitBallDilate_to_ball
+     intro z
+     set S : E → E := fun y => lam • y
+     have hS_fd : HasFDerivAt S (lam • ContinuousLinearMap.id ℝ E) z := by
+-      simpa [S] using (hasFDerivAt_id (𝕜 := ℝ) z).const_smul lam
++      exact (hasFDerivAt_id (𝕜 := ℝ) z).const_smul lam
+     have hφ_at : HasFDerivAt φ (fderiv ℝ φ (lam • z)) (lam • z) :=
+       ((hφ_smooth.differentiable (by simp)).differentiableAt (x := lam • z)).hasFDerivAt
+     have hcomp := hφ_at.comp z hS_fd
+@@ -211,7 +212,7 @@ noncomputable def MemW1pWitness.unitBallDilate_largeBall
+           (Measure.map S (volume.restrict (Metric.ball (0 : E) lam))) := by
+       rw [hmap]
+       exact hw.memLp.smul_measure ENNReal.ofReal_ne_top
+-    simpa [S, DeGiorgi.unitBallDilate] using (hS_emb.memLp_map_measure_iff).1 hu_map
++    exact (hS_emb.memLp_map_measure_iff).1 hu_map
+   weakGrad := fun x => lam⁻¹ • hw.weakGrad (lam⁻¹ • x)
+   weakGrad_component_memLp := by
+     intro i
+@@ -224,11 +225,10 @@ noncomputable def MemW1pWitness.unitBallDilate_largeBall
+           (Measure.map S (volume.restrict (Metric.ball (0 : E) lam))) := by
+       rw [hmap]
+       exact ((hw.weakGrad_component_memLp i).const_mul lam⁻¹).smul_measure ENNReal.ofReal_ne_top
+-    simpa [S, smul_eq_mul] using (hS_emb.memLp_map_measure_iff).1 hgi_map
++    exact (hS_emb.memLp_map_measure_iff).1 hgi_map
+   isWeakGrad := by
+     intro i
+-    simpa [DeGiorgi.unitBallDilate, smul_eq_mul] using
+-      weakPartialDeriv_unitBallDilate_to_ball (d := d)
++    exact weakPartialDeriv_unitBallDilate_to_ball (d := d)
+         (i := i) (lam := lam) (u := u) (g := fun x => hw.weakGrad x i)
+         (show 0 < lam from lt_trans zero_lt_one hlam) (hw.isWeakGrad i)
+ 
+diff --git a/DeGiorgi/UnitBallApproximationCore/Profiles.lean b/DeGiorgi/UnitBallApproximationCore/Profiles.lean
+index 915bb78..da46897 100644
+--- a/DeGiorgi/UnitBallApproximationCore/Profiles.lean
++++ b/DeGiorgi/UnitBallApproximationCore/Profiles.lean
+@@ -62,9 +62,7 @@ private lemma smoothTransition_nnnorm_deriv_bounded :
+         exact norm_nonneg _
+       · push_neg at hx0 hx1
+         exact Filter.eventually_principal.mp hM_max x (Set.mem_Icc.2 ⟨hx0, hx1⟩)
+-  refine ⟨⟨‖deriv smoothTransition M‖, norm_nonneg _⟩, fun x => ?_⟩
+-  rw [← NNReal.coe_le_coe, NNReal.coe_mk, coe_nnnorm]
+-  exact hbound x
++  exact ⟨‖deriv smoothTransition M‖₊, fun x => NNReal.coe_le_coe.mp (hbound x)⟩
+ 
+ /-- Universal derivative bound for smooth cutoff profiles. -/
+ noncomputable def Mst : ℝ≥0 := smoothTransition_nnnorm_deriv_bounded.choose
+@@ -147,8 +145,7 @@ lemma myCutoff_contDiff {x₀ : E} {r R : ℝ} (hr : 0 < r) (hrR : r < R) :
+   · have hnorm : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : E => ‖y - x₀‖) x :=
+       (contDiffAt_norm ℝ hx).comp x (contDiffAt_id.sub contDiffAt_const)
+     have harg : ContDiffAt ℝ (⊤ : ℕ∞) (fun y : E => (R - ‖y - x₀‖) / (R - r)) x := by
+-      simpa only [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+-        ((contDiffAt_const.sub hnorm).div contDiffAt_const hRr.ne')
++      exact (contDiffAt_const.sub hnorm).div contDiffAt_const hRr.ne'
+     have hsmooth : ContDiffAt ℝ (⊤ : ℕ∞) Real.smoothTransition
+         ((R - ‖x - x₀‖) / (R - r)) := Real.smoothTransition.contDiffAt
+     exact ContDiffAt.comp
+@@ -160,7 +157,9 @@ private lemma radial_lipschitz (x₀ : E) {r R : ℝ} (hrR : r < R) :
+     LipschitzWith ⟨(R - r)⁻¹, inv_nonneg.mpr (sub_pos.2 hrR).le⟩
+       (fun x : E => (R - ‖x - x₀‖) / (R - r)) :=
+   LipschitzWith.of_dist_le_mul fun x y => by
+-    simp only [NNReal.coe_mk, dist_eq_norm, Real.norm_eq_abs]
++    simp only [dist_eq_norm, Real.norm_eq_abs]
++    change |(R - ‖x - x₀‖) / (R - r) - (R - ‖y - x₀‖) / (R - r)| ≤
++      (R - r)⁻¹ * ‖x - y‖
+     have hpos : (0 : ℝ) < R - r := sub_pos.2 hrR
+     have key : abs (‖y - x₀‖ - ‖x - x₀‖) ≤ ‖x - y‖ := calc
+       abs (‖y - x₀‖ - ‖x - x₀‖) ≤ ‖(y - x₀) - (x - x₀)‖ := by
+@@ -184,7 +183,7 @@ lemma myCutoff_fderiv_bound (x₀ : E) {r R : ℝ} (hrR : r < R) (x : E) :
+   have h : ‖fderiv ℝ (myCutoff x₀ r R) x‖ ≤
+       ↑(Mst * ⟨(R - r)⁻¹, inv_nonneg.mpr (sub_nonneg.mpr hrR.le)⟩) :=
+     norm_fderiv_le_of_lipschitz (𝕜 := ℝ) (x₀ := x) (myCutoff_lipschitz x₀ hrR)
+-  rwa [NNReal.coe_mul, NNReal.coe_mk] at h
++  exact h
+ 
+ structure Cutoff (x₀ : E) (r R : ℝ) where
+   toFun : E → ℝ
+diff --git a/DeGiorgi/WholeSpaceSobolev.lean b/DeGiorgi/WholeSpaceSobolev.lean
+index 4fc6f05..2da0f43 100644
+--- a/DeGiorgi/WholeSpaceSobolev.lean
++++ b/DeGiorgi/WholeSpaceSobolev.lean
+@@ -192,8 +192,8 @@ private theorem partialDiff_sum_tendsto_zero
+     rw [tendsto_pi_nhds]
+     intro i
+     simpa using hφ_grad i
+-  simpa using
+-    ((continuous_finset_sum Finset.univ fun i _ => continuous_apply i).tendsto
++  simpa [Function.comp_def] using
++    ((continuous_finsetSum Finset.univ fun i _ => continuous_apply i).tendsto
+       (0 : Fin d → ℝ≥0∞)).comp hpi
+ 
+ omit [NeZero d] in
+@@ -343,7 +343,7 @@ theorem sobolev_of_approx {p : ℝ} (hp : 1 ≤ p) (hpd : p < (d : ℝ))
+         gradVec_eLpNorm_le_sum (p := p) (φ := φ) (G := G) hp hφ_smooth hG_comp_aesm n
+     have hZeroLE :
+         ∀ᶠ n in atTop, (0 : ℝ≥0∞) ≤ eLpNorm (fun x => gradVec n x - G x) p_enn volume :=
+-      Eventually.of_forall fun n => zero_le _
++      Eventually.of_forall fun n => zero_le
+     exact tendsto_of_tendsto_of_tendsto_of_le_of_le'
+       (show Tendsto (fun _ : ℕ => (0 : ℝ≥0∞)) atTop (nhds 0) from tendsto_const_nhds)
+       hNormCompTendsto
+@@ -437,7 +437,11 @@ theorem sobolev_of_approx {p : ℝ} (hp : 1 ≤ p) (hpd : p < (d : ℝ))
+                         mul_le_mul_right hn C)
+                     hu_grad hv_rhs
+         _ = atTop.liminf (fun _ : ℕ => C * eLpNorm (fun x => ‖G x‖) p_enn volume) := by
+-              simpa using
++              change atTop.liminf
++                ((fun _ : ℕ => C * eLpNorm (fun x => ‖G x‖) p_enn volume) +
++                  (fun n => C * eLpNorm (fun x => gradVec (σ n) x - G x) p_enn volume)) =
++                atTop.liminf (fun _ : ℕ => C * eLpNorm (fun x => ‖G x‖) p_enn volume)
++              simpa only [Filter.liminf_const] using
+                 ENNReal.liminf_add_of_right_tendsto_zero hDiffZeroSubseq
+                   (fun _ : ℕ => C * eLpNorm (fun x => ‖G x‖) p_enn volume)
+         _ = C * eLpNorm (fun x => ‖G x‖) p_enn volume := by

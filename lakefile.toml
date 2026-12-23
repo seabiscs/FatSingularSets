@@ -1,0 +1,14 @@
+name = "fat-singular-sets"
+defaultTargets = ["FatSingularSets"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[require]]
+name = "DeGiorgi"
+path = "vendor/DeGiorgi"
+
+[[lean_lib]]
+name = "FatSingularSets"
