@@ -1,0 +1,161 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Fat singular sets of minima of uniformly convex integrals
+  description: >-
+    For vector-valued local minimizers of smooth autonomous integrals with a
+    uniformly positive definite and bounded Hessian, the singular set has
+    Hausdorff dimension strictly less than n − 2 in each space dimension n ≥ 3.
+    This bound is sharp. The Lean formalization constructs examples realizing
+    every dimension strictly between n − 3 and n − 2.
+    In three dimensions the singular set is a Cantor set on a line.
+    In higher dimensions it is the corresponding cylinder inside a ball.
+    The construction gives two-sided bounds for the growth of the gradient
+    and the exact range of second-order Sobolev integrability.
+  authors:
+    - Cristiana De Filippis
+  responsible_maintainers:
+    - Cristiana De Filippis
+  license: Apache-2.0
+
+sources:
+  - title: Fat singular sets of minima of uniformly convex integrals
+    authors:
+      - Cristiana De Filippis
+      - Jan Kristensen
+      - Giuseppe Mingione
+    id: https://github.com/seabiscs/FatSingularSets/blob/d23266b32a24c0637413997cc6628daa0fcbeb6c/dkm_fat.pdf
+    type: paper
+    location: Theorem 1.1 and Corollary 1.2, with their supporting results in Sections 1–8
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Cristiana De Filippis is also the author of the formalization.
+      The statement comparison uses dkm_fat.tex at the same commit, lines
+      408–435 and 437–444. Its SHA-256 digest is
+      82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca.
+      The manuscript credits GPT-6.2 with helping develop an initial example
+      and Astra 6.3 with refining the construction. These credits concern
+      the underlying mathematical work.
+
+related_formalizations:
+  - id: https://github.com/scottnarmstrong/DeGiorgi/tree/4c1b3077d3782b24065184df4ba59501b2e56fc7
+    relationship: builds-on
+    note: >-
+      The project uses Scott Armstrong and Julia Kempe’s Sobolev–Poincaré
+      development. The vendored sources were ported to Lean and Mathlib
+      4.35.0 and extended to the exponent-one endpoint on the unit ball.
+      FatSingularSets/BallPoincare.lean relates the two Sobolev formulations.
+      The attribution, changes and Apache-2.0 license are in vendor/DeGiorgi.
+
+classification:
+  arxiv: [math.AP]
+  msc2020: [35B65, 35J47, 35J50]
+
+status:
+  scope: >-
+    The two declarations selected for comparison prove the main construction
+    and the supremum and nonattainment result. The library also treats partial
+    regularity, smooth representatives on the regular set, the limiting
+    construction and sharpness. The manuscript index in audit/SourceMap.md
+    maps auxiliary results to Lean. Historical remarks and general background
+    citations fall outside this scope. The only deliberate proof placeholders
+    are in the separate Comparator challenge.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: FatSingularSets.exists_fat_singular_minimizer
+      file: FatSingularSets/Frozen/Theorem11.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: FatSingularSets.singular_set_dimension_supremum
+      file: FatSingularSets/Frozen/Corollary12.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex used Scott Armstrong’s LeanAutoformalizationSkills workflow
+        for the Lean development and statement comparison. The project
+        records the expanded statement checks, dependency and axiom checks,
+        kernel replay and an earlier local Comparator run in audit/.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Separate agents compared the Lean declarations with the manuscript.
+        Codex also prepared the Palomar challenge, solution entry point and
+        submission metadata.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex agents]
+  notes: >-
+    The source comparison covers the hypotheses, order of quantifiers,
+    definitions and conclusions. See audit/PrincipalStatements.md and
+    audit/SectionReview.md. No human review of the formalization has been
+    reported. The earlier local comparison in audit/comparator.txt used
+    a separate challenge on macOS with the Linux sandbox disabled.
+
+fidelity:
+  divergences: >-
+    The formalization treats Dirichlet uniqueness as equality almost
+    everywhere. A point is regular if the weak gradient has a continuous
+    representative on a neighborhood within the domain. The corollary
+    permits any open domain, as in its statement, even though the
+    introduction first considers bounded domains. The examples lie in
+    bounded balls. The numerical dimension bound is for n ≥ 3. In two
+    dimensions the project proves emptiness of the singular set and
+    Mathlib assigns the empty set Hausdorff dimension zero.
+
+alignment:
+  namespace: FatSingularSets
+  statements:
+    - source: Theorem 1.1
+      lean: FatSingularSets.exists_fat_singular_minimizer
+      module: FatSingularSets.Frozen.Theorem11
+      status: proved
+      note: >-
+        For 0 < s < 1 and 0 < α < (1 − s)/2 the target dimension N,
+        Hessian bounds 0 < ν ≤ L and constants c ≥ 1 and 0 < d₀ < 1
+        can be chosen uniformly for all n ≥ 3. For each n the construction
+        gives a smooth integrand F on real N × n matrices with νI ≤ D²F ≤ LI
+        and F(0) = DF(0) = 0. On the open ball B₂ of radius two centered
+        at the origin the map u uniquely minimizes the integral of F(Du)
+        in its Dirichlet class. The map is Hölder continuous of exponent
+        1 − α on the closed ball. For some Cantor set C on a line in
+        the open unit ball of three-dimensional space, the singular set
+        consists exactly of points in B₂ whose first three coordinates
+        belong to C. Its dimension is d = n − 3 + s and its d-dimensional
+        Hausdorff measure is positive and finite. The map is smooth off
+        that set and fails to be differentiable at every point of it.
+        If r is the distance of the first three coordinates to C and
+        0 < r ≤ d₀, the Frobenius norm of Du lies between 1/(c r^α) and
+        c/r^α. For every finite q ≥ 1 the same map belongs to W^{2,q}(B₂)
+        exactly when q < (3 − s)/(1 + α).
+    - source: Corollary 1.2
+      lean: FatSingularSets.singular_set_dimension_supremum
+      module: FatSingularSets.Frozen.Corollary12
+      status: proved
+      note: >-
+        For n ≥ 3 the domain ranges over open subsets of n-dimensional
+        Euclidean space, N over all positive integers and F over smooth
+        integrands with νI ≤ D²F ≤ LI for some 0 < ν ≤ L. Local minimizers
+        are locally in W^{1,2} and minimize the integral of F(Du) against
+        zero-trace variations on every relatively compact open subdomain.
+        The supremum of the Hausdorff dimensions of their singular sets
+        is n − 2, and every such dimension is strictly smaller than n − 2.
+        The proof establishes the strict upper bound within Lean.
+
+acknowledgements: >-
+  Scott Armstrong’s LeanAutoformalizationSkills and statement comparison
+  tools are credited at
+  https://github.com/scottnarmstrong/LeanAutoformalizationSkills/tree/ad66167fc8997111c3e227a50bdbca622ce69d20.

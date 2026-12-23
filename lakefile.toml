@@ -12,3 +12,9 @@ path = "vendor/DeGiorgi"
 
 [[lean_lib]]
 name = "FatSingularSets"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

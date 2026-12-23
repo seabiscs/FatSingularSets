@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FatSingularSets.exists_fat_singular_minimizer",
+    "FatSingularSets.singular_set_dimension_supremum"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
