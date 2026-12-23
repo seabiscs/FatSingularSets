@@ -1,6 +1,6 @@
 # Statement review of the principal results
 
-The input is the supplied manuscript by Cristiana De Filippis, Jan Kristensen and Giuseppe Mingione, *Fat singular sets of minima of uniformly convex integrals*. The source file is `dkm_hex (1).tex`. Its SHA-256 is `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`. Source numbers below refer to that snapshot.
+The input is the supplied manuscript by Cristiana De Filippis, Jan Kristensen and Giuseppe Mingione, *Fat singular sets of minima of uniformly convex integrals*. The source file is `dkm_fat.tex`. Its SHA-256 is `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`. Source numbers below refer to that snapshot.
 
 ## Which statements were compared
 

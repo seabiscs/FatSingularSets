@@ -19,7 +19,7 @@ For each $n\ge3$, the singular set of a local minimizer has Hausdorff dimension 
 
 All names have prefix `FatSingularSets.`. See the [manuscript index](audit/SourceMap.md) for all sections, the [audit](AUDIT.md) for hypotheses and coverage, and the [module dependencies](Dependencies.md) for the import graph.
 
-The source is `dkm_hex (1).tex`, SHA-256 `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`. The review was performed by AI agents. No human review has been reported.
+The source is `dkm_fat.tex`, SHA-256 `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`. The review was performed by AI agents. No human review has been reported.
 
 The [numbered statements](audit/NumberedStatements.md) cover all 32 items in the supplied TeX. The [principal statement review](audit/PrincipalStatements.md) explains the scope of the main results. The [revised derivative estimate](FatSingularSets/WarpBounds.lean#L77) uses the explicit bound $R_0/(2R)$ in (4.15)₃. The [section review](audit/SectionReview.md) covers the intermediate statements and their hypotheses.
 
@@ -43,7 +43,7 @@ Lean and Mathlib are pinned to 4.35.0. The axiom audit verifies the owner of eve
 Every Lean file in this edition is free of proof placeholders. The repository contains only the proof project, its checks and supporting documentation. The manuscript is identified by its hash. If you have the exact source file, you can also check it against the index.
 
 ```sh
-python3 scripts/CheckManuscript.py "/path/to/dkm_hex (1).tex"
+python3 scripts/CheckManuscript.py "/path/to/dkm_fat.tex"
 ```
 
 ## Credits and release

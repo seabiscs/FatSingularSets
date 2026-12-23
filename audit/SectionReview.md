@@ -122,7 +122,7 @@ The Section 6 theorem and the theorem constructing the final minimizers are dist
 
 ## Theorem 1.1 and §§7–8
 
-The following comparisons start with the original archive. The numbered statements match the current manuscript. Lean paths are relative to `FatSingularSets/`. The revised manuscript is `dkm_hex (1).tex`, SHA-256 `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`.
+The following comparisons start with the original archive. The numbered statements match the current manuscript. Lean paths are relative to `FatSingularSets/`. The revised manuscript is `dkm_fat.tex`, SHA-256 `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`.
 
 ### Theorem 1.1
 

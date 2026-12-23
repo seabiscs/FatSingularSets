@@ -1,6 +1,6 @@
 # Mathematical scope and verification
 
-This release follows `dkm_hex (1).tex` with SHA-256 `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`. The [manuscript record](audit/manuscript.json) identifies the exact source, the numbered items and the files containing the two principal theorems and their definitions.
+This release follows `dkm_fat.tex` with SHA-256 `82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca`. The [manuscript record](audit/manuscript.json) identifies the exact source, the numbered items and the files containing the two principal theorems and their definitions.
 
 ## What was checked
 

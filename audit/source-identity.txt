@@ -1,4 +1,4 @@
-Revised manuscript dkm_hex (1).tex
+Revised manuscript dkm_fat.tex
 82a5790e7b38ce359b5abff9949687adf7854f7c460a31ff02062b0bdb3b3fca
 
 Prior manuscript identified in the historical frozen manifest
